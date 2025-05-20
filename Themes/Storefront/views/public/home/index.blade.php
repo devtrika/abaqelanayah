@@ -210,7 +210,7 @@
 
 
                             {{-- dex-banner --}}
-                            <div class="container pt-4">
+<!--                            <div class="container pt-4">
                                 <section class="apps-section col-xl-16 mx-auto p-0">
                                     <div class="container">
                                         <div class="row align-items-center justify-content-center">                    
@@ -233,7 +233,7 @@
                                         </div>                
                                     </div>
                                 </section>
-                            </div>
+                            </div>-->
                             {{-- end dex-banner --}}
 
 
