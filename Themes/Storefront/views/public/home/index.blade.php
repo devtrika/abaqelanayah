@@ -108,7 +108,7 @@
 <!-- end home-main-section -->
 
 <!-- features-section -->
-<section class="features-section py-4 text-center">
+<!--<section class="features-section py-4 text-center">
     <div class="container">
         <h2 class="heading-md mb-3 mb-md-4 mt-sm-3">
             {{ trans('storefront::index.bundlesadvantages') }}
@@ -162,7 +162,7 @@
                             {{-- </div> --}}
                             </div>
                             </div>
-                            </section>
+                            </section>-->
                             <!-- end features-section -->
 
                             {{-- apps-section --}}
