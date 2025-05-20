@@ -212,7 +212,7 @@
                                 </form>
                             </div>
 
-                        <!-- <div class="details-info-bottom">
+                         <div class="details-info-bottom">
                                 <ul class="list-inline additional-info">
                                     @unless (is_null($product->sku))
                             <li class="sku">
@@ -242,7 +242,7 @@
                                 </ul>
 
                                 @include('public.products.show.social_share')
-                                </div> -->
+                                </div> 
                         </div>
                     </div>
                 </div>
