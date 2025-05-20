@@ -51,14 +51,14 @@
 @endif 
 
 <!-- home-main-section -->
-<section class="home-main-section pt-5">
+<!--<section class="home-main-section pt-5">
     <div class="container home-container">
         @php
         $lang = Config::get('app.locale');
         @endphp
         @if($brand)
 
-        <!--                <div class="d-flex align-items-center partner-container">
+                        <div class="d-flex align-items-center partner-container">
         
                             @if ($brand->logo->exists)
                                 <div class="partner-image mr-2">
@@ -75,7 +75,7 @@
                                 <h5 class="partner-name">{{$brand->translate($lang)->name ?? ''}}</h5>
                                 <span class="partner-location text-muted">الكويت</span>
                             </div>
-                        </div>-->
+                        </div>
         @endif
         {{-- <h2 class="heading-lg text-center mb-5 {{ !$brand ? 'pt-5' : '' }}">
         {{ trans('storefront::index.welcomemsg') }}
@@ -104,7 +104,7 @@
             </div>
         </div>
     </div>
-</section>
+</section>-->
 <!-- end home-main-section -->
 
 <!-- features-section -->
