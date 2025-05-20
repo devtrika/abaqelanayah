@@ -30,8 +30,8 @@ class BrandController
 
     public function partnerShow($id)
     {
-        $minutes = 60 * 24;
-        Cookie::queue('brand_id', $id, $minutes);
+//        $minutes = 60 * 24;
+//        Cookie::queue('brand_id', $id, $minutes);
         return redirect('/');
     }
 }

@@ -53,12 +53,9 @@ trait HasCrudActions {
     public function store() {
         $this->disableSearchSyncing();
 
-
-
         $entity = $this->getModel()->create(
                 $this->getRequest('store')->all()
         );
-
 
         $inputs = $this->getRequest('store')->all();
 
@@ -74,10 +71,10 @@ trait HasCrudActions {
                 $tt++;
             }
         }
-if(isset($inputs['special_price'])){
-    $entity->selling_price = $inputs['special_price'];
-    $entity->save();
-}
+        if (isset($inputs['special_price'])) {
+            $entity->selling_price = $inputs['special_price'];
+            $entity->save();
+        }
         if (isset($inputs['brands_users_upload'])) {
 
             if (isset($inputs['user_name']) && $inputs['user_nums']) {
@@ -207,7 +204,7 @@ if(isset($inputs['special_price'])){
         }
         if (isset($inputs['productbrandsprices']) && isset($inputs['productbrands'])) {
             \Modules\Brand\Entities\BrandPrice::where('prod_id', $entity['id'])->delete();
-            $tt = 0;   
+            $tt = 0;
             foreach ($inputs['productbrandsprices'] as $productbrandsprices) {
                 $prdprice = new \Modules\Brand\Entities\BrandPrice();
                 $prdprice->prod_id = $entity['id'];
@@ -252,10 +249,10 @@ if(isset($inputs['special_price'])){
             }
         }
         $entity->update($inputs);
-if(isset($inputs['special_price'])){
-    $entity->selling_price = $inputs['special_price'];
-    $entity->save();
-}
+        if (isset($inputs['special_price'])) {
+            $entity->selling_price = $inputs['special_price'];
+            $entity->save();
+        }
         $this->searchable($entity);
 
         if (method_exists($this, 'redirectTo')) {
@@ -301,8 +298,8 @@ if(isset($inputs['special_price'])){
     private function relations() {
         return collect($this->with ?? [])->mapWithKeys(function ($relation) {
                     return [$relation => function ($query) {
-                            return $query->withoutGlobalScope('active');
-                        }];
+                    return $query->withoutGlobalScope('active');
+                }];
                 })->all();
     }
 
@@ -421,5 +418,4 @@ if(isset($inputs['special_price'])){
             $entity->searchable();
         }
     }
-
 }

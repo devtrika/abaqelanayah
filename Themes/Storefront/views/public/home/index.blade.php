@@ -3,7 +3,7 @@
 @section('title', setting('store_tagline'))
 
 @section('content')
-    <!-- @includeUnless(is_null($slider), 'public.home.sections.slider')
+     @includeUnless(is_null($slider), 'public.home.sections.slider')
 
     @if (setting('storefront_features_section_enabled'))
         <home-features :features="{{ json_encode($features) }}"></home-features>
@@ -47,7 +47,7 @@
 
     @if (setting('storefront_one_column_banner_enabled'))
         <banner-one-column :banner="{{ json_encode($oneColumnBanner) }}"></banner-one-column>
-    @endif -->
+    @endif 
 
     <!-- home-main-section -->
     <section class="home-main-section pt-5">
