@@ -114,9 +114,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div> --}}
 
         <div class="wrapper d-flex flex-column justify-content-between" id="app">
-            <!-- @include('public.layout.top_nav') -->
+             @include('public.layout.top_nav') 
             @include('public.layout.header')
-             @include('public.layout.navigation') 
+             <!--@include('public.layout.navigation')--> 
             @include('public.layout.breadcrumb')
 
             @yield('content')
