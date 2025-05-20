@@ -166,7 +166,7 @@
                             <!-- end features-section -->
 
                             {{-- apps-section --}}
-                            <div class="container">
+<!--                            <div class="container">
                                 <section class="apps-section col-xl-16 mx-auto pt-4 pb-1">
                                     <div class="container">
                                         <div class="row align-items-center">
@@ -205,7 +205,7 @@
                                         </div>                
                                     </div>
                                 </section>
-                            </div>
+                            </div>-->
                             {{-- end apps-section --}}
 
 
