@@ -75,7 +75,7 @@ abstract class BaseAuthController extends Controller {
                 'email' => $request->email,
                 'password' => $request->password,
                     ], (bool) $request->get('remember_me', false));
-
+dd($loggedIn);
             if (!$loggedIn) {
                 if (isset($request['popup']))
                     return redirect('login')->withInput()
