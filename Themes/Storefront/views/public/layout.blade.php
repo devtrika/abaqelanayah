@@ -7,26 +7,26 @@
 
         <title>
             @hasSection('title')
-                @yield('title') - {{ setting('store_name') }}
+            @yield('title') - {{ setting('store_name') }}
             @else
-                {{ setting('store_name') }}
+            {{ setting('store_name') }}
             @endif
         </title>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KL5LWDM');</script>
-<!-- End Google Tag Manager -->
+        <!-- Google Tag Manager -->
+        <script>(function(w, d, s, l, i){w[l] = w[l] || []; w[l].push({'gtm.start':
+                    new Date().getTime(), event:'gtm.js'}); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer'?'&l=' + l:''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-KL5LWDM');</script>
+        <!-- End Google Tag Manager -->
         @stack('meta')
 
         <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500&display=swap" rel="stylesheet">
 
         @if (is_rtl())
-            <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}">
+        <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}">
         @else
-            <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.css')) }}">
+        <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.css')) }}">
         @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
@@ -39,46 +39,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <?php $partnershipcode = Cookie::get('partnershipcode'); ?>
         <script>
             window.FleetCart = {
-                baseUrl: '{{ config("app.url") }}',
-                rtl: {{ is_rtl() ? 'true' : 'false' }},
-                storeName: '{{ setting("store_name") }}',
-                storeLogo: '{{ $logo }}',
-                loggedIn: {{ auth()->check() ? 'true' : 'false' }},
-                isAuthUser: {{ auth()->check() || $partnershipcode ? 'true' : 'false' }},
-                csrfToken: '{{ csrf_token() }}',
-                stripePublishableKey: '{{ setting("stripe_publishable_key") }}',
-                razorpayKeyId: '{{ setting("razorpay_key_id") }}',
-                cart: {!! $cart !!},
-                wishlist: {!! $wishlist !!},
-                compareList: {!! $compareList !!},
-                langs: {
+            baseUrl: '{{ config("app.url") }}',
+                    rtl: {{ is_rtl() ? 'true' : 'false' }},
+                    storeName: '{{ setting("store_name") }}',
+                    storeLogo: '{{ $logo }}',
+                    loggedIn: {{ auth() - > check() ? 'true' : 'false' }},
+                    isAuthUser: {{ auth() - > check() || $partnershipcode ? 'true' : 'false' }},
+                    csrfToken: '{{ csrf_token() }}',
+                    stripePublishableKey: '{{ setting("stripe_publishable_key") }}',
+                    razorpayKeyId: '{{ setting("razorpay_key_id") }}',
+                    cart: {!! $cart !!},
+                    wishlist: {!! $wishlist !!},
+                    compareList: {!! $compareList !!},
+                    langs: {
                     'storefront::layout.next': '{{ trans("storefront::layout.next") }}',
-                    'storefront::layout.prev': '{{ trans("storefront::layout.prev") }}',
-                    'storefront::layout.search_for_products': '{{ trans("storefront::layout.search_for_products") }}',
-                    'storefront::layout.all_categories': '{{ trans("storefront::layout.all_categories") }}',
-                    'storefront::layout.most_searched': '{{ trans("storefront::layout.most_searched") }}',
-                    'storefront::layout.search_for_products': '{{ trans("storefront::layout.search_for_products") }}',
-                    'storefront::layout.category_suggestions': '{{ trans("storefront::layout.category_suggestions") }}',
-                    'storefront::layout.product_suggestions': '{{ trans("storefront::layout.product_suggestions") }}',
-                    'storefront::layout.product_suggestions': '{{ trans("storefront::layout.product_suggestions") }}',
-                    'storefront::layout.more_results': '{{ trans("storefront::layout.more_results") }}',
-                    'storefront::product_card.out_of_stock': '{{ trans("storefront::product_card.out_of_stock") }}',
-                    'storefront::product_card.has_offer': '{{ trans("storefront::product_card.has_offer") }}',
-                    'storefront::product_card.new': '{{ trans("storefront::product_card.new") }}',
-                    'storefront::product_card.add_to_cart': '{{ trans("storefront::product_card.add_to_cart") }}',
-                    'storefront::product_card.view_options': '{{ trans("storefront::product_card.view_options") }}',
-                    'storefront::product_card.compare': '{{ trans("storefront::product_card.compare") }}',
-                    'storefront::product_card.wishlist': '{{ trans("storefront::product_card.wishlist") }}',
-                    'storefront::product_card.available': '{{ trans("storefront::product_card.available") }}',
-                    'storefront::product_card.sold': '{{ trans("storefront::product_card.sold") }}',
-                    'storefront::product_card.years': '{{ trans("storefront::product_card.years") }}',
-                    'storefront::product_card.months': '{{ trans("storefront::product_card.months") }}',
-                    'storefront::product_card.weeks': '{{ trans("storefront::product_card.weeks") }}',
-                    'storefront::product_card.days': '{{ trans("storefront::product_card.days") }}',
-                    'storefront::product_card.hours': '{{ trans("storefront::product_card.hours") }}',
-                    'storefront::product_card.minutes': '{{ trans("storefront::product_card.minutes") }}',
-                    'storefront::product_card.seconds': '{{ trans("storefront::product_card.seconds") }}',
-                },
+                            'storefront::layout.prev': '{{ trans("storefront::layout.prev") }}',
+                            'storefront::layout.search_for_products': '{{ trans("storefront::layout.search_for_products") }}',
+                            'storefront::layout.all_categories': '{{ trans("storefront::layout.all_categories") }}',
+                            'storefront::layout.most_searched': '{{ trans("storefront::layout.most_searched") }}',
+                            'storefront::layout.search_for_products': '{{ trans("storefront::layout.search_for_products") }}',
+                            'storefront::layout.category_suggestions': '{{ trans("storefront::layout.category_suggestions") }}',
+                            'storefront::layout.product_suggestions': '{{ trans("storefront::layout.product_suggestions") }}',
+                            'storefront::layout.product_suggestions': '{{ trans("storefront::layout.product_suggestions") }}',
+                            'storefront::layout.more_results': '{{ trans("storefront::layout.more_results") }}',
+                            'storefront::product_card.out_of_stock': '{{ trans("storefront::product_card.out_of_stock") }}',
+                            'storefront::product_card.has_offer': '{{ trans("storefront::product_card.has_offer") }}',
+                            'storefront::product_card.new': '{{ trans("storefront::product_card.new") }}',
+                            'storefront::product_card.add_to_cart': '{{ trans("storefront::product_card.add_to_cart") }}',
+                            'storefront::product_card.view_options': '{{ trans("storefront::product_card.view_options") }}',
+                            'storefront::product_card.compare': '{{ trans("storefront::product_card.compare") }}',
+                            'storefront::product_card.wishlist': '{{ trans("storefront::product_card.wishlist") }}',
+                            'storefront::product_card.available': '{{ trans("storefront::product_card.available") }}',
+                            'storefront::product_card.sold': '{{ trans("storefront::product_card.sold") }}',
+                            'storefront::product_card.years': '{{ trans("storefront::product_card.years") }}',
+                            'storefront::product_card.months': '{{ trans("storefront::product_card.months") }}',
+                            'storefront::product_card.weeks': '{{ trans("storefront::product_card.weeks") }}',
+                            'storefront::product_card.days': '{{ trans("storefront::product_card.days") }}',
+                            'storefront::product_card.hours': '{{ trans("storefront::product_card.hours") }}',
+                            'storefront::product_card.minutes': '{{ trans("storefront::product_card.minutes") }}',
+                            'storefront::product_card.seconds': '{{ trans("storefront::product_card.seconds") }}',
+                    },
             };
         </script>
 
@@ -96,20 +96,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         class="page-template {{ is_rtl() ? 'rtl' : 'ltr' }}"
         data-theme-color="#{{ $themeColor->getHex() }}"
         style="--color-primary: #{{ $themeColor->getHex() }};
-            --color-primary-hover: #{{ $themeColor->darken(8) }};
-            --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
-            --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};"
-    >
+        --color-primary-hover: #{{ $themeColor->darken(8) }};
+        --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
+        --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};"
+        >
 
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL5LWDM"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL5LWDM"
+                          height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
         {{-- <div class="alert top-alert alert-dismissible fade show position-static m-0 px-3 py-2 text-light text-center border-0 rounded-0" role="alert">
-            <a href="#" class="text-light col">COVID-19 UPDATES <small><i class="las la-angle-right rotate-180"></i></small></a>
+        <a href="#" class="text-light col">COVID-19 UPDATES <small><i class="las la-angle-right rotate-180"></i></small></a>
             <a type="button" class="ml-auto" data-dismiss="alert">
-                <i class="las la-times-circle h4 m-0"></i>
+            <i class="las la-times-circle h4 m-0"></i>
             </a>
         </div> --}}
 
@@ -142,25 +142,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Payment Details</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                </div>
-                <div class="modal-body px-2">
-                    <iframe src="/nbk" title="Payment Iframe" id="payment-iframe" style="border:none;overflow:hidden;width:100%;min-height:370px;"></iframe>
-                </div>
-            </div>
-            </div>
-        </div>
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body px-2">
+        <iframe src="/nbk" title="Payment Iframe" id="payment-iframe" style="border:none;overflow:hidden;width:100%;min-height:370px;"></iframe>
+    </div>
+</div>
+</div>
+</div>
 
-        @stack('pre-scripts')
+@stack('pre-scripts')
 
-        <!-- <script src="{{ v(Theme::url('public/js/app.js')) }}"></script> -->
+         <script src="{{ v(Theme::url('public/js/app.js')) }}"></script> 
 
-        <!-- custom js -->
-        <script src="/custom-theme/js/main.js"></script>
+<!-- custom js -->
+<script src="/custom-theme/js/main.js"></script>
 
-        @stack('scripts')
+@stack('scripts')
 
-        {!! setting('custom_footer_assets') !!}
-    </body>
+{!! setting('custom_footer_assets') !!}
+</body>
 </html>
