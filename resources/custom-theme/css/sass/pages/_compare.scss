@@ -1,0 +1,30 @@
+.compare-wrap {
+    .compare-heading {
+        background: $lightGray;
+    }
+
+    .btn-wishlist.added>i,
+    .btn-compare.added>i {
+        color: $redColor;
+    }
+
+    @include maxMdScreen {
+        .compare-table td {
+            padding: 15px 10px;
+        }
+
+        .compare-table td:first-child {
+            min-width: 130px;
+            width: 130px;
+        }
+
+        .compare-table td:not(:first-child) {
+            min-width: 250px;
+            max-width: 250px;
+        }
+
+        .compare-table .product-image {
+            width: 200px;
+        }
+    }
+}

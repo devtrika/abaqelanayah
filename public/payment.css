@@ -1,0 +1,97 @@
+/* buttons */
+.btn {
+    font-size: 15px;
+    line-height: 26px;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    padding: 7px 24px;
+    border-radius: 2px;
+    -webkit-transition: 150ms ease-in-out;
+    transition: 150ms ease-in-out
+}
+
+.btn.btn-black {
+    background: #000;
+    border: 1px solid #000;
+    color: #fff
+}
+
+.btn.btn-black:hover {
+    background: #fff;
+    color: #000
+}
+
+.btn.btn-outline-black {
+    background: #fff;
+    border: 1px solid #000;
+    color: #000
+}
+
+.btn.btn-outline-black:hover {
+    background: #000;
+    color: #fff
+}
+
+/* payment-form */
+.payment-form .form-content {
+    padding-top: 25px
+}
+
+.payment-form input[type=text] {
+    border: none;
+    border-bottom: 2px solid #707070;
+    padding: 5px 0;
+    -webkit-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #fff;
+    outline: none;
+    margin-bottom: 20px;
+    width: 100%;
+    font-size: 16px
+}
+
+.payment-form input[type=text]:focus {
+    border-color: #000
+}
+
+label {
+    display: block;
+    -webkit-transform: translate(0, -70px);
+    transform: translate(0, -70px)
+}
+
+@supports not (-ms-ime-align: auto) {
+    label {
+        color: #999;
+        -webkit-transform: translate(0, -50px);
+        transform: translate(0, -50px);
+        -webkit-transition: all 0.2s ease-out;
+        transition: all 0.2s ease-out
+    }
+
+    input:focus+label,
+    input:not(:placeholder-shown)+label {
+        color: #111;
+        -webkit-transform: translate(0, -70px);
+        transform: translate(0, -70px)
+    }
+}
+
+
+/* table */
+.table {
+    border: 1px solid #dee2e6;
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 15px;
+}
+.table td, .table th {
+    border: 1px solid #dee2e6;
+    border-bottom-width: 2px;
+    padding: 9px;
+    text-align: inherit;
+}
+.table td {
+    word-break: break-all;
+}

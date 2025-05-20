@@ -1,0 +1,419 @@
+<?php
+
+namespace Modules\Checkout\Http\Controllers;
+
+use Exception;
+use Modules\Support\Country;
+use Modules\Cart\Facades\Cart;
+use Modules\Page\Entities\Page;
+use Illuminate\Routing\Controller;
+use Modules\Payment\Facades\Gateway;
+use Modules\User\Services\CustomerService;
+use Modules\Checkout\Services\OrderService;
+use Modules\Order\Http\Requests\StoreOrderRequest;
+use Modules\Checkout\Events\OrderPlaced;
+
+class CheckoutController extends Controller {
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct() {
+        $this->middleware(['cart_not_empty', 'check_stock', 'check_coupon_usage_limit']);
+    }
+
+    public function sign($params) {
+        return signData(buildDataToSign($params), '2e69aa54fb1c4e2782596f72d9aea123181dfe1ae8234232a6e0b6220477cb211139cbf72c064a64a342a922e56d77a4a5825f94951840c482c9b335e78f5121e4d9193c08464a5f97b08da146ab85c038dfdbaf5cfd4fc881e365648945f590e1933c05f65747bc82e54816508d9c9144034cc01ed84152a2d83fd518978156');
+    }
+
+    public function signData($data, $secretKey) {
+        return base64_encode(hash_hmac('sha256', $data, $secretKey, true));
+    }
+
+    public function buildDataToSign($params) {
+        $signedFieldNames = explode(",", $params["signed_field_names"]);
+        foreach ($signedFieldNames as $field) {
+            $dataToSign[] = $field . "=" . $params[$field];
+        }
+        return commaSeparate($dataToSign);
+    }
+
+    public function commaSeparate($dataToSign) {
+        return implode(",", $dataToSign);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create() {
+
+
+        $cart = Cart::instance();
+        $countries = Country::supported();
+        $gateways = Gateway::all();
+        $termsPageURL = Page::urlForPage(setting('storefront_terms_page'));
+
+        return view('public.checkout.create', compact('cart', 'countries', 'gateways', 'termsPageURL'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param \Modules\Order\Http\Requests\StoreOrderRequest $request
+     * @param \Modules\User\Services\CustomerService $customerService
+     * @param \Modules\Checkout\Services\OrderService $orderService
+     * @return \Illuminate\Http\Response
+     */
+    public function store(StoreOrderRequest $request, CustomerService $customerService, OrderService $orderService) {
+        if (auth()->guest() && $request->create_an_account) {
+            $customerService->register($request)->login();
+        }
+
+
+        $order = $orderService->create($request);
+        $order->print = uniqid();
+        $order->save();
+        if ($request->payment_method == 'knet') {
+            $order->deleted_at = '2020-08-17 04:42:47';
+            $order->save();
+            try {
+                $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
+                $products = [];
+                foreach ($orderprds as $prd) {
+                    array_push($products, (object) [
+                                "ProductId" => null,
+                                "ProductName" => $prd->product->name,
+                                "Quantity" => $prd->qty,
+                                "UnitPrice" => $prd->unit_price->amount()
+                    ]);
+                }
+
+                array_push($products, (object) [
+                            "ProductId" => null,
+                            "ProductName" => $order->shipping_method,
+                            "Quantity" => 1,
+                            "UnitPrice" => $order->shipping_cost->amount()
+                ]);
+                array_push($products, (object) [
+                            "ProductId" => null,
+                            "ProductName" => trans('coupon::coupons.coupon'),
+                            "Quantity" => 1,
+                            "UnitPrice" => '-' . $order->discount->amount()
+                ]);
+
+                $username = setting('knet_user');
+                $password = setting('knet_pass');
+                $curl = curl_init();
+                curl_setopt($curl, CURLOPT_URL, 'https://apikw.myfatoorah.com/Token');
+                curl_setopt($curl, CURLOPT_POST, 1);
+                curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+                curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
+                $result = curl_exec($curl);
+                $info = curl_getinfo($curl);
+                curl_close($curl);
+                $json = json_decode($result, true);
+
+                if (isset($json['access_token']) && !empty($json['access_token'])) {
+                    $access_token = $json['access_token'];
+                } else {
+                    $access_token = '';
+                }
+                if (isset($json['token_type']) && !empty($json['token_type'])) {
+                    $token_type = $json['token_type'];
+                } else {
+                    $token_type = '';
+                }
+
+                if (isset($json['access_token']) && !empty($json['access_token'])) {
+                    $t = time();
+
+                    $name = $order->customer_first_name . ' ' . $order->customer_last_name;
+                    $phone = $request->customer_phone ? $request->customer_phone : '12345678';
+
+                    $post_string = '{
+            "InvoiceValue": ' . $order->total . ',
+               "CustomerName": "' . $name . '",
+            "CustomerBlock": "block",
+            "CustomerStreet": "street",
+            "CustomerHouseBuildingNo": "2",
+            "CustomerCivilId": "123456789124",
+            "CustomerAddress": "' . $order->shipping_address_1 . '",
+            "CustomerReference": "' . $t . '",
+            "DisplayCurrencyIsoAlpha": "KWD",
+            "CountryCodeId": "+965",
+            "CustomerMobile": "' . $phone . '",
+            "CustomerEmail": "' . $request->customer_email . '",
+            "DisplayCurrencyId": 3,
+            "SendInvoiceOption": 1,
+               "udf1" : "' . $order->id . '",
+              "InvoiceItemsCreate": ' . json_encode($products) . ',
+        
+           "CallBackUrl":  "' . url('knetsuc') . '",
+            "Language": 2,
+             "Comments": "' . $order->id . '",
+            
+             "ExpireDate": "2022-12-31T13:30:17.812Z",
+                               "ApiCustomFileds": "' . $order->id . '",
+  "ErrorUrl": "' . url('knetfail') . '"
+          }';
+                    $soap_do = curl_init();
+                    curl_setopt($soap_do, CURLOPT_URL, "https://apikw.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
+                    curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
+                    curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
+                    curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
+                    curl_setopt($soap_do, CURLOPT_SSL_VERIFYPEER, false);
+                    curl_setopt($soap_do, CURLOPT_SSL_VERIFYHOST, false);
+                    curl_setopt($soap_do, CURLOPT_POST, true);
+                    curl_setopt($soap_do, CURLOPT_POSTFIELDS, $post_string);
+                    curl_setopt($soap_do, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Content-Length: ' . strlen($post_string), 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
+                    $result1 = curl_exec($soap_do);
+                    $err = curl_error($soap_do);
+                    $json1 = json_decode($result1, true);
+
+                    //  dd($json1);
+
+                    $RedirectUrl = $json1['RedirectUrl'];
+                    $ref_Ex = explode('/', $RedirectUrl);
+                    $referenceId = $ref_Ex[4];
+                    curl_close($soap_do);
+                    return response()->json([
+                                'redirectUrl' => $RedirectUrl,
+                    ]);
+                    return redirect($RedirectUrl);
+                } else {
+                    $orderService->delete($order);
+                    return back()->withInput()->withError('حدث خطأ');
+                }
+            } catch (Exception $e) {
+                $orderService->delete($order);
+
+                return response()->json([
+                            'message' => $e->getMessage(),
+                                ], 403);
+            }
+        } elseif ($request->payment_method == 'nbk') {
+            $order->deleted_at = '2020-08-17 04:42:47';
+            $order->save();
+
+            $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
+            $products = [];
+            $iloop = 0;
+            $params = [];
+            $amount = 0;
+            foreach ($orderprds as $prd) {
+                $params['item_' . $iloop . '_name'] = $prd->product->name;
+                $params['item_' . $iloop . '_quantity'] = $prd->qty;
+                $params['item_' . $iloop . '_sku'] = $prd->product->sku;
+                $params['item_' . $iloop . '_unitPrice'] = $prd->unit_price->amount();
+                $iloop++;
+                $amount += $prd->unit_price->amount();
+            }
+            //for shiping Method
+            $params['item_' . $iloop . '_name'] = $order->shipping_method;
+            $params['item_' . $iloop . '_quantity'] = 1;
+            $params['item_' . $iloop . '_sku'] = 0;
+            $params['item_' . $iloop . '_unitPrice'] = $order->shipping_cost->amount();
+            $iloop++;
+            $amount += $order->shipping_cost->amount();
+//            for cupon code
+            $params['item_' . $iloop . '_name'] = trans('coupon::coupons.coupon');
+            $params['item_' . $iloop . '_quantity'] = 1;
+            $params['item_' . $iloop . '_sku'] = 0;
+            $params['item_' . $iloop . '_unitPrice'] = '-' . $order->discount->amount();
+            $iloop++;
+            $amount -= $order->discount->amount();
+
+            $params['SECRET_KEY'] = '2e69aa54fb1c4e2782596f72d9aea123181dfe1ae8234232a6e0b6220477cb211139cbf72c064a64a342a922e56d77a4a5825f94951840c482c9b335e78f5121e4d9193c08464a5f97b08da146ab85c038dfdbaf5cfd4fc881e365648945f590e1933c05f65747bc82e54816508d9c9144034cc01ed84152a2d83fd518978156';
+            $params['access_key'] = 'bca607c55a9537c59207e2b2beb310f0';
+            $params['profile_id'] = '68D53A87-D06B-4948-8D1F-91DE8E0D39B0';
+            $params['merchant_id'] = 'nbk_lilledotcom';
+            $params['transaction_uuid'] = uniqid();
+            $params['signed_field_names'] = 'access_key,profile_id,transaction_uuid,signed_field_names,unsigned_field_names,signed_date_time,locale,transaction_type,reference_number,amount,currency';
+            $params['unsigned_field_names'] = '';
+            $params['reference_number'] = time() * 1000;
+            $params['signed_date_time'] = gmdate("Y-m-d\TH:i:s\Z");
+            $lang = \App::getLocale();
+            $params['locale'] = $lang;
+            $params['transaction_type'] = 'sale';
+            $params['currency'] = 'kwd';
+            $params['submit'] = 'submit';
+            $params['amount'] = $amount;
+            $phone = $request->customer_phone ? $request->customer_phone : '12345678';
+            $params['bill_to_forename'] = $order->customer_first_name;
+            $params['bill_to_surname'] = $order->customer_last_name;
+            $params['bill_to_phone'] = $phone;
+            $params['bill_to_email'] = $request->customer_email;
+            $params['ship_to_forename'] = $order->customer_first_name;
+            $params['ship_to_surname'] = $order->customer_last_name;
+            $params['ship_to_phone'] = $phone;
+            $params['ship_to_email'] = $request->customer_email;
+
+            $signedFieldNames = explode(",", $params["signed_field_names"]);
+            foreach ($signedFieldNames as $field) {
+                $dataToSign[] = $field . "=" . $params[$field];
+            }
+            $datas = implode(",", $dataToSign);
+            $sign = base64_encode(hash_hmac('sha256', $datas, $params['SECRET_KEY'], true));
+            $params['signature'] = $sign;
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, 'https://testsecureacceptance.cybersource.com/pay');
+            curl_setopt($curl, CURLOPT_POST, 1);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $params);
+            $result = curl_exec($curl);
+            $url = url('/nbk/'.$order->print);
+            return response()->json([
+                        'redirectUrl' => $url,
+            ]);
+        } else {
+            Cart::reduceStock();
+            $gateway = Gateway::get($request->payment_method);
+
+            try {
+                $response = $gateway->purchase($order, $request);
+            } catch (Exception $e) {
+                $orderService->delete($order);
+
+                return response()->json([
+                            'message' => $e->getMessage(),
+                                ], 403);
+            }
+
+            return response()->json($response);
+        }
+    }
+
+    public function knetsuc(\Illuminate\Http\Request $request) {
+        $username = setting('knet_user');
+        $password = setting('knet_pass');
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_URL, 'https://apikw.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_POST, 1);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
+        $result = curl_exec($curl);
+        $error = curl_error($curl);
+        $info = curl_getinfo($curl);
+        curl_close($curl);
+        $json = json_decode($result, true);
+        $access_token = $json['access_token'];
+        $token_type = $json['token_type'];
+        if (isset($_GET['paymentId'])) {
+            $id = $_GET['paymentId'];
+        }
+
+        $url = 'https://apikw.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $soap_do1 = curl_init();
+        curl_setopt($soap_do1, CURLOPT_URL, $url);
+        curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($soap_do1, CURLOPT_TIMEOUT, 10);
+        curl_setopt($soap_do1, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($soap_do1, CURLOPT_POST, false);
+        curl_setopt($soap_do1, CURLOPT_POST, 0);
+        curl_setopt($soap_do1, CURLOPT_HTTPGET, 1);
+        curl_setopt($soap_do1, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
+        $result_in = curl_exec($soap_do1);
+        $err_in = curl_error($soap_do1);
+        $file_contents = htmlspecialchars(curl_exec($soap_do1));
+        curl_close($soap_do1);
+        $getRecorById = json_decode($result_in, true);
+
+        $str_arr = explode(",", $getRecorById['ApiCustomFileds']);
+
+        $order = \Modules\Order\Entities\Order::withTrashed()->find($str_arr[0]);
+
+        $order->deleted_at = NULL;
+        $order->save();
+        Cart::reduceStock();
+        event(new OrderPlaced($order));
+
+//        $order = \Modules\Order\Entities\Order::where('id', $str_arr[0])->first();
+//        $order->status = 'processing';
+//        $order->save();
+
+
+        session()->put('placed_order', $order);
+        $order->storeKnetTransaction($getRecorById);
+
+        //  Cart::clear();
+        return redirect('checkout/complete')->withSuccess(trans('admin::messages.payment_sucessfully'));
+        return back()->withInput()->withError("تمت عمليه الدفع بنجاح");
+    }
+
+    public function knetfail(\Illuminate\Http\Request $request) {
+        $username = setting('knet_user');
+        $password = setting('knet_pass');
+
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_URL, 'https://apikw.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_POST, 1);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
+        $result = curl_exec($curl);
+        $error = curl_error($curl);
+        $info = curl_getinfo($curl);
+        curl_close($curl);
+        $json = json_decode($result, true);
+        $access_token = $json['access_token'];
+        $token_type = $json['token_type'];
+        if (isset($_GET['paymentId'])) {
+            $id = $_GET['paymentId'];
+        }
+
+        $url = 'https://apikw.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $soap_do1 = curl_init();
+        curl_setopt($soap_do1, CURLOPT_URL, $url);
+        curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($soap_do1, CURLOPT_TIMEOUT, 10);
+        curl_setopt($soap_do1, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($soap_do1, CURLOPT_POST, false);
+        curl_setopt($soap_do1, CURLOPT_POST, 0);
+        curl_setopt($soap_do1, CURLOPT_HTTPGET, 1);
+        curl_setopt($soap_do1, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
+        $result_in = curl_exec($soap_do1);
+        $err_in = curl_error($soap_do1);
+        $file_contents = htmlspecialchars(curl_exec($soap_do1));
+        curl_close($soap_do1);
+        $getRecorById = json_decode($result_in, true);
+
+        $str_arr = explode(",", $getRecorById['ApiCustomFileds']);
+
+//        $order = \Illuminate\Support\Facades\DB::table('orders')->where('id', $str_arr[0]);
+//
+//        $order->delete();
+        return redirect('/checkout')->withInput()->withError(trans('admin::messages.payment_fail'));
+    }
+
+    public function nbkback(\Illuminate\Http\Request $request) {
+
+        if ($request['decision'] == 'ACCEPT') {
+            $orderid = $request['req_transaction_uuid'];
+            $order = \Modules\Order\Entities\Order::withTrashed()->where('print', $orderid)->first();
+            $order->deleted_at = NULL;
+            $order->save();
+            Cart::reduceStock();
+            event(new OrderPlaced($order));
+            session()->put('placed_order', $order);
+            $order->storenbkTransaction($order['id']);
+            return redirect('checkout/complete')->withSuccess(trans('admin::messages.payment_sucessfully'));
+        }
+        return redirect('/checkout')->withInput()->withError(trans('admin::messages.payment_fail'));
+    }
+
+}

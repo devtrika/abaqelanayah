@@ -1,0 +1,35 @@
+.about-page {
+    .about-cover {
+        .cover-container {
+            min-height: 350px;
+            @include maxExScreen {
+                min-height: 250px;
+            }
+        }
+
+        // .about-heading {
+        //     font-size: 55px;
+        //     @include maxExScreen {
+        //         font-size: 30px;
+        //     }
+        // }
+    }
+
+    .about-content {
+        @extend %second-padding;
+
+        @include maxSmScreen {
+            text-align: center;
+
+            .text {
+                font-size: 16px;
+            }
+        }
+    }
+
+    .our-services {
+        .service {
+            background: $lightGray;
+        }
+    }
+}

@@ -1,0 +1,218 @@
+.home-main-section {
+    background: rgb(235,234,234);
+    background: linear-gradient(0deg, rgba(235,234,234,1) 8%, rgba(255,255,255,1) 100%);
+    @include maxSmScreen {
+        padding-top: 0px !important;
+    }
+    .home-container {
+        padding: 0 15px;
+    }
+    .heading-lg {
+        @include maxSmScreen {
+            margin: 20px 0 0 !important;
+        }
+    }
+    .intro-text {
+        .text-content {
+            line-height: 2.3;
+        }
+        @include maxSmScreen {
+            text-align: center;
+        }
+        @include maxMdScreen {
+            .text-content {
+                font-size: 17px;
+                line-height: 1.5;
+            }
+        }
+    }
+}
+
+.partner-container {
+    .partner-image {
+        max-width: 80px;
+    }
+}
+
+// features-section
+.features-section {
+    .feature-container {
+        @include maxExScreen {
+            padding: 0 5px;
+        }
+    }
+    .feature {
+        background: $lightGray;
+        @extend %transition-2;
+        &:hover {
+            box-shadow: 0 0 10px rgba($darkGray, .3);
+        }
+        .feature-image {
+            max-width: 75px;
+            height: 75px;
+        }
+        @include maxExScreen {
+            line-height: 1.3;
+            .feature-image {
+                max-width: 45px;
+                height: 55px;
+            }
+            .feature-title {
+                font-size: 14px;
+                margin: 10px 0 !important;
+            }
+            .faeture-desc {
+                display: none;
+            }
+        }
+    }
+}
+
+// apps-section
+.apps-section {
+    background: $lightGray;
+    .app-image {
+        max-width: 90px;
+        @include maxExScreen {
+            max-width: 75px;
+        }
+    }
+    .text-content {
+        .heading {
+            @include maxSmScreen {
+                font-size: 18px;
+            }
+
+            @include maxExScreen {
+                font-size: 15px;
+            }
+        }
+    }
+}
+// partners section
+.partners-section {
+    .partners-slider {
+        .slider-card {
+            .slider-image {
+                img {
+                    max-width: 290px;
+                }
+            }
+        }
+        .slick-prev:before, .slick-next:before {
+            font-size: 30px;
+            color: #707070;
+        }
+        .slick-dots li.slick-active, .slick-dots li.slick-active button, .slick-dots li.slick-active button:before {
+            width: 10px;
+        }
+    }
+}
+// bundle section
+.bundle-section {
+    @extend %second-padding;
+    
+    &:nth-of-type(even) {
+        @include minMdScreen {
+            .bundle-image-container {
+                order: 2;
+            }
+            .bundle-desc-container {
+                order: 1;
+            }
+        }
+    }
+    .features-list {
+        .feature-item {
+            font-size: 18px;
+        }
+    }
+
+    .bundle-image {
+        img {
+            max-height: 400px;
+            @include maxSmScreen {
+                max-height: 300px;
+            }
+        }
+    }
+
+    .bundle-price {
+        color: $mainColor;
+        font-size: 19px;
+        .prev-price {
+            color: #707070;
+        }
+        @include maxExScreen {
+            margin-top: 14px !important;
+        }
+    }
+    .bundle-name {
+        @include maxMdScreen {
+            font-size: 24px;
+        }
+        @include maxExScreen {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+    }
+    .bundle-actions {
+        .buy-btn {
+        }
+    }
+
+    &.black-bundle {
+        background: #000;
+        color: $grayColor;
+        .bundle-desc {
+            .heading-xl {
+                color: #fff;
+            }
+        }
+        .bundle-price {
+            color: #68B5FF;
+            .previous-price {
+                color: $grayColor;
+            }
+        }
+        .gray-link:hover {
+            color: #fff;
+        }
+    }
+}
+
+// home-products
+.home-products {
+    .tab-content .slick-dots {
+        display: none !important;
+    }
+    @include maxSmScreen {
+        padding-bottom: 75px !important;
+        .arrow-prev.slick-arrow, .arrow-next.slick-arrow {
+            top: auto !important;
+            bottom: 0;
+        }
+    }
+}
+
+// offer-section
+.offer-section {
+    background: $lightGray;
+    @extend %second-padding;
+    .offer-content { 
+        .offer-heading {
+            line-height: 1.5;
+        }
+        .subscribe-btn {
+            font-weight: 500;
+        }
+        @include maxExScreen {
+            .offer-heading {
+                font-size: 16px;
+            }
+            .subscribe-btn, .text-muted {
+                font-size: 13px;
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+.footer {
+    padding-top: 40px;
+}
+.footer-wrap {
+    background: $darkColor;
+    font-size: 13px;
+
+    .logo-image {
+        max-width: 160px;
+    }
+
+    .footer-bottom {
+        border-color: rgba(#fff, .3);
+        margin-top: 40px;
+    }
+
+    .footer-top .title {
+        color: #fff;
+    }
+
+    .social-links li a {
+        background: rgba(#fff, .8);
+        border-radius: 50%;
+        color: $darkColor;
+        font-size: 20px;
+        height: 32px;
+        width: 32px;
+
+        &:hover {
+            background: #fff;
+        }
+    }
+
+    .contact-info>li>i {
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .footer-links:not(.footer-tags) .list-inline li a,
+    .contact-info>li>span {
+        color: rgba(#fff, .8);
+    }
+
+    .footer-links:not(.footer-tags) .list-inline li a:hover {
+        color: #fff;
+    }
+}

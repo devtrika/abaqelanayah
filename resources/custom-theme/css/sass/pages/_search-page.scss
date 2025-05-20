@@ -1,0 +1,48 @@
+.search-result {
+    .header-search-wrap {
+        border: none !important;
+        padding: 0;
+        width: 100%;
+        position: relative !important;
+        z-index: 3;
+        .header-search {
+            width: 100%;
+        }
+    }
+    .search-suggestions {
+        left: 0;
+        right: 0;
+        top: 50px;
+        display: block;
+    }
+    .header-search .header-search-lg {
+        display: flex !important;
+    }
+    .header-search-sm-form, .header-search .header-search-sm {
+        display: none !important;
+    }
+    .header-search .nice-select {
+        display: none;
+    }
+    .header-search .header-search-lg .search-input {
+        height: 45px;
+    }
+    .header-search .header-search-lg .btn-search {
+        height: 40px;
+    }
+    @include maxSmScreen {
+        .search-box {
+            flex-wrap: wrap;
+        }
+    }
+}
+
+.filter-price .noUi-connect {
+    background: $mainColor;
+}
+.filter-price .noUi-handle:after {
+    color: $mainColor;
+}
+.filter-price .price-input > .form-group:first-child:after {
+    top: 65%;
+}

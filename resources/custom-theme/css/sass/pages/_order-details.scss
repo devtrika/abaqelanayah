@@ -1,0 +1,33 @@
+.order-details-wrap .section-title {
+    border-color: rgba($darkColor, .3) !important;
+
+    &:after {
+        display: block;
+    }
+}
+.order-details-table thead {
+    background: $lightGray;
+}
+.order-details-wrap .back-btn i {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 20px;
+}
+
+@media print {
+    .footer-wrap, .header-wrap, .top-alert, .order-actions, .back-btn, .order-details-table td > label {
+        display: none;
+    }
+
+    body.print-order {
+        .order-address-container, .order-information .phone-number {
+            display: none;
+        }
+        .order-details-row {
+            > div {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+    }
+}
