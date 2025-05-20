@@ -24875,7 +24875,7 @@ textarea.form-control {
 .home-section-inner {
   display: flex;
   width: calc(100% - 293px);
-  margin-left: 293px;
+  /*margin-left: 293px;*/
 }
 .home-section-inner .home-slider-wrap {
   width: 66.85%;
