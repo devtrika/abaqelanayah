@@ -163,11 +163,13 @@ $lang = Config::get('app.locale');
 <div class="row align-items-center">
     <div class="col-md-6 my-3">
         <div class="d-flex align-items-center justify-content-center justify-content-md-start">
-                            <span class="text-white mr-2">
+<!--                            <span class="text-white mr-2">
                
                  {{trans('poweredByRights')}} 
-            </span>
-           
+            </span>-->
+<!--            <div class="logo-image">
+                <img src="/custom-theme/images/sharing-group-logo.png" alt="log image" class="mw-100">
+            </div>-->
         </div>
     </div>
     <div class="col-md-6 my-3 order-3 order-md-2 text-center text-white">
