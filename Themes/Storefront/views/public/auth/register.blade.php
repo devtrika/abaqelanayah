@@ -134,7 +134,17 @@
                                 @enderror
                             </div>
 
-                         
+                            <div class="form-group floating-input">
+
+                                <input type="text" name="last_name" value="{{ old('last_name') }}" id="last-name" class="form-control" placeholder=" ">
+                                <label for="last-name">
+                                    {{ trans('user::auth.last_name') }}<span>*</span>
+                                </label>
+
+                                @error('last_name')
+                                <span class="error-message">{{ $message }}</span>
+                                @enderror
+                            </div>
                             <!--                            <div class="form-group floating-input">
                                                             <input type="text" name="full_name" id="full-name" class="form-control" placeholder=" ">
                                                             <label for="full-name">
@@ -202,20 +212,81 @@
                         </h5>
 
                         <!--<div class="d-flex">-->
-                           <div class="form-group floating-input">
+                        <div class="form-group floating-input ">
+                            <select onchange="changecity()" name="city" id="city"   value="{{ old('city') }}" class="form-control custom-select">
+                                <?php
+                                $cities = Modules\Page\Entities\City::where('is_active', '1')->get();
+                                $cities_array = Modules\Page\Entities\City::pluck('id')->toArray();
+                                ?>
+                                <option value="" >{{ trans('checkout::attributes.billing.city') }}</option>
+                                @foreach($cities as $city)
+                                <option  value="{{$city['id']}}">{{$city['name']}}</option>
+                                @endforeach
+                            </select>
+                            <label for="city">
+                                {{ trans('checkout::attributes.city') }}  <span>*</span>
+                            </label>
 
-                                <input type="text" name="last_name" value="{{ old('last_name') }}" id="last-name" class="form-control" placeholder=" ">
-                                <label for="last-name">
-                                    {{ trans('user::auth.last_name') }}<span>*</span>
-                                </label>
+                            @error('city')
+                            <span class="error-message">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <?php $regions = Modules\Page\Entities\Region::wherein('city_id', $cities_array)->get(); ?>
+                        <div class="form-group floating-input ">
+                            <select name="region" id="region" value="{{ old('region') }}" class="form-control custom-select">
+                                <option value="" >{{ trans('checkout::attributes.region') }}</option>
 
-                                @error('last_name')
-                                <span class="error-message">{{ $message }}</span>
-                                @enderror
-                            </div>
-                      
+                            </select>
 
-                        
+                            <label for="region">
+                                {{ trans('checkout::attributes.region') }}    <span>*</span>
+                            </label>
+                            @error('region')
+                            <span class="error-message">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <!--</div>-->
+
+                        <div class="form-group floating-input col p-0">
+                            <input type="text" name="block" id="block" value="{{ old('block') }}"  class="form-control" placeholder=" ">
+                            <label for="block">
+                                {{ trans('checkout::attributes.block') }}<span>*</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group floating-input col p-0">
+                            <input type="text" name="street" id="street" value="{{ old('street') }}" class="form-control" placeholder=" ">
+                            <label for="street">
+                                {{ trans('checkout::attributes.street') }}<span>*</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group floating-input">
+                            <input type="text" name="avenue" id="avenue" value="{{ old('avenue') }}" class="form-control" placeholder=" ">
+                            <label for="avenue">
+                                {{ trans('checkout::attributes.avenue') }}
+                            </label>
+                        </div>
+
+                        <div class="form-group floating-input">
+                            <input type="text" name="building" id="building" value="{{ old('building') }}" class="form-control" placeholder=" ">
+                            <label for="building">
+                                {{ trans('checkout::attributes.building_house') }}<span>*</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group floating-input">
+                            <input type="text" name="floor" id="floor" value="{{ old('floor') }}" class="form-control" placeholder=" ">
+                            <label for="floor">
+                                {{ trans('checkout::attributes.floor') }}
+                            </label>
+                        </div>
+                        <div class="form-group floating-input">
+                            <input type="text" name="flat" id="flat" value="{{ old('flat') }}" class="form-control" placeholder=" ">
+                            <label for="flat">
+                                {{ trans('checkout::attributes.flat') }}
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -235,7 +306,9 @@
         </div>
     </div>
     <select  id="p-nhb-back" style="display:none" >
-        
+        @foreach($regions as $region)
+        <option class="region_{{$region['city_id']}}" data-val="{{$region['city_id']}}" value="{{$region['id']}}">{{$region['name']}}</option>
+        @endforeach
     </select>
 </section>
 @endsection
