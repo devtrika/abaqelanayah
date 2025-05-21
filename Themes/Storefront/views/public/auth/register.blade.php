@@ -8,7 +8,6 @@
         <div class="form-wrap-inner register-wrap-inner">
             <h2>{{ trans('user::auth.register') }}</h2>
             <p class="text-muted mb-4">{{ trans('user::auth.registerforofferss') }}</p>
-
             <form method="POST" action="{{ route('register.post') }}">
                 @csrf
 
@@ -76,7 +75,7 @@
                         {{ trans('checkout::attributes.floor') }}<span>*</span>
                     </label>
 
-                    <textarea name="textarea"  class="form-control" >
+                    <textarea name="textarea" name="floor"  class="form-control" >
                         {{ old('floor') }}
                     </textarea>
                     @error('last_name')
