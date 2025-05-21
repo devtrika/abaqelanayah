@@ -46,6 +46,17 @@
                     <span class="error-message">{{ $message }}</span>
                     @enderror
                 </div>
+                <div class="form-group">
+                    <label for="email">
+                        {{ trans('checkout::attributes.customer_phone') }}<span>*</span>
+                    </label>
+
+                    <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-control">
+
+                    @error('phone')
+                    <span class="error-message">{{ phone }}</span>
+                    @enderror
+                </div>
 
                 <div class="form-group">
                     <label for="password">
@@ -75,7 +86,7 @@
                         {{ trans('checkout::attributes.floor') }}<span>*</span>
                     </label>
 
-                    <textarea name="floor"  class="form-control" >
+                    <textarea name="floor" id="floor" class="form-control" >
                         {{ old('floor') }}
                     </textarea>
                     @error('last_name')
