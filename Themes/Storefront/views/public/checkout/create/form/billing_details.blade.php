@@ -65,8 +65,7 @@
                     {{ trans('checkout::attributes.street_address') }}<span>*</span>
                 </label>
                 @if(Auth::check())
-                <input type="hidden" name="" ref="address" value="{{ Modules\Page\Entities\City::where('id',Auth::user()->city)->first()['name'] .' _ ' .  Modules\Page\Entities\Region::where('id',Auth::user()->region)->first()['name']
-                                                        . ' _ ' . Auth::user()->block. ' _ ' . Auth::user()->street. ' _ ' . Auth::user()->avenue. ' _ ' . Auth::user()->building. ' _ ' . Auth::user()->floor. ' _ ' . Auth::user()->flat}}">
+                <input type="hidden" name="" ref="address" value="{{ Auth::user()->floor}}">
 
                 @endif
 

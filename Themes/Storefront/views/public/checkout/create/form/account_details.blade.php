@@ -10,16 +10,16 @@
                     v-model="form.customer_email"
                     id="email"
                     class="form-control"
-                >
-                 <input type="hidden" name="" id="checkedin" value="{{Auth::check()}}">
+                    >
+                <input type="hidden" name="" id="checkedin" value="{{Auth::check()}}">
                 @if(Auth::check())
                 <input type="hidden" name="" ref="email" value="{{Auth::user()->email}}">
-                
+
                 @endif
                 <label for="email">
                     {{ trans('checkout::attributes.customer_email') }}<span>*</span>
                 </label>
-                
+
                 <span
                     class="error-message"
                     v-if="errors.has('customer_email')"
@@ -27,7 +27,7 @@
                 </span>
             </div>
         </div>
-       
+
         <div class="col-md-9">
             <div class="form-group floating-input mt-3">
                 <input
@@ -37,11 +37,10 @@
                     id="phone"
                     class="form-control"
                     maxlength="10"
-                >
-                
+                    >
+
                 @if(Auth::check())
                 <input type="hidden" name="" ref="phone" value="{{Auth::user()->phone}}">
-                
                 @endif
                 <label for="phone">
                     {{ trans('checkout::attributes.customer_phone') }}<span>*</span>
@@ -54,9 +53,9 @@
             </div>
         </div>
 
-        
+
         <div class="col-md-18">
-             @if(!Auth::check()) 
+            @if(!Auth::check()) 
             <div class="form-group create-an-account-label">
                 <div class="form-check black-color">
                     <input
@@ -64,14 +63,14 @@
                         name="create_an_account"
                         v-model="form.create_an_account"
                         id="create-an-account"
-                    >
+                        >
 
                     <label for="create-an-account" class="form-check-label">
                         {{ trans('checkout::attributes.create_an_account') }}
                     </label>
                 </div>
             </div>
- @endif 
+            @endif 
             <div class="create-an-account-form" v-show="form.create_an_account" v-cloak>
                 <span class="helper-text">
                     {{ trans('storefront::checkout.create_an_account_by_entering_the_information_below') }}
@@ -86,7 +85,7 @@
                                 v-model="form.password"
                                 id="password"
                                 class="form-control"
-                            >
+                                >
                             <label for="password">
                                 {{ trans('checkout::attributes.password') }}<span>*</span>
                             </label>
@@ -95,7 +94,7 @@
                                 class="error-message"
                                 v-if="errors.has('billing.password')"
                                 v-text="errors.get('billing.password')"
-                            >
+                                >
                             </span>
                         </div>
                     </div>
