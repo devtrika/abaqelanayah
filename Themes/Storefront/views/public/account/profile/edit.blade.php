@@ -62,16 +62,7 @@
                             @enderror
                         </div>
 
-                        <div class="form-group floating-input">
-                            <input type="text" name="birthday"  value="{{ old('birthday', $account->birthday) }}" id="birthday" class="form-control">
-                            <label for="birthday">
-                                {{ trans('checkout::attributes.birthday') }} <span>*</span>
-                            </label>
-                            @error('birthday')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
+         
                         <div class="form-group floating-input">
                             <input type="password" name="password" id="password" class="form-control" placeholder=" ">
 
