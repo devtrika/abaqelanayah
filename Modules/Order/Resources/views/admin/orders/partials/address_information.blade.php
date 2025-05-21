@@ -17,14 +17,7 @@
                     <br>
                     @endif
 
-                    {{ \Modules\Page\Entities\City::where('id',$order->billing_city)->first()['name'] }},
-                    {{  \Modules\Page\Entities\Region::where('id',$order->billing_region)->first()['name']}},
-                    {{$order->billing_block}},
-                    {{$order->billing_street}},
-                    {{$order->billing_avenue}},
-                    {{$order->billing_building}},
-                    {{$order->billing_floor}},
-                    {{$order->billing_flat}}
+                    {{$order->billing_floor}}
                     <br>
                     {{ $order->billing_country_name }}
                 </span>
@@ -46,14 +39,7 @@
                     <br>
                     @endif
 
-                    {{ \Modules\Page\Entities\City::where('id',$order->shipping_city)->first()['name'] }},
-                    {{  \Modules\Page\Entities\Region::where('id',$order->shipping_region)->first()['name']}},
-                    {{$order->shipping_block}},
-                    {{$order->shipping_street}},
-                    {{$order->shipping_avenue}},
-                    {{$order->shipping_building}},
-                    {{$order->shipping_floor}},
-                    {{$order->shipping_flat}}
+                    {{$order->shipping_floor}}
                     <br>
                     {{ $order->shipping_country_name }}
                 </span>
