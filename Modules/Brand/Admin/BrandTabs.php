@@ -12,8 +12,8 @@ class BrandTabs extends Tabs {
                 ->active()
                 ->add($this->general())
                 ->add($this->images())
-                ->add($this->seo())
-                ->add($this->users());
+                ->add($this->seo());
+//                ->add($this->users());
     }
 
     private function general() {
