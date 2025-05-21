@@ -12,7 +12,7 @@
             {{ $order->shipping_address_2 }}
             <br>
             @endif
-            { {{$order->shipping_floor}}
+           {{$order->shipping_floor}}
             <br>
             {{ $order->shipping_country_name }}
         </address>
