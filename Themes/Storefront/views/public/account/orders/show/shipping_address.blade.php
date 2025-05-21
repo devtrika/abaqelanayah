@@ -9,17 +9,10 @@
             <br>
 
             @if ($order->shipping_address_2)
-                {{ $order->shipping_address_2 }}
-                <br>
+            {{ $order->shipping_address_2 }}
+            <br>
             @endif
-            {{ \Modules\Page\Entities\City::where('id',$order->shipping_city)->first()['name'] }}, 
-            {{  \Modules\Page\Entities\Region::where('id',$order->shipping_region)->first()['name']}},
-            {{$order->shipping_block}},
-            {{$order->shipping_street}},
-            {{$order->shipping_avenue}},
-            {{$order->shipping_building}},
-            {{$order->shipping_floor}},
-            {{$order->shipping_flat}}
+            { {{$order->shipping_floor}}
             <br>
             {{ $order->shipping_country_name }}
         </address>

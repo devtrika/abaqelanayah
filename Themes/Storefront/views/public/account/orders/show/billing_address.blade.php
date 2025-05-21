@@ -13,14 +13,7 @@
             <br>
             @endif
 
-            {{ \Modules\Page\Entities\City::where('id',$order->billing_city)->first()['name'] }},
-            {{  \Modules\Page\Entities\Region::where('id',$order->billing_region)->first()['name']}} ,
-            {{$order->billing_block}},
-            {{$order->billing_street}},
-            {{$order->billing_avenue}},
-            {{$order->billing_building}},
-            {{$order->billing_floor}},
-            {{$order->billing_flat}}
+            {{$order->billing_floor}}
 
             <br>
             {{ $order->billing_country_name }}
