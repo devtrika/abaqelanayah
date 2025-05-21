@@ -47,7 +47,7 @@ class OrderService {
         'billing_last_name' => $request->billing['last_name'],
         'billing_address_1' => $request->billing['address_1'],
         'billing_address_2' => $request->billing['address_2'] ?? null,
-        'billing_city' => $request->billing['city'],
+//        'billing_city' => $request->billing['city'],
 //            'billing_state' => $request->billing['state'],
 //            'billing_zip' => $request->billing['zip'],
 //        'billing_region' => $request->billing['region'],

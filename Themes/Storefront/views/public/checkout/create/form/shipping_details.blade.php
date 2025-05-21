@@ -139,12 +139,19 @@
                                 class="form-control"
                                 >
                             <label for="shipping-floor">
-                                {{ trans('checkout::attributes.floor') }}
+                                {{ trans('checkout::attributes.floor') }}<span>*</span>
                             </label>
                             @if(Auth::check())
                             <input type="hidden" name="" ref="floor" value="{{Auth::user()->floor}}">
 
                             @endif
+                            
+                            <span
+                                class="error-message"
+                                v-if="errors.has('shipping.floor')"
+                                v-text="errors.get('shipping.floor')"
+                                >
+                            </span>
                         </div>
                     </div>
                     
