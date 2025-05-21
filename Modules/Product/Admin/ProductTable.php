@@ -37,8 +37,8 @@ class ProductTable extends AdminTable {
                         return "<span class='m-r-5'>{$price}</span>";
                     });
                         })->editColumn('model', function ($product) {
-                            return $product->model;
-                        })->editColumn('serialnumber', function ($product) {
+                    return $product->model;
+                })->editColumn('serialnumber', function ($product) {
                     return $product->serialnumber;
                 });
     }
