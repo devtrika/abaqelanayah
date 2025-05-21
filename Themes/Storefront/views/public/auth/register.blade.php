@@ -222,29 +222,25 @@
             </div>
         </div>
     </div>
-    <select  id="p-nhb-back" style="display:none" >
-        @foreach($regions as $region)
-        <option class="region_{{$region['city_id']}}" data-val="{{$region['city_id']}}" value="{{$region['id']}}">{{$region['name']}}</option>
-        @endforeach
-    </select>
+   
 </section>
 @endsection
 @push('scripts')
 {{-- datepicker --}}
 <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.0/dist/js/datepicker-full.min.js"></script>
 <script>
-                                $(document).ready(function () {
-                                    changecity();
-                                });
+//                                $(document).ready(function () {
+//                                    changecity();
+//                                });
 
-                                function changecity() {
-                                    var city = document.getElementById('city').value;
-                                    var $options = $('#region')
-                                            .val('')
-                                            .find('option')
-                                            .remove();
-                                    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
-
-                                }
+//                                function changecity() {
+//                                    var city = document.getElementById('city').value;
+//                                    var $options = $('#region')
+//                                            .val('')
+//                                            .find('option')
+//                                            .remove();
+//                                    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
+//
+//                                }
 </script>
 @endpush
