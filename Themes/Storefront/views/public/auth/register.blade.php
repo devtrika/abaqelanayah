@@ -186,7 +186,7 @@
                             </div>
 
                             <div class="form-group floating-input">
-                                <input type="tel" maxlength="13" name="phone" value="{{ old('phone') }}" id="phone" class="form-control" placeholder=" ">
+                                <input type="tel" maxlength="13" name="phone" value="{{ old('phone') }}" id="phone" class="form-control" placeholder="551234567">
                                 <label for="phone">
                                     {{ trans('checkout::attributes.customer_phone') }}<span>*</span>
                                 </label>
