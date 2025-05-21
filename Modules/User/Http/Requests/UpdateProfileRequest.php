@@ -31,7 +31,7 @@ class UpdateProfileRequest extends Request {
 //            'building' => 'required',
             'floor' => 'required',
 //            'birthday' => 'required',
-            'phone' => 'required'
+//            'phone' => 'required'
         ];
     }
 

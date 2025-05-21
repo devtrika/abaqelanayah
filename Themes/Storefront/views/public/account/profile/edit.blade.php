@@ -62,7 +62,7 @@
                             @enderror
                         </div>
 
-         
+
                         <div class="form-group floating-input">
                             <input type="password" name="password" id="password" class="form-control" placeholder=" ">
 
