@@ -54,7 +54,7 @@
                     <input type="text" name="phone" value="{{ old('phone') }}" id="phone" class="form-control">
 
                     @error('phone')
-                    <span class="error-message">{{ phone }}</span>
+                    <span class="error-message">{{ $phone }}</span>
                     @enderror
                 </div>
 
