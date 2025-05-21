@@ -33,8 +33,8 @@ class RegisterRequest extends Request {
             'floor' => 'required',
 //            'birthday' => 'required',
             'phone' => 'required',
-            'captcha' => 'required|captcha',
-            'privacy_policy' => 'accepted',
+//            'captcha' => 'required|captcha',
+//            'privacy_policy' => 'accepted',
         ];
     }
 
