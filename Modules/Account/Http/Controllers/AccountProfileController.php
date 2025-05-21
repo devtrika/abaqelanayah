@@ -45,7 +45,7 @@ class AccountProfileController {
         $user->floor = $request['floor'];
         $user->flat = $request['flat'];
         $user->birthday = $request['birthday'];
-        $user->phone = $request['phone'];
+//        $user->phone = $request['phone'];
         $user->save();
 
         if ($request['password']) {
