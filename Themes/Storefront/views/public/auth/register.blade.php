@@ -75,7 +75,7 @@
                         {{ trans('checkout::attributes.floor') }}<span>*</span>
                     </label>
 
-                    <textarea name="textarea" name="floor"  class="form-control" >
+                    <textarea name="floor"  class="form-control" >
                         {{ old('floor') }}
                     </textarea>
                     @error('last_name')
