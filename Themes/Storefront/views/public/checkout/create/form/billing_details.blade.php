@@ -119,26 +119,32 @@
                 </span>
             </div>
         </div>
-   
-            <div class="col-md-9">
-                <div class="form-group floating-input">
-                    <input
-                        type="text"
-                        name="billing[floor]"
-                        v-model="form.billing.floor"
-                        id="billing-floor"
-                        class="form-control"
-                        >
-                    <label for="billing-floor">
-                        {{ trans('checkout::attributes.floor') }}
-                    </label>
-                    @if(Auth::check())
-                    <input type="hidden" name="" ref="floor" value="{{Auth::user()->floor}}">
 
-                    @endif
-                </div>
+        <div class="col-md-9">
+            <div class="form-group floating-input">
+                <input
+                    type="text"
+                    name="billing[floor]"
+                    v-model="form.billing.floor"
+                    id="billing-floor"
+                    class="form-control"
+                    >
+                <label for="billing-floor">
+                    {{ trans('checkout::attributes.floor') }}<span>*</span>
+                </label>
+                @if(Auth::check())
+                <input type="hidden" name="" ref="floor" value="{{Auth::user()->floor}}">
+
+                @endif
+                <span
+                    class="error-message"
+                    v-if="errors.has('billing.floor')"
+                    v-text="errors.get('billing.floor')"
+                    >
+                </span>
             </div>
-  
+        </div>
+
     </div>
 </div>
 

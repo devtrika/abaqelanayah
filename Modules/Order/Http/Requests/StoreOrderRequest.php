@@ -45,7 +45,7 @@ class StoreOrderRequest extends Request {
             /////////////////////////////////////
             'billing.country' => ['required', Rule::in(Country::supportedCodes())],
 //            'billing.state' => 'required',
-            'create_an_account' => 'boolean',
+//            'create_an_account' => 'boolean',
             'password' => 'required_if:create_an_account,1',
             'ship_to_different_address' => 'boolean',
             'shipping.first_name' => 'required_if:ship_to_a_different_address,1',
