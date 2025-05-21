@@ -35,7 +35,7 @@
             {data: 'email', name: 'email'},
             {data: 'phone', name: 'phone'},
             {data: 'last_login', name: 'last_login', searchable: false},
-            {data: 'created', name: 'created_at'},
+            {data: 'created', name: 'created_at'}
         ]
     });
 </script>
