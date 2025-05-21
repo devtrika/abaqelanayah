@@ -198,8 +198,4 @@
     </div>
 </div>
 
-<select  id="p-nhb-back" style="display:none" >
-    @foreach($regions as $region)
-    <option class="region_{{$region['city_id']}}" data-val="{{$region['city_id']}}" value="{{$region['id']}}">{{$region['name']}}</option>
-    @endforeach
-</select>
+
