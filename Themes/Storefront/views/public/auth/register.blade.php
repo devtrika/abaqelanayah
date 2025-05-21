@@ -71,7 +71,7 @@
                     @enderror
                 </div>
                 <div class="form-group">
-                    <label for="last-name">
+                    <label for="floor">
                         {{ trans('checkout::attributes.floor') }}<span>*</span>
                     </label>
 
