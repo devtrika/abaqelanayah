@@ -24,17 +24,17 @@ class RegisterRequest extends Request {
             'last_name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => 'required|confirmed|min:6',
-            'city' => 'required',
-            'region' => 'required',
-            'block' => 'required',
-            'street' => 'required',
+//            'city' => 'required',
+//            'region' => 'required',
+//            'block' => 'required',
+//            'street' => 'required',
 //            'avenue' => 'required',
-            'building' => 'required',
-//            'floor' => 'required',
-            'birthday' => 'required',
-            'phone' => 'required'
-//            'captcha' => 'required|captcha',
-//            'privacy_policy' => 'accepted',
+//            'building' => 'required',
+            'floor' => 'required',
+//            'birthday' => 'required',
+            'phone' => 'required',
+            'captcha' => 'required|captcha',
+            'privacy_policy' => 'accepted',
         ];
     }
 
