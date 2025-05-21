@@ -12,7 +12,7 @@
                 </div>-->
         <!--        <div id='div_notinmain' >
                 </div>-->
-        {{ Form::checkbox('compare', trans('storefront::product.compare'), trans('attribute::admin.table.yes'),$errors, $product) }}
+        <!--{{ Form::checkbox('compare', trans('storefront::product.compare'), trans('attribute::admin.table.yes'),$errors, $product) }}-->
         <!--{{ Form::checkbox('banner', trans('storefront::product.banner'), trans('attribute::admin.table.yes'),$errors, $product) }}-->
         {{ Form::select('brand_id', trans('product::attributes.brand_id'), $errors, $brands, $product) }}
         {{ Form::select('categories', trans('product::attributes.categories'), $errors, $categories, $product, ['class' => 'selectize prevent-creation', 'multiple' => true]) }}

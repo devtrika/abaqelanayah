@@ -138,14 +138,14 @@
                                         @nice-select-updated="updatePrice"
                                         id="product-form"
                                 >
-                                <!-- <div class="product-variants">
+                                 <div class="product-variants">
                                         @foreach ($product->options as $option)
                                     @includeIf("public.products.show.custom_options.{$option->type}")
                                 @endforeach
-                                        </div> -->
+                                        </div> 
 
                                     <div class="details-info-middle-actions flex-row flex-wrap">
-                                    <!-- <div class="number-picker">
+                                     <div class="number-picker">
                                             <label for="qty">{{ trans('storefront::product.quantity') }}</label>
 
                                             <div class="input-group-quantity">
@@ -166,7 +166,7 @@
                                                     <button type="button" class="btn btn-number btn-minus" data-type="minus" disabled> - </button>
                                                 </span>
                                             </div>
-                                        </div> -->
+                                        </div> 
 
                                         <button
                                                 type="submit"
@@ -188,8 +188,6 @@
                                             <i class="la-heart" :class="inWishlist ? 'las' : 'lar'"></i>
                                         <!-- {{ trans('storefront::product.wishlist') }} -->
                                         </button>
-@if($product->is_bundle != '1')
-@if($product->compare == '1')
                                         <button
                                                 class="btn btn-compare px-2"
                                                 :class="{ 'added': inCompareList }"
@@ -199,8 +197,7 @@
                                             <i class="las la-random"></i>
                                             {{ trans('storefront::product.compare') }}
                                         </button>
-@endif
-@endif
+
                                     </div>
 
                                     {{-- <p class="partners-discount mt-4"><span class="text-white">*</span>
@@ -357,48 +354,7 @@
             @endif
             <!-- end bundles-offer-section -->
 
-            {{-- apps-section --}}
-            @if($product->banner == '1')
-            <section class="apps-section col-xl-16 mx-auto pt-4 pb-1">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-lg-8 mb-3 mb-sm-4">
-                            <div class="apps-images d-flex justify-content-center align-items-end flwx-wrap">
-                                <div class="app-image mx-2">
-                                    <img src="/custom-theme/images/apps/Microsoft-Teams.png" alt="app image" class="mw-100">
-                                </div>
-            
-                                <div class="app-image mx-2">
-                                    <img src="/custom-theme/images/apps/Microsoft-Office.png" alt="app image" class="mw-100">
-                                </div>
-    
-                                <div class="app-image mx-2">
-                                    <img src="/custom-theme/images/apps/zoom.png" alt="app image" class="mw-100">
-                                </div>
-    
-                                <div class="app-image mx-2">
-                                    <img src="/custom-theme/images/apps/google-meet.png" alt="app image" class="mw-100">
-                                </div>
-    
-                                <div class="app-image mx-2">
-                                    <img src="/custom-theme/images/apps/google-classroom.png" alt="app image" class="mw-100">
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-lg-10 mb-3 mb-sm-4">
-                            <div class="text-content">
-                                <h3 class="heading font-weight-bold text-center text-lg-left">
-                                    {{ trans('storefront::index.enjohoffersbundles') }}
-                                    
-                                </h3>
-                            </div>
-                        </div>
-                    </div>                
-                </div>
-            </section>
-            @endif
-            {{-- end apps-section --}}
+           
             
             <div class="product-details-container">
                 {!! $product->description !!}
