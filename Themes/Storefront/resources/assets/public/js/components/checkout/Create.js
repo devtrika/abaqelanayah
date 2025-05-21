@@ -64,53 +64,53 @@ export default {
     },
 
     watch: {
-        'form.billing.city': function (newCity) {
-            if (newCity) {
-                this.addTaxes();
-            }
-        },
-
-        'form.shipping.city': function (newCity) {
-            if (newCity) {
-                this.addTaxes();
-            }
-        },
-        'form.billing.region': function (newRegion) {
-            if (newRegion) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.region': function (newRegion) {
-            if (newRegion) {
-                this.addTaxes();
-            }
-        },
-        'form.billing.block': function (newblock) {
-            if (newblock) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.block': function (newblock) {
-            if (newblock) {
-                this.addTaxes();
-            }
-        },
-        'form.billing.avenue': function (avenue) {
-            if (avenue) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.avenue': function (avenue) {
-            if (avenue) {
-                this.addTaxes();
-            }
-        },
-        'form.billing.building': function (building) {
-            if (building) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.building': function (building) {
-            if (building) {
-                this.addTaxes();
-            }
-        },
+//        'form.billing.city': function (newCity) {
+//            if (newCity) {
+//                this.addTaxes();
+//            }
+//        },
+//
+//        'form.shipping.city': function (newCity) {
+//            if (newCity) {
+//                this.addTaxes();
+//            }
+//        },
+//        'form.billing.region': function (newRegion) {
+//            if (newRegion) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.region': function (newRegion) {
+//            if (newRegion) {
+//                this.addTaxes();
+//            }
+//        },
+//        'form.billing.block': function (newblock) {
+//            if (newblock) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.block': function (newblock) {
+//            if (newblock) {
+//                this.addTaxes();
+//            }
+//        },
+//        'form.billing.avenue': function (avenue) {
+//            if (avenue) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.avenue': function (avenue) {
+//            if (avenue) {
+//                this.addTaxes();
+//            }
+//        },
+//        'form.billing.building': function (building) {
+//            if (building) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.building': function (building) {
+//            if (building) {
+//                this.addTaxes();
+//            }
+//        },
         'form.billing.floor': function (floor) {
             if (floor) {
                 this.addTaxes();
@@ -120,24 +120,24 @@ export default {
                 this.addTaxes();
             }
         },
-        'form.billing.flat': function (flat) {
-            if (flat) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.flat': function (flat) {
-            if (flat) {
-                this.addTaxes();
-            }
-        },
-        'form.billing.street': function (street) {
-            if (street) {
-                this.addTaxes();
-            }
-        }, 'form.shipping.street': function (street) {
-            if (street) {
-                this.addTaxes();
-            }
-        },
+//        'form.billing.flat': function (flat) {
+//            if (flat) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.flat': function (flat) {
+//            if (flat) {
+//                this.addTaxes();
+//            }
+//        },
+//        'form.billing.street': function (street) {
+//            if (street) {
+//                this.addTaxes();
+//            }
+//        }, 'form.shipping.street': function (street) {
+//            if (street) {
+//                this.addTaxes();
+//            }
+//        },
 //        'form.billing.zip': function (newZip) {
 //            if (newZip) {
 //                this.addTaxes();
@@ -150,17 +150,17 @@ export default {
 //            }
 //        },
 
-        'form.billing.state': function (newState) {
-            if (newState) {
-                this.addTaxes();
-            }
-        },
-
-        'form.shipping.state': function (newState) {
-            if (newState) {
-                this.addTaxes();
-            }
-        },
+//        'form.billing.state': function (newState) {
+//            if (newState) {
+//                this.addTaxes();
+//            }
+//        },
+//
+//        'form.shipping.state': function (newState) {
+//            if (newState) {
+//                this.addTaxes();
+//            }
+//        },
 
         'form.ship_to_a_different_address': function () {
             this.addTaxes();
@@ -215,34 +215,34 @@ export default {
             this.form.billing.first_name = this.$refs.first_name.value;
             this.form.billing.last_name = this.$refs.last_name.value;
             this.form.billing.address_1 = this.$refs.address.value;
-            this.form.billing.city = this.$refs.city.value;
-            this.form.billing.region = this.$refs.region.value;
+//            this.form.billing.city = this.$refs.city.value;
+//            this.form.billing.region = this.$refs.region.value;
             /////////////////////////////////////
-            this.form.billing.block = this.$refs.block.value;
-            this.form.billing.street = this.$refs.street.value;
-            this.form.billing.avenue = this.$refs.avenue.value;
-            this.form.billing.building = this.$refs.building.value;
+//            this.form.billing.block = this.$refs.block.value;
+//            this.form.billing.street = this.$refs.street.value;
+//            this.form.billing.avenue = this.$refs.avenue.value;
+//            this.form.billing.building = this.$refs.building.value;
             this.form.billing.floor = this.$refs.floor.value;
-            this.form.billing.flat = this.$refs.flat.value;
+//            this.form.billing.flat = this.$refs.flat.value;
             //////////////////////////
 
         }
     },
 
     methods: {
-        changeBillingCity(city) {
-            this.$set(this.form.billing, 'city', city);
-        },
-
-        changeShippingCity(city) {
-            this.$set(this.form.shipping, 'city', city);
-        },
-        changeShippingRegion(region) {
-            this.$set(this.form.shipping, 'region', region);
-        },
-        changeBillingRegion(region) {
-            this.$set(this.form.billing, 'region', region);
-        },
+//        changeBillingCity(city) {
+//            this.$set(this.form.billing, 'city', city);
+//        },
+//
+//        changeShippingCity(city) {
+//            this.$set(this.form.shipping, 'city', city);
+//        },
+//        changeShippingRegion(region) {
+//            this.$set(this.form.shipping, 'region', region);
+//        },
+//        changeBillingRegion(region) {
+//            this.$set(this.form.billing, 'region', region);
+//        },
 ////////////////////////////////////////////
 // changeShippingBlock(block) {
 //            this.$set(this.form.shipping, 'block', block);
@@ -450,19 +450,19 @@ export default {
                         email: this.form.customer_email,
                         name: `${this.form.billing.first_name} ${this.form.billing.last_name}`,
                         address: {
-                            city: this.form.billing.city,
-                            country: this.form.billing.country,
+//                            city: this.form.billing.city,
+//                            country: this.form.billing.country,
                             line1: this.form.billing.address_1,
                             line2: this.form.billing.address_2,
 //                            postal_code: this.form.billing.zip,
-                            region: this.form.billing.region,
+//                            region: this.form.billing.region,
                             ////////////////////////////////////////
-                            block: this.form.billing.block,
-                            street: this.form.billing.street,
-                            avenue: this.form.billing.avenue,
-                            building: this.form.billing.building,
-                            floor: this.form.billing.floor,
-                            flat: this.form.billing.flat,
+//                            block: this.form.billing.block,
+//                            street: this.form.billing.street,
+//                            avenue: this.form.billing.avenue,
+//                            building: this.form.billing.building,
+                            floor: this.form.billing.floor
+//                            flat: this.form.billing.flat,
 
                         },
                     },

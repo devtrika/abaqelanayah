@@ -52,38 +52,5 @@
 @endif
 @endpush
 @push('scripts')
-<script>
-$(document).ready(function () {
-    changecity();
-    changeshippingcity();
-//document.getElementById('knet').checked=true
-});
 
-function changecity() {
-    var city = document.getElementById('billing-city').value;
-
-    var city = document.getElementById('billing-city').value;
-    var $options = $('#billing-region')
-            .val('')
-            .find('option')
-            .remove();
-    $("#billing-region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
-    @if(Auth::check())
-    $("#billing-region").val('{!! Auth::user()["region"] !!}');
-@endif
-
-}
-function changeshippingcity() {
-    var city = document.getElementById('shipping-city').value;
-    var $options = $('#shipping-region')
-            .val('')
-            .find('option')
-            .remove();
-    $("#shipping-region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
-    
-      @if(Auth::check())
-    $("#shipping-region").val('{!! Auth::user()["region"] !!}');
-@endif
-}
-</script>
 @endpush
