@@ -23,7 +23,7 @@ class OrderTable extends AdminTable {
                             return $order->customer_email;
                         })->addColumn('address', function ($order) {
                             $fulldata = \Modules\Order\Entities\Order::where('id', $order['id'])->first();
-                            $address = $fulldata->shipping_flat;
+                            $address = $fulldata->shipping_floor;
                             return $address;
                         })->editColumn('total', function ($order) {
                             return $order->total->format();
