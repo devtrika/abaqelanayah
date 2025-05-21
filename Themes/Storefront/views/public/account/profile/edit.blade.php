@@ -52,7 +52,7 @@
                             @enderror
                         </div>
                         <div class="form-group floating-input">
-                            <input type="text" maxlength="13" name="phone" value="{{ old('phone', $account->phone) }}" id="phone" class="form-control" placeholder=" ">
+                            <input type="text" maxlength="13" name="phone" value="{{ old('phone', $account->phone) }}" disabled="disabled" id="phone" class="form-control" placeholder=" ">
 
                             <label for="phone">
                                 {{ trans('checkout::attributes.customer_phone') }}<span>*</span>
@@ -93,107 +93,17 @@
                             <span class="error-message">{{ $message }}</span>
                             @enderror
                         </div>
-
-                    </div>
-
-                    <div class="col-md-9">
-
-                        <div class="form-group floating-input ">
-                            <select onchange="changecity()" name="city" id="city"   class="form-control custom-select">
-                                <?php
-                                $cities = Modules\Page\Entities\City::where('is_active', '1')->get();
-                                $cities_array = Modules\Page\Entities\City::pluck('id')->toArray();
-                                ?>
-                                <option value="">{{ trans('checkout::attributes.billing.city') }}</option>
-                                @foreach($cities as $city)
-                                <option {{$city['id'] ==$account->city ?'selected':'' }}  value="{{$city['id']}}">{{$city['name']}}</option>
-                                @endforeach
-                            </select>
-                            <label for="city">
-                                {{ trans('checkout::attributes.city') }}  <span>*</span>
-                            </label>
-
-                            @error('city')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <?php $regions = Modules\Page\Entities\Region::wherein('city_id', $cities_array)->get(); ?>
-                        <div class="form-group floating-input ">
-                            <select name="region" id="region"  class="form-control custom-select">
-                                <option  >{{ trans('checkout::attributes.region') }}</option>
-
-                                @foreach($regions as $region)
-                                <option {{$region['id'] ==$account->region ?'selected':'' }} class="region_{{$region['city_id']}}" value="{{$region['id']}}">{{$region['name']}}</option>
-                                @endforeach
-                            </select>
-                            <label for="region">
-                                {{ trans('checkout::attributes.region') }}    <span>*</span>
-                            </label>
-                            @error('region')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="form-group floating-input col p-0">
-                            <input type="text" name="block" id="block" value="{{ old('block', $account->block) }}"  class="form-control" placeholder=" ">
-                            <label for="block">
-                                {{ trans('checkout::attributes.block') }}<span>*</span>
-                            </label>
-
-                            @error('block')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group floating-input col p-0">
-                            <input type="text" name="street" id="street" value="{{ old('street', $account->street) }}" class="form-control" placeholder=" ">
-                            <label for="street">
-                                {{ trans('checkout::attributes.street') }}<span>*</span>
-                            </label>
-
-                            @error('street')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
                         <div class="form-group floating-input">
-                            <input type="text" name="avenue" id="avenue" value="{{ old('avenue', $account->avenue) }}" class="form-control" placeholder=" ">
-                            <label for="avenue">
-                                {{ trans('checkout::attributes.avenue') }}
-                            </label>
-
-                            @error('avenue')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group floating-input">
-                            <input type="text" name="building" id="building" value="{{ old('building', $account->building) }}" class="form-control" placeholder=" ">
-                            <label for="building">
-                                {{ trans('checkout::attributes.building_house') }}<span>*</span>
-                            </label>
-
-                            @error('building')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group floating-input">
-                            <input type="text" name="floor" id="floor" value="{{ old('floor', $account->floor) }}" class="form-control" placeholder=" ">
+                            <textarea name="floor" id="floor" class="form-control">
+                                {{ old('floor', $account->floor) }}
+                            </textarea>
                             <label for="floor">
                                 {{ trans('checkout::attributes.floor') }}
                             </label>
-
-                            @error('floor')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="form-group floating-input">
-                            <input type="text" name="flat" id="flat" value="{{ old('flat', $account->flat) }}" class="form-control" placeholder=" ">
-                            <label for="flat">
-                                {{ trans('checkout::attributes.flat') }}
-                            </label>
                         </div>
                     </div>
+
+
 
 
 
@@ -214,20 +124,20 @@
 {{-- datepicker --}}
 <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.0/dist/js/datepicker-full.min.js"></script>
 <script>
-                                $(document).ready(function () {
-                                    debugger
-                                    changecity();
-                                });
+$(document).ready(function () {
+    debugger
+    changecity();
+});
 
-                                function changecity() {
-                                    var city = document.getElementById('city').value;
-                                    var $options = $('#region')
-                                            .val('')
-                                            .find('option')
-                                            .remove();
-                                    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
-                                    $("#region").val('{!! $account["region"] !!}');
-                                }
+function changecity() {
+    var city = document.getElementById('city').value;
+    var $options = $('#region')
+            .val('')
+            .find('option')
+            .remove();
+    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
+    $("#region").val('{!! $account["region"] !!}');
+}
 
 </script>
 @endpush

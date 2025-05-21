@@ -23,14 +23,14 @@ class UpdateProfileRequest extends Request {
             'first_name' => 'required',
             'last_name' => 'required',
             'password' => 'nullable|confirmed|min:6',
-            'city' => 'required',
-            'region' => 'required',
-            'block' => 'required',
-            'street' => 'required',
+//            'city' => 'required',
+//            'region' => 'required',
+//            'block' => 'required',
+//            'street' => 'required',
 //            'avenue' => 'required',
-            'building' => 'required',
-//            'floor' => 'required',
-            'birthday' => 'required',
+//            'building' => 'required',
+            'floor' => 'required',
+//            'birthday' => 'required',
             'phone' => 'required'
         ];
     }
@@ -47,5 +47,4 @@ class UpdateProfileRequest extends Request {
 
         unset($this['password']);
     }
-
 }

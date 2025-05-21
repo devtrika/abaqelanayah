@@ -35,7 +35,7 @@ class AccountProfileController {
             $this->bcryptPassword($request);
             $user->password = $request['password'];
         }
-        $user->phone = $request['phone'];
+//        $user->phone = $request['phone'];
         $user->city = $request['city'];
         $user->region = $request['region'];
         $user->block = $request['block'];

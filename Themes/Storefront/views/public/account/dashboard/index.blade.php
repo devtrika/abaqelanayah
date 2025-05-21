@@ -43,14 +43,10 @@
                                         <i class="las la-phone"></i>
                                         <span>{{ $account->phone }}</span>
                                     </li>
-                                    <li>
-                                        <i class="las la-calendar"></i>
-                                        <span>{{ $account->birthday}}</span>
-                                    </li>
+                                  
                                     <li>
                                         <i class="las la-map-marker"></i>
-                                        <span>{{ Modules\Page\Entities\City::where('id',$account->city)->first()['name'] .' _ ' .  Modules\Page\Entities\Region::where('id',$account->region)->first()['name']
-                                                        . ' _ ' . $account->block. ' _ ' . $account->street. ' _ ' . $account->avenue. ' _ ' . $account->building. ' _ ' . $account->floor. ' _ ' . $account->flat}}</span>
+                                        <span>{{ $account->floor}}</span>
                                     </li>
                                     </ul>
                             </div>
