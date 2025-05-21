@@ -53,8 +53,7 @@
 
                                         </div>-->
                                     </li>
-                                    <li class="nav-item"><a href="/bundles" class="nav-link p-2 menu-item @if(Request::is($lang.'/bundles')||Request::is($lang.'/bundles/*'))active @endif">{{$lang=='en'  ? 'Bundles':'الباقات'}}</a></li>
-                                    <li class="nav-item"><a href="/partners" class="nav-link p-2 menu-item  @if(Request::is($lang.'/partners')||Request::is($lang.'/partners/*'))active @endif ">{{$lang=='en'  ? 'Partners':'الشركاء'}}</a></li>
+                                    <!--<li class="nav-item"><a href="/bundles" class="nav-link p-2 menu-item @if(Request::is($lang.'/bundles')||Request::is($lang.'/bundles/*'))active @endif">{{$lang=='en'  ? 'Bundles':'الباقات'}}</a></li>-->
 
                                     <li class="nav-item"><a href="{{ route('compare.index') }}" class="nav-link p-2 menu-item @if(Request::is($lang.'/compare')||Request::is($lang.'/compare/*'))active @endif">{{ trans('storefront::layout.compare') }} (<span v-text="compareListCount"></span>)</a></li>
 
