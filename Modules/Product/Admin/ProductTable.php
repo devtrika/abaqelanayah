@@ -36,11 +36,14 @@ class ProductTable extends AdminTable {
 
                                 return "<span class='m-r-5'>{$price}</span>";
                             });
-                        })->editColumn('is_bundle', function ($product) {
-                    return $product->is_bundle == '1' ? trans('attribute::admin.table.yes') : trans('attribute::admin.table.no');
-                })->editColumn('inmain', function ($product) {
-                    return $product->is_bundle == '1' ? trans('attribute::admin.table.yes') : trans('attribute::admin.table.no');
-                })->editColumn('model', function ($product) {
+                        })
+//                                ->editColumn('is_bundle', function ($product) {
+//                    return $product->is_bundle == '1' ? trans('attribute::admin.table.yes') : trans('attribute::admin.table.no');
+//                })
+//                        ->editColumn('inmain', function ($product) {
+//                    return $product->is_bundle == '1' ? trans('attribute::admin.table.yes') : trans('attribute::admin.table.no');
+//                })
+                        ->editColumn('model', function ($product) {
                     return $product->model;
                 })->editColumn('serialnumber', function ($product) {
                     return $product->serialnumber;
