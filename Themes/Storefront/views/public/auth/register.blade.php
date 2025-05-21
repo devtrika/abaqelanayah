@@ -195,7 +195,7 @@
                                 @enderror
                             </div>
                             <div class="form-group floating-input">
-                                <textarea name="floor" id="floor" class="form-control" placeholder="{{ trans('checkout::attributes.floor') }} " >
+                                <textarea name="floor" id="floor" class="form-control">
                                 {{ old('floor') }}
                                 </textarea>
                                 <label for="floor">

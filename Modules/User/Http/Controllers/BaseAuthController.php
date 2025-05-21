@@ -150,10 +150,10 @@ abstract class BaseAuthController extends Controller {
         ]));
 
         $this->assignCustomerRole($user);
-        if (setting('welcome_email')) {
-            Mail::to($request->email)
-                    ->send(new Welcome($user));
-        }
+//        if (setting('welcome_email')) {
+//            Mail::to($request->email)
+//                    ->send(new Welcome($user));
+//        }
 
         return redirect($this->loginUrl())
                         ->withSuccess(trans('user::messages.users.account_created'));
