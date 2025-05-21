@@ -23,73 +23,12 @@
 
 
     </div>
-    <?php
-    $arr = explode(' ', trim($product->name));
-    $products = Modules\Product\Entities\Product::select([
-                        'products.id As id',
-                        'cs.name As name'
-                    ])
-                    ->join('product_translations AS cs', 'cs.product_id', '=', 'products.id')->
-                    where('cs.locale', 'ar')->get();
-    ?>
+  
 </div>
-<div>
-    <div  id="div_colors">
-        <div class="row" >
-            <?php $prdcolors = \Modules\Product\Entities\ProductColor::where('product_id', $product->id)->get(); ?>
-            @foreach( $prdcolors as $prdc)
-            <div class="col-md-8">
-                <select name="products[]" class="form-control">
-                    <option value="">{{trans('admin::dashboard.total_products').'_' . $arr[0]}}</option>
-                    @foreach($products as $pr)
-                    <option {{$pr["id"] == $prdc['other'] ?'selected' :''}} value="{{$pr['id']}}">{{$pr['name']}}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-2">
-                <input type='color' name='colors[]' class='colorpicker' value="{{$prdc['color']}}" />
-            </div>
-            @endforeach
-            <div class="col-md-8">
-                <select name="products[]" class="form-control">
-                    <option value="">{{trans('admin::dashboard.total_products').'_' . $arr[0]}}</option>
 
-                    @foreach($products as $pr)
-                    <option  value="{{$pr['id']}}">{{$pr['name']}}</option>
-                    @endforeach
-                </select>        </div>
-            <div class="col-md-2">
-                <input type='color' name='colors[]' class='colorpicker' />
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row text-center" id="div_plus" >
-    <div class="col-md-4"></div>
 
-    <div class="col-md-1" style="cursor: pointer;"  onclick="adddiv()" style="font-size: 18px">+</div>
 
-</div>
-<div  id="div_hide" style="display: none;">
-    <div class="row">
-        <div class="col-md-8">
-            <select name="products[]" class="form-control">
-                <option value="">{{trans('admin::dashboard.total_products').'_' . $arr[0]}}</option>
-                @foreach($products as $pr)
-                <option  value="{{$pr['id']}}">{{$pr['name']}}</option>
-                @endforeach
-            </select>    </div>
-        <div class="col-md-2">
-            <input type='color' name='colors[]' class='colorpicker' />
-        </div>
-    </div>
-</div>
 @push('scripts')
-<script>
-    function adddiv() {
-        document.getElementById("div_colors").insertAdjacentHTML('afterend', document.getElementById('div_hide').innerHTML);
-    }
 
-</script>
 @endpush
 
