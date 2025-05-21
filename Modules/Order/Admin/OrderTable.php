@@ -15,8 +15,8 @@ class OrderTable extends AdminTable {
         return $this->newTable()
                         ->addColumn('customer_name', function ($order) {
                             return $order->customer_full_name;
-                        }) ->addColumn('customer_phone', function ($order) {
-                           
+                        })->addColumn('customer_phone', function ($order) {
+
                             return $order->customer_phone;
                         })->addColumn('address', function ($order) {
                             $fulldata = \Modules\Order\Entities\Order::where('id', $order['id'])->first();
@@ -60,5 +60,4 @@ class OrderTable extends AdminTable {
                     return '';
                 });
     }
-
 }

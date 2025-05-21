@@ -269,7 +269,7 @@ class CheckoutController extends Controller {
             curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
             curl_setopt($curl, CURLOPT_POSTFIELDS, $params);
             $result = curl_exec($curl);
-            $url = url('/nbk/'.$order->print);
+            $url = url('/nbk/' . $order->print);
             return response()->json([
                         'redirectUrl' => $url,
             ]);
@@ -415,5 +415,4 @@ class CheckoutController extends Controller {
         }
         return redirect('/checkout')->withInput()->withError(trans('admin::messages.payment_fail'));
     }
-
 }

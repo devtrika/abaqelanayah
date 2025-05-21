@@ -3,7 +3,7 @@
 @section('title', trans('user::auth.register'))
 
 @section('content')
-    <!-- <section class="form-wrap register-wrap">
+     <section class="form-wrap register-wrap">
         <div class="container">
             <div class="form-wrap-inner register-wrap-inner">
                 <h2>{{ trans('user::auth.register') }}</h2>
@@ -109,7 +109,7 @@
                 </a>
             </div>
         </div>
-    </section> -->
+    </section> 
 
 <section class="form-wrap register-wrap flex-grow-1 m-0 py-5 d-flex align-items-center bg-light">
     <div class="container">
