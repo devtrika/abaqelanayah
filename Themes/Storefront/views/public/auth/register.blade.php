@@ -76,8 +76,9 @@
                         {{ trans('checkout::attributes.floor') }}<span>*</span>
                     </label>
 
-                    <input type="textarea" name="floor" value="{{ old('floor') }}" id="last-name" class="form-control">
-
+                    <textarea name="textarea"  class="form-control" >
+                        {{ old('floor') }}
+                    </textarea>
                     @error('last_name')
                     <span class="error-message">{{ $message }}</span>
                     @enderror
@@ -128,18 +129,18 @@
 {{-- datepicker --}}
 <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.0/dist/js/datepicker-full.min.js"></script>
 <script>
-                                $(document).ready(function () {
-                                    changecity();
-                                });
+$(document).ready(function () {
+    changecity();
+});
 
-                                function changecity() {
-                                    var city = document.getElementById('city').value;
-                                    var $options = $('#region')
-                                            .val('')
-                                            .find('option')
-                                            .remove();
-                                    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
+function changecity() {
+    var city = document.getElementById('city').value;
+    var $options = $('#region')
+            .val('')
+            .find('option')
+            .remove();
+    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
 
-                                }
+}
 </script>
 @endpush
