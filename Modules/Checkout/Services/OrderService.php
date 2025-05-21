@@ -50,14 +50,14 @@ class OrderService {
         'billing_city' => $request->billing['city'],
 //            'billing_state' => $request->billing['state'],
 //            'billing_zip' => $request->billing['zip'],
-        'billing_region' => $request->billing['region'],
+//        'billing_region' => $request->billing['region'],
         /////////////////////////////////////////////
-        'billing_block' => $request->billing['block'],
-        'billing_street' => $request->billing['street'],
-        'billing_avenue' => $request->billing['avenue']?? null,
-        'billing_building' => $request->billing['building'],
+//        'billing_block' => $request->billing['block'],
+//        'billing_street' => $request->billing['street'],
+//        'billing_avenue' => $request->billing['avenue']?? null,
+//        'billing_building' => $request->billing['building'],
         'billing_floor' => $request->billing['floor']?? null,
-        'billing_flat' => $request->billing['flat']?? null,
+//        'billing_flat' => $request->billing['flat']?? null,
         //////////////////////////////////
 
         'billing_country' => $request->billing['country'],
@@ -65,15 +65,15 @@ class OrderService {
         'shipping_last_name' => $request->shipping['last_name'],
         'shipping_address_1' => $request->shipping['address_1'],
         'shipping_address_2' => $request->shipping['address_2'] ?? null,
-        'shipping_city' => $request->shipping['city'],
-        'shipping_region' => $request->shipping['region'],
+//        'shipping_city' => $request->shipping['city'],
+//        'shipping_region' => $request->shipping['region'],
                 /////////////////////////////////////////////
-        'shipping_block' => $request->shipping['block'],
-        'shipping_street' => $request->shipping['street'],
-        'shipping_avenue' => $request->shipping['avenue']?? null,
-        'shipping_building' => $request->shipping['building'],
+//        'shipping_block' => $request->shipping['block'],
+//        'shipping_street' => $request->shipping['street'],
+//        'shipping_avenue' => $request->shipping['avenue']?? null,
+//        'shipping_building' => $request->shipping['building'],
         'shipping_floor' => $request->shipping['floor']?? null,
-        'shipping_flat' => $request->shipping['flat']?? null,
+//        'shipping_flat' => $request->shipping['flat']?? null,
         //////////////////////////////////
         //
 //            'shipping_state' => $request->shipping['state'],
