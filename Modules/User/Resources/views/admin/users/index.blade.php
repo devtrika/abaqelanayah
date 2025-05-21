@@ -18,9 +18,7 @@
     <th>{{ trans('user::users.table.first_name') }}</th>
     <th>{{ trans('user::users.table.last_name') }}</th>
     <th>{{ trans('user::users.table.email') }}</th>
-    <th>{{ trans('user::messages.users.customercode') }}</th>
-    <th>{{ trans('storefront::brands.brands') }}</th>
-    <th>{{ trans('user::messages.users.membershipcode') }}</th>
+    <th>{{ trans('order::orders.customer_phone') }}</th>
     <th>{{ trans('user::users.table.last_login') }}</th>
     <th data-sort>{{ trans('admin::admin.table.created') }}</th>
 </tr>
@@ -35,10 +33,7 @@
             {data: 'first_name', name: 'first_name'},
             {data: 'last_name', name: 'last_name'},
             {data: 'email', name: 'email'},
-            {data: 'customercode', name: 'customercode'},
-            {data: 'partner', name: 'partner'},
-
-            {data: 'membershipcode', name: 'membershipcode'},
+            {data: 'phone', name: 'phone'},
             {data: 'last_login', name: 'last_login', searchable: false},
             {data: 'created', name: 'created_at'},
         ]
