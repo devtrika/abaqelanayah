@@ -192,6 +192,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             1300: {
                 slidesPerView: 10, // على الشاشات الكبيرة يظهر عدد أكبر
                 spaceBetween: 12,
+            },
+            1600: {
+                slidesPerView: 15, // على الشاشات الكبيرة يظهر عدد أكبر
+                spaceBetween: 15,
             }
             },
         });
