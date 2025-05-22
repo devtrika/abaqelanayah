@@ -168,10 +168,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         new Swiper('.categories-slider', {
             slidesPerView: 3.5,
             spaceBetween: 4, 
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
+//            navigation: {
+//                nextEl: '.swiper-button-next',
+//                prevEl: '.swiper-button-prev',
+//            },
+              pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
             breakpoints: {
            480: {
                 slidesPerView: 4.5,
@@ -294,6 +298,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .swiper-button-prev::after {
         font-size: 12px;
     }
+}
+/* نقاط التبديل */
+.swiper-pagination-bullets {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #ccc;
+    opacity: 1;
+    margin: 0 4px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.swiper-pagination-bullet-active {
+    background: #007bff;
 }
 </style>
 </html>
