@@ -31,10 +31,10 @@
         <div class="swiper-button-next"></div>
     </div>
 </div>
+<section class="featured-categories-wrap"><div class="container"><div class="featured-categories-header"><div class="featured-categories-text"><h2 class="title">المنتجات</h2> <span class="excerpt">سريعا شاهدت اهم المنتجات المطلوبة</span></div> <ul class="tabs featured-categories-tabs"><li class="tab-item active"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/iwW5tUkEhG7LcTmGBzi0lq1JnkOQwxHb8pBTOHlL.jpeg" alt="category logo" class=""></div> <span class="featured-category-name">المكياج</span></li><li class="tab-item"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/2tRK57RLsDnFY3emYGkvmsnpxYtdTX2uCOrvAJrT.jpeg" alt="category logo" class=""></div> <span class="featured-category-name">مكياج الشفاة</span></li><li class="tab-item"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/E8u70U7mDIzV7CiP1gkMnRvGAIJd76xxGR2VZ4l2.png" alt="category logo" class=""></div> <span class="featured-category-name">اكسسوارات المكياج</span></li><li class="tab-item"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/LZghoiFa0Hit4Js8nbhqSC5lqb4YJ2OaGi4ziAPl.jpeg" alt="category logo" class=""></div> <span class="featured-category-name">فرش واسفنجات المكياج</span></li><li class="tab-item"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/kIxRiLKACIYGNgCjsw7mEnGOaISjAmpyT2iUeHPT.jpeg" alt="category logo" class=""></div> <span class="featured-category-name">الرموش ومستلزماتها</span></li><li class="tab-item"><div class="featured-category-image"><img src="https://fleetcart.mt-org.com/storage/media/gQ97auZou1XB7HBJnT6YM5HenCA3ZUu3S7MYIsGj.jpeg" alt="category logo" class=""></div> <span class="featured-category-name">اسفنجات الوجه</span></li></ul></div> <div class="tab-content featured-category-products slick-initialized slick-slider"><div class="slick-list draggable"><div class="slick-track" style="opacity: 1; width: 0px; transform: translate3d(0px, 0px, 0px);"></div></div></div></div> <div></div><div></div><div></div><div></div><div></div><div></div></section>
 <section class="featured-categories-wrap">
     <div class="container">
         <div class="featured-categories-header">
-
             <ul class="tabs featured-categories-tabs">
                 @foreach ($categoriems as $categorym)
                 <li >
@@ -45,7 +45,6 @@
                     <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                         <span class="featured-category-name">{{ $categorym->name }}</span>
                     </a>
-
                 </li>
                 @endforeach
             </ul>
