@@ -174,24 +174,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             },
             breakpoints: {
                 480: {
-                    slidesPerView: 3.5,
-                    spaceBetween: 10,
-                },
-                768: {
-                    slidesPerView: 5,
-                    spaceBetween: 15,
-                },
-                1024: {
-                    slidesPerView: 6,
-                    spaceBetween: 20,
-                },
+                slidesPerView: 3.5,
+                spaceBetween: 10,
+            },
+            768: {
+                slidesPerView: 5,
+                spaceBetween: 12,
+            },
+            1024: {
+                slidesPerView: 6,
+                spaceBetween: 15, // أقل من السابق
+            },
             },
         });
     });
 </script>
 <style>
 .categories-section {
-    margin-top: 25px; /* مسافة من فوق */
+    margin-top: 30px; /* مسافة من فوق */
     padding: 0;
 }
 
