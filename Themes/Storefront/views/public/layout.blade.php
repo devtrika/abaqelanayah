@@ -167,24 +167,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('DOMContentLoaded', function () {
         new Swiper('.categories-slider', {
             slidesPerView: 3.5,
-            spaceBetween: 8, 
+            spaceBetween: 4, 
             navigation: {
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
             },
             breakpoints: {
-                480: {
-                slidesPerView: 3.5,
-                spaceBetween: 10,
+           480: {
+                slidesPerView: 4.5,
+                spaceBetween: 6,
             },
             768: {
-                slidesPerView: 5,
-                spaceBetween: 12,
+                slidesPerView: 6,
+                spaceBetween: 8,
             },
             1024: {
-                slidesPerView: 6,
-                spaceBetween: 15, // أقل من السابق
+                slidesPerView: 8,
+                spaceBetween: 10,
             },
+            1280: {
+                slidesPerView: 10, // على الشاشات الكبيرة يظهر عدد أكبر
+                spaceBetween: 12,
+            },
+            1300: {
+                slidesPerView: 10, // على الشاشات الكبيرة يظهر عدد أكبر
+                spaceBetween: 12,
+            }
             },
         });
     });
