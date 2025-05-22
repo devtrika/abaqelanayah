@@ -203,6 +203,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <style>
 .categories-section {
+      position: relative; /* مهم جداً */
+
     margin-top: 30px; /* مسافة من فوق */
     padding: 0;
 }
@@ -255,22 +257,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     text-overflow: ellipsis;
 }
 
-/* Navigation buttons */
-.swiper-button-next,
-.swiper-button-prev {
-    width: 25px;
-    height: 25px;
-        background-color: black;
-    border-radius: 50%;
-    top: 40%;
-    color:#ffdd04;
-}
 
 .swiper-button-next::after,
 .swiper-button-prev::after {
     font-size: 13px;
 }
+.swiper-button-next,
+.swiper-button-prev {
+  width: 30px;
+  height: 30px;
+        background-color: black;
+    color:#ffdd04;
+  border-radius: 50%;
+  top: 50%; /* حطهم في النص */
+  transform: translateY(-50%); /* علشان يتظبطوا تمام */
+  z-index: 10;
+}
 
+.swiper-button-next {
+  right: 5px;
+}
+
+.swiper-button-prev {
+  left: 5px;
+}
 /* موبايل */
 @media (max-width: 768px) {
     .category-img-wrapper {
