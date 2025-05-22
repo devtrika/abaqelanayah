@@ -7,11 +7,7 @@
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
 <div class="categories-section">
-    <div class="section-header">
-        <h2>{{ trans('storefront::products.browse_categories') }}</h2>
-        <p>{{ trans('storefront::products.browse_categories') }}</p>
-        <a href="#" class="view-more">View More</a>
-    </div>
+    
 
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
