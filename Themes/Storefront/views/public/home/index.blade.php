@@ -63,7 +63,7 @@
                     <p>  {{ $category->name }}</p>
                 </a>
             </div>
-            @endif
+            @foreach
         </div>
 
         <!-- أزرار التنقل -->
