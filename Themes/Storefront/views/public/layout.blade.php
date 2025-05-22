@@ -166,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         new Swiper('.categories-slider', {
-            slidesPerView: 2.3,
+            slidesPerView: 3.5,
             spaceBetween: 8, 
             navigation: {
                 nextEl: '.swiper-button-next',
