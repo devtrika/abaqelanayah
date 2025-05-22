@@ -4,112 +4,107 @@
 
 @section('content')
 <style>
-    .categories-section {
-        padding: 20px;
-    }
-
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .section-header h2 {
-        font-size: 24px;
-        margin: 0;
-    }
-
-    .section-header p {
-        font-size: 14px;
-        color: #777;
-        margin: 0;
-    }
-
-    .section-header .view-more {
-        color: #007bff;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .categories-slider {
-        margin-top: 20px;
-    }
-
-    .swiper-wrapper {
-        display: flex;
-        gap: 16px;
-    }
-
-    .swiper-slide {
-        background: #fff;
-        border-radius: 12px;
-        text-align: center;
-        padding: 10px;
-        width: auto !important;
-        max-width: 160px;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-        transition: transform 0.3s ease;
-    }
-
-    .swiper-slide:hover {
-        transform: scale(1.05);
-    }
-
- .swiper-slide img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-    background-color: #f9f9f9;
+   .categories-section {
+    padding: 30px 15px;
+    background-color: #fff;
 }
 
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.section-header p {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+    flex: 1 1 100%;
+}
+
+.section-header .view-more {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.categories-slider {
+    position: relative;
+}
+
+.swiper-slide {
+    text-align: center;
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.swiper-slide img {
+    width: 100%;
+    max-width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: #eee;
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide img:hover {
+    transform: scale(1.05);
+}
+
+.swiper-slide p {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: #007bff;
+    top: 40%;
+}
+
+@media (max-width: 768px) {
+    .swiper-slide img {
+        max-width: 80px;
+        height: 80px;
+    }
 
     .swiper-slide p {
-        margin-top: 10px;
-        font-weight: 600;
-        font-size: 14px;
-        color: #333;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 13px;
+        max-width: 80px;
     }
+}
 
-    /* أزرار السلايدر */
-    .swiper-button-next,
-    .swiper-button-prev {
-        color: #000;
-    }
-
-    /* responsive للموبايل */
-    @media (max-width: 768px) {
-        .swiper-slide {
-            max-width: 120px;
-            padding: 8px;
-        }
-
-        .swiper-slide p {
-            font-size: 13px;
-        }
-
-        .section-header {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .section-header h2,
-        .section-header p,
-        .section-header .view-more {
-            width: 100%;
-        }
-    }
 
 </style>
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
-<!--<div class="categories-section">
+<div class="categories-section">
     <div class="section-header">
         <h2>{{ trans('storefront::products.browse_categories') }}</h2>
         <p>{{ trans('storefront::products.browse_categories') }}</p>
@@ -126,6 +121,7 @@
             <div class="swiper-slide">
                 <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                     <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
+                    
                     <p>  {{ $categorym->name }}</p>
                 </a>
             </div>
@@ -136,7 +132,7 @@
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
     </div>
-</div>-->
+</div>
 
 
 @if (setting('storefront_features_section_enabled'))

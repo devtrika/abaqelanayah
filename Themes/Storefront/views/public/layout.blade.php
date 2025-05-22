@@ -87,7 +87,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         @routes
 
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 
     </head>
 
@@ -162,4 +163,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         {!! setting('custom_footer_assets') !!}
     </body>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Swiper('.categories-slider', {
+            slidesPerView: 2.3,
+            spaceBetween: 12,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                480: {
+                    slidesPerView: 3.5,
+                    spaceBetween: 15,
+                },
+                768: {
+                    slidesPerView: 5,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 6,
+                    spaceBetween: 25,
+                },
+            },
+        });
+    });
+</script>
 </html>
