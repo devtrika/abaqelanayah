@@ -4,85 +4,106 @@
 
 @section('content')
 <style>
-    .categories-section {
-        padding: 20px;
-    }
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .section-header h2 {
-        font-size: 24px;
-    }
-    .section-header p {
-        font-size: 14px;
-        color: #777;
-    }
-    .section-header .view-more {
-        color: #007bff;
-        text-decoration: none;
-    }
+  .categories-section {
+    padding: 20px;
+}
 
-    .categories-slider {
-        margin-top: 20px;
-    }
-    .swiper-slide {
-        text-align: center;
-        background: #fff;
-        border-radius: 10px;
-        padding: 10px;
-    }
-    .swiper-slide img {
-        width: 100%;
-        border-radius: 10px;
-        max-height: 120px;
-        object-fit: cover;
-    }
-    .swiper-slide p {
-        margin-top: 10px;
-        font-weight: bold;
-    }
-    .swiper-slide {
-    text-align: center;
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.section-header p {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+}
+
+.section-header .view-more {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.categories-slider {
+    margin-top: 20px;
+}
+
+.swiper-wrapper {
+    display: flex;
+    gap: 16px;
+}
+
+.swiper-slide {
     background: #fff;
-    border-radius: 10px;
+    border-radius: 12px;
+    text-align: center;
     padding: 10px;
-    width: auto !important; /* ضروري مع Swiper */
-    max-width: 180px;
-    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    width: auto !important;
+    max-width: 160px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide:hover {
+    transform: scale(1.05);
 }
 
 .swiper-slide img {
     width: 100%;
     height: auto;
-    aspect-ratio: 1 / 1; /* يضمن تناسق الطول والعرض */
+    aspect-ratio: 1 / 1;
     border-radius: 10px;
     object-fit: cover;
+    display: block;
 }
 
 .swiper-slide p {
-    margin-top: 8px;
-    font-weight: bold;
+    margin-top: 10px;
+    font-weight: 600;
     font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* المسافة بين العناصر */
-.swiper-wrapper {
-    gap: 10px;
+/* أزرار السلايدر */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #000;
 }
 
-/* استجابة حسب الشاشات */
+/* responsive للموبايل */
 @media (max-width: 768px) {
     .swiper-slide {
-        max-width: 130px;
+        max-width: 120px;
+        padding: 8px;
     }
 
     .swiper-slide p {
         font-size: 13px;
     }
-}
 
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-header h2,
+    .section-header p,
+    .section-header .view-more {
+        width: 100%;
+    }
+}
 
 </style>
 
