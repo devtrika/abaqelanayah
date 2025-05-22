@@ -4,92 +4,72 @@
 
 @section('content')
 <style>
-.categories-section {
-  padding: 20px;
-}
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.section-header h2 {
-  font-size: 24px;
-}
-.section-header p {
-  font-size: 14px;
-  color: #777;
-}
-.section-header .view-more {
-  color: #007bff;
-  text-decoration: none;
-}
+    .categories-section {
+        padding: 20px;
+    }
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .section-header h2 {
+        font-size: 24px;
+    }
+    .section-header p {
+        font-size: 14px;
+        color: #777;
+    }
+    .section-header .view-more {
+        color: #007bff;
+        text-decoration: none;
+    }
 
-.categories-slider {
-  margin-top: 20px;
-}
-.swiper-slide {
-  text-align: center;
-  background: #fff;
-  border-radius: 10px;
-  padding: 10px;
-}
-.swiper-slide img {
-  width: 100%;
-  border-radius: 10px;
-  max-height: 120px;
-  object-fit: cover;
-}
-.swiper-slide p {
-  margin-top: 10px;
-  font-weight: bold;
-}
+    .categories-slider {
+        margin-top: 20px;
+    }
+    .swiper-slide {
+        text-align: center;
+        background: #fff;
+        border-radius: 10px;
+        padding: 10px;
+    }
+    .swiper-slide img {
+        width: 100%;
+        border-radius: 10px;
+        max-height: 120px;
+        object-fit: cover;
+    }
+    .swiper-slide p {
+        margin-top: 10px;
+        font-weight: bold;
+    }
 
 </style>
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
 <div class="categories-section">
-  <div class="section-header">
-    <h2>CATEGORIES</h2>
-    <p>Get up for new categories</p>
-    <a href="#" class="view-more">View More</a>
-  </div>
-
-  <div class="swiper categories-slider">
-    <div class="swiper-wrapper">
-      <div class="swiper-slide">
-        <img src="toys.jpg" alt="Toys" />
-        <p>Toys</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="electronics.jpg" alt="Electronics" />
-        <p>Electronics Device</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="sports.jpg" alt="Sport" />
-        <p>Sport</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="home.jpg" alt="Home Appliances" />
-        <p>Home Appliances</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="pets.jpg" alt="Pets" />
-        <p>Pets</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="health.jpg" alt="Health" />
-        <p>Health</p>
-      </div>
-      <div class="swiper-slide">
-        <img src="beauty.jpg" alt="Beauty" />
-        <p>Beauty</p>
-      </div>
+    <div class="section-header">
+        <h2>{{ trans('storefront::products.browse_categories') }}</h2>
+        <p>{{ trans('storefront::products.browse_categories') }}</p>
+        <a href="#" class="view-more">View More</a>
     </div>
 
-    <!-- أزرار التنقل -->
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-button-next"></div>
-  </div>
+    <div class="swiper categories-slider">
+        <div class="swiper-wrapper">
+            @foreach ($categories as $category)
+            <div class="swiper-slide">
+                <a href="{{ route('categories.products.index', ['category' => $category->slug]) }}">
+                    <img src="{{ $category->logo->path }}" alt="{{ $category->name }}" />
+                    <p>  {{ $category->name }}</p>
+                </a>
+            </div>
+            @endif
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
 </div>
 
 
