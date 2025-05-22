@@ -199,22 +199,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     margin-top: 0;
 }
 
+.categories-slider .swiper-wrapper {
+    gap: 6px; /* أقل مسافة بين الصور */
+    padding: 0;
+    margin: 0;
+}
+
 .swiper-slide {
     background: transparent;
     box-shadow: none;
     padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 .category-img-wrapper {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid #ddd;
-    margin: 0 auto;
+    margin: 0;
 }
 
 .category-img-wrapper img {
@@ -226,11 +233,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 /* Category name */
 .swiper-slide p {
-    margin-top: 6px;
+    margin: 4px 0 0 0;
     font-size: 13px;
     text-align: center;
     color: black;
-    max-width: 90px;
+    max-width: 80px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -243,6 +250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     height: 25px;
     background-color: rgba(0, 123, 255, 0.1);
     border-radius: 50%;
+    top: 40%;
 }
 
 .swiper-button-next::after,
@@ -250,26 +258,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     font-size: 13px;
 }
 
-/* Adjust spacing between slides */
-.categories-slider .swiper-wrapper {
-    gap: 12px;
-}
-
-.swiper-slide {
-    flex-shrink: 0;
-    width: auto;
-}
-
-/* Mobile adjustments */
+/* موبايل */
 @media (max-width: 768px) {
     .category-img-wrapper {
-        width: 80px;
-        height: 80px;
+        width: 70px;
+        height: 70px;
     }
 
     .swiper-slide p {
         font-size: 12px;
-        max-width: 70px;
+        max-width: 60px;
     }
 
     .swiper-button-next,
