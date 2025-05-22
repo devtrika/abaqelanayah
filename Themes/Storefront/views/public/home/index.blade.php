@@ -59,7 +59,7 @@
             @foreach ($categories as $category)
             <div class="swiper-slide">
                 <a href="{{ route('categories.products.index', ['category' => $category->slug]) }}">
-                    <img src="{{ $category->logo->path }}" alt="{{ $category->name }}" />
+                    <img src="{{ $category?->logo?->path }}" alt="{{ $category->name }}" />
                     <p>  {{ $category->name }}</p>
                 </a>
             </div>
