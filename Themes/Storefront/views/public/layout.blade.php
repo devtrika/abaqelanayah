@@ -303,69 +303,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         font-size: 13px;
     }
 }
-.featured-categories-wrap {
-    padding: 20px 0;
-    background-color: #f8f8f8;
-}
-
-.featured-categories-header {
-    position: relative;
-}
-
-.categories-slider {
-    position: relative;
-    padding: 10px 0;
-}
-
-.swiper-slide.tab-item {
-    background-color: #fff;
-    border-radius: 12px;
-    text-align: center;
-    padding: 10px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    height: auto;
-}
-
-.featured-category-image {
-    width: 100%;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.featured-category-image img {
-    max-height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-.featured-category-name {
-    display: block;
-    margin-top: 10px;
-    font-weight: bold;
-    font-size: 14px;
-    color: #333;
-}
-
-.featured-category-name a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.swiper-button-prev, .swiper-button-next {
-    width: 30px;
-    height: 30px;
-    background-color: rgba(0, 123, 255, 0.1);
-    color: #007bff;
-    border-radius: 50%;
-    top: 35%;
-}
-
-.swiper-button-prev::after, .swiper-button-next::after {
-    font-size: 16px;
-}
 
 </style>
 </html>

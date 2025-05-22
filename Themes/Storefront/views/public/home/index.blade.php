@@ -6,35 +6,9 @@
 
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
-<section class="featured-categories-wrap">
-    <div class="container">
-        <div class="featured-categories-header">
-            <div class="swiper categories-slider">
-                <div class="swiper-wrapper">
-                    <?php
-                    $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->get();
-                    ?>
-                    @foreach ($categoriems as $categorym)
-                        <div class="swiper-slide tab-item">
-                            <div class="featured-category-image">
-                                <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
-                            </div>
-                            <span class="featured-category-name">
-                                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
-                                    {{ $categorym->name }}
-                                </a>
-                            </span>
-                        </div>
-                    @endforeach
-                </div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!--<div class="categories-section">
+
+<div class="categories-section">
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
             <?php
@@ -56,7 +30,7 @@
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
     </div>
-</div>-->
+</div>
 
 <!--<section class="featured-categories-wrap">
     <div class="container"><div class="featured-categories-header">
