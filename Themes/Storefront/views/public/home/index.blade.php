@@ -4,186 +4,112 @@
 
 @section('content')
 <style>
-   .product__slider {
-  position: relative;
-  width: 100%;
-  padding-block: 2.5rem;
+    .categories-section {
+        padding: 20px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .section-header h2 {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .section-header p {
+        font-size: 14px;
+        color: #777;
+        margin: 0;
+    }
+
+    .section-header .view-more {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .categories-slider {
+        margin-top: 20px;
+    }
+
+    .swiper-wrapper {
+        display: flex;
+        gap: 16px;
+    }
+
+    .swiper-slide {
+        background: #fff;
+        border-radius: 12px;
+        text-align: center;
+        padding: 10px;
+        width: auto !important;
+        max-width: 160px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+    .swiper-slide:hover {
+        transform: scale(1.05);
+    }
+
+ .swiper-slide img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background-color: #f9f9f9;
 }
 
-.container {
-  position: relative;
-  width: max(350px, calc(100% - 30px));
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
 
-/* section header */
-.section__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
+    .swiper-slide p {
+        margin-top: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #333;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-.section__header h3 {
-  text-transform: uppercase;
-  font-size: calc(1.2rem + 0.4vw);
-  color: #000;
-  opacity: 0.8;
-}
+    /* أزرار السلايدر */
+    .swiper-button-next,
+    .swiper-button-prev {
+        color: #000;
+    }
 
-.slider__controls {
-  display: flex;
-  justify-content: start;
-  gap: 10px;
-}
+    /* responsive للموبايل */
+    @media (max-width: 768px) {
+        .swiper-slide {
+            max-width: 120px;
+            padding: 8px;
+        }
 
-.slider__controls .btn {
-  padding: 5px 12px;
-  background-color: #fff;
-  border: 2px solid #000;
-  border-radius: 3px;
-  opacity: 0.8;
-  cursor: pointer;
-}
+        .swiper-slide p {
+            font-size: 13px;
+        }
 
-.slider__controls .btn i {
-  font-size: 1.5rem;
-}
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
 
-/* slider style */
-.slider__wrapper,
-.slider {
-  position: relative;
-  width: 100%;
-}
-
-.slider__item {
-  position: relative;
-  width: auto;
-  height: 350px;
-}
-
-.item__content {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  gap: 5px;
-  background-color: #ffffff;
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.img__box {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.img__box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slider__body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-inline: 10px;
-}
-
-.slider__body h3 {
-  font-size: calc(1rem + 0.5vw);
-  font-weight: 700;
-  text-transform: capitalize;
-  color: #000;
-  opacity: 0.8;
-}
-
-.slider__body a {
-  border: 2px solid #000;
-  padding: 8px 15px;
-  text-transform: capitalize;
-  font-size: 1rem;
-  width: max-content;
-  text-decoration: none;
-  user-select: none;
-  border-radius: 2px;
-  margin-block-start: 20px;
-  color: #000;
-  opacity: 0.8;
-  font-weight: 500;
-}
-
-.tns-nav {
-  text-align: center;
-  margin-block-start: 20px;
-}
-
-.tns-nav button {
-  background-color: #b8b6b6;
-  border: none;
-  padding: 5px;
-  margin-right: 10px;
-  border-radius: 50%;
-}
-
-.tns-nav .tns-nav-active {
-  background-color: #000;
-}
-
-button [data-action="stop"] {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .container {
-    width: 90%;
-  }
-}
-@media (min-width: 1024px) {
-  .container {
-    width: 80%;
-  }
-}
-@media (min-width: 1280px) {
-  .container {
-    width: 75%;
-  }
-}
-
+        .section-header h2,
+        .section-header p,
+        .section-header .view-more {
+            width: 100%;
+        }
+    }
 
 </style>
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
-<section id="product-slider" class="product__slider">
-  <div class="container">
-    <!-- section header -->
-    <div class="section__header">
-      <h3>organic product slider</h3>
-      <!-- controlers -->
-      <div id="slider-controls" class="slider__controls">
-        <button class="previous btn">
-          <i class="ri-arrow-left-s-line"></i>
-        </button>
-        <button class="next btn"><i class="ri-arrow-right-s-line"></i></button>
-      </div>
-    </div>
-    <!-- products slider -->
-    <div class="slider__wrapper">
-      <div class="slider">
-        <!-- dynamic data -->
-      </div>
-    </div>
-  </div>
-</section>
-<div class="categories-section">
+<!--<div class="categories-section">
     <div class="section-header">
         <h2>{{ trans('storefront::products.browse_categories') }}</h2>
         <p>{{ trans('storefront::products.browse_categories') }}</p>
@@ -194,23 +120,23 @@ button [data-action="stop"] {
         <div class="swiper-wrapper">
             <?php
 //            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
-            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->get();
+            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
             ?>   
             @foreach ($categoriems as $categorym)
             <div class="swiper-slide">
-                <!--<a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">-->
+                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                     <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
                     <p>  {{ $categorym->name }}</p>
-                <!--</a>-->
+                </a>
             </div>
             @endforeach
         </div>
 
-        <!-- أزرار التنقل -->
+         أزرار التنقل 
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
     </div>
-</div>
+</div>-->
 
 
 @if (setting('storefront_features_section_enabled'))
