@@ -250,6 +250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+     color: black;
 }
 
 /* Responsive for smaller screens */
@@ -262,6 +263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .swiper-slide p {
         font-size: 13px;
         max-width: 80px;
+        color: black
     }
 }
 /* تصغير حجم أزرار التنقل */
