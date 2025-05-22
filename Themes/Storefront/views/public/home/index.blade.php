@@ -43,6 +43,46 @@
         margin-top: 10px;
         font-weight: bold;
     }
+    .swiper-slide {
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    width: auto !important; /* ضروري مع Swiper */
+    max-width: 180px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.swiper-slide img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1; /* يضمن تناسق الطول والعرض */
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.swiper-slide p {
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* المسافة بين العناصر */
+.swiper-wrapper {
+    gap: 10px;
+}
+
+/* استجابة حسب الشاشات */
+@media (max-width: 768px) {
+    .swiper-slide {
+        max-width: 130px;
+    }
+
+    .swiper-slide p {
+        font-size: 13px;
+    }
+}
+
 
 </style>
 
