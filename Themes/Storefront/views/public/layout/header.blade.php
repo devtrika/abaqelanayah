@@ -1,8 +1,8 @@
-<header class="header-wrap">
+<header class="header-wrap" style="background-color: #ffdd04;">
     <?php
     $lang = Config::get('app.locale');
     ?>
-    <div class="header-wrap-inner py-0">
+    <div class="header-wrap-inner py-0" >
         <div class="container">
             <div class="row flex-nowrap justify-content-between position-relative">
                 <div class="header-column-left">
