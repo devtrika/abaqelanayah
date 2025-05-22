@@ -305,6 +305,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         font-size: 13px;
     }
 }
-
+.swiper-slide {
+    flex-shrink: 1 !important;
+}
 </style>
 </html>
