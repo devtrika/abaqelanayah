@@ -310,5 +310,8 @@
             font-size: 12px;
         }
     }
+    .home-slider .slick-arrow.slick-next:before{
+        color:black
+    }
 </style>
 </html>
