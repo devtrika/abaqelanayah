@@ -167,7 +167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('DOMContentLoaded', function () {
         new Swiper('.categories-slider', {
             slidesPerView: 2.3,
-        spaceBetween: 8, // تقليل المسافة بين العناصر
+            spaceBetween: 8, 
             navigation: {
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
