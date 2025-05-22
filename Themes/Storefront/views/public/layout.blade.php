@@ -167,7 +167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('DOMContentLoaded', function () {
         new Swiper('.categories-slider', {
             slidesPerView: 2.3,
-            spaceBetween: 12,
+        spaceBetween: 8, // تقليل المسافة بين العناصر
             navigation: {
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
@@ -175,15 +175,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             breakpoints: {
                 480: {
                     slidesPerView: 3.5,
-                    spaceBetween: 15,
+                    spaceBetween: 10,
                 },
                 768: {
                     slidesPerView: 5,
-                    spaceBetween: 20,
+                    spaceBetween: 15,
                 },
                 1024: {
                     slidesPerView: 6,
-                    spaceBetween: 25,
+                    spaceBetween: 20,
                 },
             },
         });
