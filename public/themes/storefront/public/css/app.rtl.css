@@ -26333,6 +26333,7 @@ textarea.form-control {
 .product-search-right .categories-banner {
   display: block;
   margin-bottom: 40px;
+  text-align: center !important;
 }
 .product-search-right .categories-banner:before, .product-search-right .categories-banner:after {
   content: none;
@@ -26341,7 +26342,7 @@ textarea.form-control {
   transform: scale(1);
 }
 .product-search-right .categories-banner > img {
-  width: 100%;
+  width: 23%;
   border-radius: 2px;
 }
 
