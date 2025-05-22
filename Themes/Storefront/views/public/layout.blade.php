@@ -36,7 +36,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         @stack('styles')
 
         {!! setting('custom_header_assets') !!}
-        <?php $partnershipcode = Cookie::get('partnershipcode'); ?>
         <script>
             window.FleetCart = {
                 baseUrl: '{{ config("app.url") }}',
@@ -44,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 storeName: '{{ setting("store_name") }}',
                 storeLogo: '{{ $logo }}',
                 loggedIn: {{ auth()->check() ? 'true' : 'false' }},
-                isAuthUser: {{ auth()->check() || $partnershipcode ? 'true' : 'false' }},
+                isAuthUser: {{ auth()->check()  ? 'true' : 'false' }},
                 csrfToken: '{{ csrf_token() }}',
                 stripePublishableKey: '{{ setting("stripe_publishable_key") }}',
                 razorpayKeyId: '{{ setting("razorpay_key_id") }}',

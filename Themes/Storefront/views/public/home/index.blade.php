@@ -3,8 +3,71 @@
 @section('title', setting('store_tagline'))
 
 @section('content')
+<style>
+  .category-slider {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+  }
+
+  .category-slider::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .category-slider::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+  }
+
+  .category-slider img {
+    height: 100px;
+    object-fit: cover;
+  }
+</style>
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="fw-bold mb-1">CATEGORIES</h4>
+      <small class="text-muted">Get up for new categories</small>
+    </div>
+    <a href="#" class="text-primary">View More</a>
+  </div>
+
+  <div class="category-slider d-flex overflow-auto">
+    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
+      <img src="toys.jpg" class="card-img-top" alt="Toys">
+      <div class="card-body p-2">
+        <p class="card-text fw-bold mb-0">Toys</p>
+      </div>
+    </div>
+    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
+      <img src="electronics.jpg" class="card-img-top" alt="Electronics">
+      <div class="card-body p-2">
+        <p class="card-text fw-bold mb-0">Electronics</p>
+      </div>
+    </div>
+    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
+      <img src="sports.jpg" class="card-img-top" alt="Sport">
+      <div class="card-body p-2">
+        <p class="card-text fw-bold mb-0">Sport</p>
+      </div>
+    </div>
+    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
+      <img src="home.jpg" class="card-img-top" alt="Home">
+      <div class="card-body p-2">
+        <p class="card-text fw-bold mb-0">Home</p>
+      </div>
+    </div>
+    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
+      <img src="pets.jpg" class="card-img-top" alt="Pets">
+      <div class="card-body p-2">
+        <p class="card-text fw-bold mb-0">Pets</p>
+      </div>
+    </div>
+    <!-- ضيف كروت تانية حسب الأقسام -->
+  </div>
+</div>
 
 @if (setting('storefront_features_section_enabled'))
 <home-features :features="{{ json_encode($features) }}"></home-features>
