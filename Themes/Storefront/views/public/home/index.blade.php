@@ -51,9 +51,6 @@
             </ul>
         </div>
 
-        <div class="tab-content featured-category-products">
-            <ProductCard v-for="product in products" :key="product.id" :product="product"/>
-        </div>
     </div>
 </section>
 
