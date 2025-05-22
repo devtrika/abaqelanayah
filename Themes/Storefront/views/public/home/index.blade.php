@@ -7,7 +7,7 @@
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
 <div class="categories-section">
-    
+
 
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
@@ -17,21 +17,45 @@
             ?>   
             @foreach ($categoriems as $categorym)
             <div class="swiper-slide">
-                    <div class="category-img-wrapper">
-                        <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
-                    </div>
-                 <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
+                <div class="category-img-wrapper">
+                    <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
+                </div>
+                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                     <p>{{ $categorym->name }}</p>
-                    </a>
+                </a>
             </div>
-           
+
             @endforeach
         </div>
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
     </div>
 </div>
+<section class="featured-categories-wrap">
+    <div class="container">
+        <div class="featured-categories-header">
 
+            <ul class="tabs featured-categories-tabs">
+                @foreach ($categoriems as $categorym)
+                <li >
+                    <div class="featured-category-image">
+                        <img src="{{ $categorym->logo->path }}" class="image-placeholder" alt="{{ $categorym->name }}">
+                    </div>
+
+                    <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
+                        <span class="featured-category-name">{{ $categorym->name }}</span>
+                    </a>
+
+                </li>
+                @endforeach
+            </ul>
+        </div>
+
+        <div class="tab-content featured-category-products">
+            <ProductCard v-for="product in products" :key="product.id" :product="product"/>
+        </div>
+    </div>
+</section>
 
 @if (setting('storefront_features_section_enabled'))
 <home-features :features="{{ json_encode($features) }}"></home-features>
