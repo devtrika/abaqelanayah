@@ -313,5 +313,8 @@
     .home-slider .slick-arrow.slick-next:before{
         color:black
     }
+    .home-slider .slick-arrow.slick-prev:before{
+        color:black
+    }
 </style>
 </html>
