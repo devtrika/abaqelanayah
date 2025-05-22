@@ -56,11 +56,12 @@
 
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
-            @foreach ($categories as $category)
+            <?php $categoriems = Modules\Category\Entities\Category::where('is_active', '1')->whereNull('parent_id')->get() ?>   
+            @foreach ($categoriems as $categorym)
             <div class="swiper-slide">
-                <a href="{{ route('categories.products.index', ['category' => $category->slug]) }}">
-                    <img src="{{ $category?->logo?->path }}" alt="{{ $category->name }}" />
-                    <p>  {{ $category->name }}</p>
+                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
+                    <!--<img src="{{ $categorym?->logo?->path }}" alt="{{ $categorym->name }}" />-->
+                    <p>  {{ $categorym->name }}</p>
                 </a>
             </div>
             @foreach
