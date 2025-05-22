@@ -174,7 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 //            },
               pagination: {
             el: '.swiper-pagination',
-             type: 'fraction',
+             type: 'progressbar',
             clickable: true,
         },
             breakpoints: {
