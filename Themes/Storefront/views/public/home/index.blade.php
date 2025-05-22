@@ -42,55 +42,58 @@
 .categories-slider {
     position: relative;
 }
-
 .swiper-slide {
     text-align: center;
     background: #f9f9f9;
     border-radius: 12px;
-    padding: 12px 8px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: auto;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.swiper-slide a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.swiper-slide .category-img-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .swiper-slide img {
     width: 100%;
-    max-width: 100px;
-    height: 100px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 12px;
-    background-color: #eee;
-    transition: transform 0.3s ease;
-}
-
-.swiper-slide img:hover {
-    transform: scale(1.05);
+    display: block;
 }
 
 .swiper-slide p {
     margin-top: 10px;
     font-size: 14px;
     font-weight: 600;
-    color: #333;
     text-align: center;
     line-height: 1.3;
     max-width: 100px;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.swiper-button-next,
-.swiper-button-prev {
-    color: #007bff;
-    top: 40%;
 }
 
 @media (max-width: 768px) {
-    .swiper-slide img {
-        max-width: 80px;
+    .swiper-slide .category-img-wrapper {
+        width: 80px;
         height: 80px;
     }
 
@@ -99,6 +102,7 @@
         max-width: 80px;
     }
 }
+
 
 
 </style>
@@ -115,17 +119,20 @@
         <div class="swiper-wrapper">
             <?php
 //            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
-            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
+            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->get();
             ?>   
             @foreach ($categoriems as $categorym)
             <div class="swiper-slide">
-                 <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
-                    
-                    <p>  {{ $categorym->name }}</p>
-<!--                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
+    <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
+        <div class="category-img-wrapper">
+            <img src="{{ $categorym->logo?->path ?? asset('images/default-category.jpg') }}" alt="{{ $categorym->name }}" />
+        </div>
+        <p>{{ $categorym->name }}</p>
+    </a>
+</div>
+     <!--                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                    
                 </a>-->
-            </div>
             @endforeach
         </div>
 
