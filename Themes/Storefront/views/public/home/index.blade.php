@@ -4,70 +4,94 @@
 
 @section('content')
 <style>
-  .category-slider {
-    scrollbar-width: thin;
-    scrollbar-color: #ccc transparent;
-  }
+.categories-section {
+  padding: 20px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-header h2 {
+  font-size: 24px;
+}
+.section-header p {
+  font-size: 14px;
+  color: #777;
+}
+.section-header .view-more {
+  color: #007bff;
+  text-decoration: none;
+}
 
-  .category-slider::-webkit-scrollbar {
-    height: 6px;
-  }
+.categories-slider {
+  margin-top: 20px;
+}
+.swiper-slide {
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+.swiper-slide img {
+  width: 100%;
+  border-radius: 10px;
+  max-height: 120px;
+  object-fit: cover;
+}
+.swiper-slide p {
+  margin-top: 10px;
+  font-weight: bold;
+}
 
-  .category-slider::-webkit-scrollbar-thumb {
-    background: #ccc;
-    border-radius: 4px;
-  }
-
-  .category-slider img {
-    height: 100px;
-    object-fit: cover;
-  }
 </style>
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
-<div class="container my-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <div>
-      <h4 class="fw-bold mb-1">CATEGORIES</h4>
-      <small class="text-muted">Get up for new categories</small>
-    </div>
-    <a href="#" class="text-primary">View More</a>
+<div class="categories-section">
+  <div class="section-header">
+    <h2>CATEGORIES</h2>
+    <p>Get up for new categories</p>
+    <a href="#" class="view-more">View More</a>
   </div>
 
-  <div class="category-slider d-flex overflow-auto">
-    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
-      <img src="toys.jpg" class="card-img-top" alt="Toys">
-      <div class="card-body p-2">
-        <p class="card-text fw-bold mb-0">Toys</p>
+  <div class="swiper categories-slider">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="toys.jpg" alt="Toys" />
+        <p>Toys</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="electronics.jpg" alt="Electronics" />
+        <p>Electronics Device</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="sports.jpg" alt="Sport" />
+        <p>Sport</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="home.jpg" alt="Home Appliances" />
+        <p>Home Appliances</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="pets.jpg" alt="Pets" />
+        <p>Pets</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="health.jpg" alt="Health" />
+        <p>Health</p>
+      </div>
+      <div class="swiper-slide">
+        <img src="beauty.jpg" alt="Beauty" />
+        <p>Beauty</p>
       </div>
     </div>
-    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
-      <img src="electronics.jpg" class="card-img-top" alt="Electronics">
-      <div class="card-body p-2">
-        <p class="card-text fw-bold mb-0">Electronics</p>
-      </div>
-    </div>
-    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
-      <img src="sports.jpg" class="card-img-top" alt="Sport">
-      <div class="card-body p-2">
-        <p class="card-text fw-bold mb-0">Sport</p>
-      </div>
-    </div>
-    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
-      <img src="home.jpg" class="card-img-top" alt="Home">
-      <div class="card-body p-2">
-        <p class="card-text fw-bold mb-0">Home</p>
-      </div>
-    </div>
-    <div class="card text-center me-3 flex-shrink-0" style="width: 150px;">
-      <img src="pets.jpg" class="card-img-top" alt="Pets">
-      <div class="card-body p-2">
-        <p class="card-text fw-bold mb-0">Pets</p>
-      </div>
-    </div>
-    <!-- ضيف كروت تانية حسب الأقسام -->
+
+    <!-- أزرار التنقل -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
   </div>
 </div>
+
 
 @if (setting('storefront_features_section_enabled'))
 <home-features :features="{{ json_encode($features) }}"></home-features>

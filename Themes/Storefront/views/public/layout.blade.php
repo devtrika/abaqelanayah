@@ -162,4 +162,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         {!! setting('custom_footer_assets') !!}
     </body>
+    <script>
+  new Swiper('.categories-slider', {
+    slidesPerView: 2,
+    spaceBetween: 15,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 3,
+      },
+      768: {
+        slidesPerView: 4,
+      },
+      1024: {
+        slidesPerView: 6,
+      },
+    },
+  });
+</script>
+
 </html>
