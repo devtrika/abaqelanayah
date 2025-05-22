@@ -47,6 +47,7 @@
                 </div>
             @endforeach
         </div>
+        <br>
        <div class="swiper-pagination"></div>
     </div>
 </div>

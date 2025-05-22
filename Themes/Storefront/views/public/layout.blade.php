@@ -174,6 +174,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 //            },
               pagination: {
             el: '.swiper-pagination',
+             type: 'fraction',
             clickable: true,
         },
             breakpoints: {
@@ -318,6 +319,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 .swiper-pagination-bullet-active {
     background: #007bff;
+}
+.swiper-pagination-dots {
+    color: #999;
+    margin: 0 6px;
 }
 </style>
 </html>
