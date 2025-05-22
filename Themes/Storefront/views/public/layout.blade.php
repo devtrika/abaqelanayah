@@ -95,7 +95,7 @@
     <body
         class="page-template {{ is_rtl() ? 'rtl' : 'ltr' }}"
         data-theme-color="#{{ $themeColor->getHex() }}"
-        style="--color-primary: #{{ $themeColor->getHex() }};
+        style="--color-primary: #ffdd04;
         --color-primary-hover: #{{ $themeColor->darken(8) }};
         --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
         --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};"
