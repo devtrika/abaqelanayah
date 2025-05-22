@@ -298,7 +298,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         height: 25px;
     }
 
-  }
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 13px;
+    }
+}
 .featured-categories-wrap {
     padding: 20px 0;
     background-color: #f8f8f8;
