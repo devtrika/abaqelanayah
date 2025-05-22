@@ -243,7 +243,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .swiper-slide p {
     margin-top: 10px;
     font-size: 14px;
-    font-weight: 600;
+    /*font-weight: 600;*/
     text-align: center;
     line-height: 1.3;
     max-width: 100px;
