@@ -231,12 +231,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 /* Wrap the image in a container with fixed size */
 .swiper-slide img {
-    width: 100px;
-    height: 100px;
+     width: 80px;
+    height: 80px;
+    border-radius: 50%;
     object-fit: cover;
-    border-radius: 10px;
-    background-color: #eee;
-    display: block;
+    border: 2px solid #ddd;
 }
 
 /* Category name text */
