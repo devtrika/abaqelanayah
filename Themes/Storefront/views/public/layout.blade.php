@@ -190,122 +190,97 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
 </script>
 <style>
-   .categories-section {
-    padding: 20px;
-}
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.section-header h2 {
-    font-size: 24px;
-    font-weight: bold;
-}
-.section-header p {
-    font-size: 14px;
-    color: #777;
-}
-.section-header .view-more {
-    color: #007bff;
-    text-decoration: none;
-    font-size: 14px;
+.categories-section {
+    padding: 0;
 }
 
-/* Slider styles */
 .categories-slider {
-    margin-top: 20px;
+    margin-top: 0;
 }
 
 .swiper-slide {
-    text-align: center;
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px 10px;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* Wrap the image in a container with fixed size */
-.swiper-slide img {
-     width: 80px;
-    height: 80px;
+.category-img-wrapper {
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
-    object-fit: cover;
+    overflow: hidden;
     border: 2px solid #ddd;
+    margin: 0 auto;
 }
 
-/* Category name text */
+.category-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Category name */
 .swiper-slide p {
-    margin-top: 10px;
-    font-size: 14px;
-    /*font-weight: 600;*/
+    margin-top: 6px;
+    font-size: 13px;
     text-align: center;
-    line-height: 1.3;
-    max-width: 100px;
+    color: black;
+    max-width: 90px;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-     color: black;
 }
 
-/* Responsive for smaller screens */
+/* Navigation buttons */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 25px;
+    height: 25px;
+    background-color: rgba(0, 123, 255, 0.1);
+    border-radius: 50%;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 13px;
+}
+
+/* Adjust spacing between slides */
+.categories-slider .swiper-wrapper {
+    gap: 12px;
+}
+
+.swiper-slide {
+    flex-shrink: 0;
+    width: auto;
+}
+
+/* Mobile adjustments */
 @media (max-width: 768px) {
-    .swiper-slide img {
+    .category-img-wrapper {
         width: 80px;
         height: 80px;
     }
 
     .swiper-slide p {
-        font-size: 13px;
-        max-width: 80px;
-        color: black
+        font-size: 12px;
+        max-width: 70px;
     }
-}
-/* تصغير حجم أزرار التنقل */
-.swiper-button-next,
-.swiper-button-prev {
-    width: 30px;
-    height: 30px;
-    background-color: rgba(0, 123, 255, 0.1); /* خلفية خفيفة */
-    border-radius: 50%;
-    color: #007bff; /* لون السهم */
-    font-size: 16px;
-}
 
-/* تضبيط السهم نفسه */
-.swiper-button-next::after,
-.swiper-button-prev::after {
-    font-size: 16px; /* حجم الأيقونة */
-}
-
-/* تعديل مكان الأزرار شوية لو حابب */
-.swiper-button-prev {
-    left: -10px;
-}
-
-.swiper-button-next {
-    right: -10px;
-}
-
-/* موبايل */
-@media (max-width: 768px) {
     .swiper-button-next,
     .swiper-button-prev {
-        width: 25px;
-        height: 25px;
+        width: 20px;
+        height: 20px;
     }
 
     .swiper-button-next::after,
     .swiper-button-prev::after {
-        font-size: 13px;
+        font-size: 12px;
     }
-}
-.swiper-slide {
-    flex-shrink: 1 !important;
 }
 </style>
 </html>
