@@ -264,6 +264,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         max-width: 80px;
     }
 }
+/* تصغير حجم أزرار التنقل */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 123, 255, 0.1); /* خلفية خفيفة */
+    border-radius: 50%;
+    color: #007bff; /* لون السهم */
+    font-size: 16px;
+}
+
+/* تضبيط السهم نفسه */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 16px; /* حجم الأيقونة */
+}
+
+/* تعديل مكان الأزرار شوية لو حابب */
+.swiper-button-prev {
+    left: -10px;
+}
+
+.swiper-button-next {
+    right: -10px;
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 25px;
+        height: 25px;
+    }
+
+    .swiper-b
 
 </style>
 </html>
