@@ -191,7 +191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <style>
 .categories-section {
-    margin-top: 20px; /* مسافة من فوق */
+    margin-top: 25px; /* مسافة من فوق */
     padding: 0;
 }
 
