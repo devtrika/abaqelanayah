@@ -24,15 +24,13 @@
                     <div class="category-img-wrapper">
                         <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
                     </div>
+                 <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
                     <p>{{ $categorym->name }}</p>
+                    </a>
             </div>
-            <!--                <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
-                          
-                       </a>-->
+           
             @endforeach
         </div>
-
-        أزرار التنقل 
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
     </div>
