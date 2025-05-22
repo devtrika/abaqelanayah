@@ -49,7 +49,7 @@
                             <img :src="brandBanner" alt="Brand banner">
                         </div>
 
-                        <div class="d-none d-lg-block categories-banner" style="text-align: center;width: auto !important; height: auto !important; " v-else-if="categoryBanner">
+                        <div class="d-none d-lg-block categories-banner" style="text-align: center;width: 50% !important; height:  50% !important; " v-else-if="categoryBanner">
                             <img :src="categoryBanner" alt="Category banner">
                         </div>
 
