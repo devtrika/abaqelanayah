@@ -174,10 +174,5 @@
         </div>
     </section>
 </product-index>
-<style>
-    .product-search-right .categories-banner > img {
-        width: 23% !important;
-        border-radius: 2px;
-    }
-</style>
+
 @endsection
