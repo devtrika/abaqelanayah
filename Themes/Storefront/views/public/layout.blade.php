@@ -260,9 +260,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .swiper-button-prev {
     width: 25px;
     height: 25px;
-    background-color: rgba(0, 123, 255, 0.1);
+        background-color: black;
     border-radius: 50%;
     top: 40%;
+    color:#ffdd04;
 }
 
 .swiper-button-next::after,
@@ -286,6 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .swiper-button-prev {
         width: 20px;
         height: 20px;
+        color:#ffdd04;
     }
 
     .swiper-button-next::after,
