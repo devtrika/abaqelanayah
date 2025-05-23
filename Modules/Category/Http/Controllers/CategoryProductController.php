@@ -6,7 +6,6 @@ use Modules\Product\Entities\Product;
 use Modules\Category\Entities\Category;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Http\Controllers\ProductSearch;
-use Modules\Category\Entities\Category;
 
 class CategoryProductController {
 
