@@ -257,24 +257,7 @@ class Product extends Model {
 
     public function getSpecialPriceAttribute($specialPrice) {
 
-        $valid = false;
-        $admin = false;
-        $lang = \Lang::getLocale();
-        if (\Request::is($lang . '/admin/*'))
-            $admin = true;
-
         if (!is_null($specialPrice)) {
-
-            if (auth()->check()) {
-                $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-            }
-            $partnershipcode = Cookie::get('partnershipcode');
-            if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin)
-                return Money::inDefaultCurrency($specialPrice);
-
-            if (setting('enabled_special_price'))
-                return Money::inDefaultCurrency($specialPrice);
-
             return Money::inDefaultCurrency($specialPrice);
         }
     }
@@ -380,82 +363,26 @@ class Product extends Model {
     }
 
     public function getSellingPrice() {
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        $partnershipcode = Cookie::get('partnershipcode');
-        if ((($valid && $valid['status'] == '1') || $partnershipcode))
-            if ($this->hasSpecialPrice()) {
-                return $this->getSpecialPrice();
-            }
-        if (setting('enabled_special_price'))
+
+        if ($this->hasSpecialPrice()) {
             return $this->getSpecialPrice();
+        }
 
         return $this->price;
     }
 
     public function getSpecialPrice() {
-
         $specialPrice = $this->attributes['special_price'];
-        $valid = false;
-        $admin = false;
-        $lang = \Lang::getLocale();
-        $partnershipcode = Cookie::get('partnershipcode');
-        if (\Request::is($lang . '/admin/*'))
-            $admin = true;
 
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        $brand_id = Cookie::get('brand_id');
-        if ($brand_id && (($valid && $valid['status'] == '1') || $partnershipcode) && !$admin) {
-            $value = \Modules\Brand\Entities\BrandPrice::where('brand_id', $brand_id)->where('prod_id', $this->id)->whereNull('deleted_at')->first();
-            if ($value && $value['price']) {
-                $this->brand_price = $value->price;
-                $this->save();
-                $specialPrice = $value->price;
-            } else {
-                $this->brand_price = $this->special_price->amount();
-                $this->save();
-                $specialPrice = $this->special_price->amount();
-            }
+        if ($this->special_price_type === 'percent') {
+            $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
 
-            return Money::inDefaultCurrency($specialPrice);
+            $specialPrice = $this->attributes['price'] - $discountedPrice;
         }
 
-        if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin) {
-            $specialPrice = $this->attributes['special_price'];
-
-            if ($this->special_price_type === 'percent') {
-                $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
-
-                $specialPrice = $this->attributes['price'] - $discountedPrice;
-            }
-
-            if ($specialPrice < 0) {
-                $specialPrice = 0;
-            }
-
-            return Money::inDefaultCurrency($specialPrice);
+        if ($specialPrice < 0) {
+            $specialPrice = 0;
         }
-
-        if (setting('enabled_special_price')) {
-            $specialPrice = $this->attributes['special_price'];
-
-            if ($this->special_price_type === 'percent') {
-                $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
-
-                $specialPrice = $this->attributes['price'] - $discountedPrice;
-            }
-
-            if ($specialPrice < 0) {
-                $specialPrice = 0;
-            }
-            return Money::inDefaultCurrency($specialPrice);
-        }
-        $specialPrice = $this->attributes['price'];
-        return Money::inDefaultCurrency($specialPrice);
     }
 
     public function hasPercentageSpecialPrice() {
@@ -469,38 +396,23 @@ class Product extends Model {
     }
 
     public function hasSpecialPrice() {
-        $valid = false;
-        $admin = false;
-        $lang = \Lang::getLocale();
-        if (\Request::is($lang . '/admin/*'))
-            $admin = true;
-        if (auth()->check()) {
-
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        $partnershipcode = Cookie::get('partnershipcode');
-        if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin || setting('enabled_special_price') || $partnershipcode) {
-            if (is_null($this->special_price)) {
-                return false;
-            }
-
-            if ($this->hasSpecialPriceStartDate() && $this->hasSpecialPriceEndDate()) {
-                return $this->specialPriceStartDateIsValid() && $this->specialPriceEndDateIsValid();
-            }
-
-            if ($this->hasSpecialPriceStartDate()) {
-                return $this->specialPriceStartDateIsValid();
-            }
-
-            if ($this->hasSpecialPriceEndDate()) {
-                return $this->specialPriceEndDateIsValid();
-            }
-
-            return true;
+        if (is_null($this->special_price)) {
+            return false;
         }
 
+        if ($this->hasSpecialPriceStartDate() && $this->hasSpecialPriceEndDate()) {
+            return $this->specialPriceStartDateIsValid() && $this->specialPriceEndDateIsValid();
+        }
 
-        return false;
+        if ($this->hasSpecialPriceStartDate()) {
+            return $this->specialPriceStartDateIsValid();
+        }
+
+        if ($this->hasSpecialPriceEndDate()) {
+            return $this->specialPriceEndDateIsValid();
+        }
+
+        return true;
     }
 
     private function hasSpecialPriceStartDate() {
