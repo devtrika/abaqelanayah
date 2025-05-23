@@ -27,7 +27,7 @@ trait ProductSearch {
         }
         $query = $model->filter($productFilter);
 
-dd($query->paginate(request('perPage', 30)));
+dd($model ,$productIds ,$query->paginate(request('perPage', 30)));
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
