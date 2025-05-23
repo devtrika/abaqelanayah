@@ -31,7 +31,6 @@ trait ProductSearch {
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-dd(request()->filled('category'),$productIds);
         $products = $query->paginate(request('perPage', 30));
 
         event(new ShowingProductList($products));
