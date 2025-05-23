@@ -9,7 +9,6 @@ use Modules\Product\Events\ProductViewed;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Http\Middleware\SetProductSortOption;
 use Illuminate\Support\Facades\Cookie;
-use Modules\Product\Events\ShowingProductList;
 
 class ProductController extends Controller {
 
@@ -31,38 +30,12 @@ class ProductController extends Controller {
      * @param \Modules\Product\Filters\ProductFilter $productFilter
      * @return \Illuminate\Http\Response
      */
-//    public function index(Product $model, ProductFilter $productFilter) {
-//        if (request()->expectsJson()) {
-//            return $this->searchProducts($model, $productFilter);
-//        }
-//
-//        return view('public.products.index');
-//    }
-
     public function index(Product $model, ProductFilter $productFilter) {
-        $productIds = [];
-
-        if (request()->has('query')) {
-            $model = $model->search(request('query'));
-            $productIds = $model->keys();
-        }
-
-        $query = $model->filter($productFilter);
-
-        if (request()->has('category')) {
-            $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
-        }
-
-        $products = $query->paginate(request('perPage', 15))
-                ->appends(request()->query());
-
         if (request()->expectsJson()) {
-            return response()->json($products);
+            return $this->searchProducts($model, $productFilter);
         }
 
-        event(new ShowingProductList($products));
-
-        return view('public.products.index', compact('products', 'productIds'));
+        return view('public.products.index');
     }
 
     /**
@@ -110,4 +83,5 @@ class ProductController extends Controller {
         }
         return view('public.products.bundles')->with(['brands_id' => $brand['id']]);
     }
+
 }
