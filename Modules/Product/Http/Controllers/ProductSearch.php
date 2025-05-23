@@ -26,13 +26,13 @@ trait ProductSearch
             $model = $model->search(request('query'));
             $productIds = $model->keys();
         }
-dd($productFilter);
+
         $query = $model->filter($productFilter);
 
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-
+dd($productIds);
 //        $query->where(function ($query) {
 //            $query->where('is_bundle', 0)
 //                ->orWhereNull('is_bundle');
