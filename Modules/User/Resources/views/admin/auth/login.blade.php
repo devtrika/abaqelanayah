@@ -9,7 +9,7 @@
         </div>
 
         <div class="form-inner clearfix">
-            <h5 class="text-center">{{ trans('storefront::index.allrights') }}</h5>
+            <h3 class="text-center">{{ trans('storefront::layout.log_in') }}</h3>
 
             <form method="POST" action="{{ route('admin.login.post') }}">
                 {{ csrf_field() }}
