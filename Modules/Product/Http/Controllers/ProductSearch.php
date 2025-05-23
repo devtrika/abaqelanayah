@@ -26,7 +26,7 @@ trait ProductSearch
             $model = $model->search(request('query'));
             $productIds = $model->keys();
         }
-
+dd($productFilter);
         $query = $model->filter($productFilter);
 
         if (request()->filled('category')) {
