@@ -9,13 +9,13 @@
         </div>
 
         <div class="form-inner clearfix">
-            <h3 class="text-center">{{ trans('storefront::index.allrights') }}</h3>
+            <h5 class="text-center">{{ trans('storefront::index.allrights') }}</h5>
 
             <form method="POST" action="{{ route('admin.login.post') }}">
                 {{ csrf_field() }}
 
                 <div class="form-group">
-                    <label for="email">{{ trans('storefront::index.allrights') }}<span>*</span></label>
+                    <label for="email">{{ trans('user::auth.email') }}<span>*</span></label>
 
                     <input type="text" name="email" value="{{ old('email') }}" class="form-control" id="email" placeholder="{{ trans('user::attributes.users.email') }}" autofocus>
 
