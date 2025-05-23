@@ -9,8 +9,8 @@ use Modules\Attribute\Entities\Attribute;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Events\ShowingProductList;
 
-trait ProductSearch
-{
+trait ProductSearch {
+
     /**
      * Search products for the request.
      *
@@ -18,8 +18,7 @@ trait ProductSearch
      * @param \Modules\Product\Filters\ProductFilter $productFilter
      * @return \Illuminate\Http\Response
      */
-    public function searchProducts(Product $model, ProductFilter $productFilter)
-    {
+    public function searchProducts(Product $model, ProductFilter $productFilter) {
         $productIds = [];
 
         if (request()->filled('query')) {
@@ -28,29 +27,22 @@ trait ProductSearch
         }
 
         $query = $model->filter($productFilter);
-dd(request()->filled('category'));
+
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-//        dd($productIds ,$model ,$productFilter );
-//dd(request()->filled('category'),$productIds);
-//        $query->where(function ($query) {
-//            $query->where('is_bundle', 0)
-//                ->orWhereNull('is_bundle');
-//        });
 
         $products = $query->paginate(request('perPage', 30));
 
         event(new ShowingProductList($products));
 
         return response()->json([
-            'products' => $products,
-            'attributes' => $this->getAttributes($productIds),
+                    'products' => $products,
+                    'attributes' => $this->getAttributes($productIds),
         ]);
     }
 
-    public function searchBundles(Product $model, ProductFilter $productFilter)
-    {
+    public function searchBundles(Product $model, ProductFilter $productFilter) {
         $productIds = [];
 
         if (request()->filled('query')) {
@@ -71,37 +63,34 @@ dd(request()->filled('category'));
         event(new ShowingProductList($products));
 
         return response()->json([
-            'products' => $products,
-            'attributes' => $this->getAttributes($productIds),
+                    'products' => $products,
+                    'attributes' => $this->getAttributes($productIds),
         ]);
     }
 
-    private function getAttributes($productIds)
-    {
+    private function getAttributes($productIds) {
         if (!request()->filled('category') || $this->filteringViaRootCategory()) {
             return collect();
         }
 
         return Attribute::with('values')
-            ->where('is_filterable', true)
-            ->whereHas('categories', function ($query) use ($productIds) {
-                $query->whereIn('id', $this->getProductsCategoryIds($productIds));
-            })
-            ->get();
+                        ->where('is_filterable', true)
+                        ->whereHas('categories', function ($query) use ($productIds) {
+                            $query->whereIn('id', $this->getProductsCategoryIds($productIds));
+                        })
+                        ->get();
     }
 
-    private function filteringViaRootCategory()
-    {
+    private function filteringViaRootCategory() {
         return Category::whereTranslation('name', request('category'))
-            ->firstOrNew([])
-            ->isRoot();
+                        ->firstOrNew([])
+                        ->isRoot();
     }
 
-    private function getProductsCategoryIds($productIds)
-    {
+    private function getProductsCategoryIds($productIds) {
         return DB::table('product_categories')
-            ->whereIn('product_id', $productIds)
-            ->distinct()
-            ->pluck('category_id');
+                        ->whereIn('product_id', $productIds)
+                        ->distinct()
+                        ->pluck('category_id');
     }
 }
