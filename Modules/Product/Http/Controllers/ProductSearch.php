@@ -20,12 +20,12 @@ trait ProductSearch {
      */
     public function searchProducts(Product $model, ProductFilter $productFilter) {
         $productIds = [];
-dd($model->get());
+
         if (request()->filled('query')) {
             $model = $model->search(request('query'));
             $productIds = $model->keys();
         }
-
+dd($model->get());
         $query = $model->filter($productFilter);
 
         if (request()->filled('category')) {
