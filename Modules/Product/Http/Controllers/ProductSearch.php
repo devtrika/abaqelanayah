@@ -28,11 +28,11 @@ trait ProductSearch
         }
 
         $query = $model->filter($productFilter);
-
+dd(request()->filled('category'));
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-        dd($productIds ,$model ,$productFilter );
+//        dd($productIds ,$model ,$productFilter );
 //dd(request()->filled('category'),$productIds);
 //        $query->where(function ($query) {
 //            $query->where('is_bundle', 0)
