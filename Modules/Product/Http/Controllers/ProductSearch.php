@@ -33,13 +33,13 @@ trait ProductSearch
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
 
-        $query->where(function ($query) {
-            $query->where('is_bundle', 0)
-                ->orWhereNull('is_bundle');
-        });
+//        $query->where(function ($query) {
+//            $query->where('is_bundle', 0)
+//                ->orWhereNull('is_bundle');
+//        });
 
         $products = $query->paginate(request('perPage', 30));
-dd($products);
+
         event(new ShowingProductList($products));
 
         return response()->json([
