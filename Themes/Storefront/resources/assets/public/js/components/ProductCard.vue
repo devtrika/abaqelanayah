@@ -33,7 +33,7 @@
 
 
             <div class="product-price product-price-clone m-auto text-center d-block"
-                 v-html="product.formatted_price" v-if="isAuthUser"></div>
+                 v-html="product.formatted_price" ></div>
         </div>
 
         <div class="d-flex actions mt-1 flex-wrap justify-content-center">

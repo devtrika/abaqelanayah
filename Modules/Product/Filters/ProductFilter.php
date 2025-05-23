@@ -18,7 +18,6 @@ class ProductFilter
     public function apply($query)
     {
         $query = $query->forCard();
-
         foreach ($this->filters() as $name => $value) {
             if (! is_null($value)) {
                 $this->queryStringFilter->{$name}($query, $value);
