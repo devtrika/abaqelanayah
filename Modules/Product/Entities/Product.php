@@ -133,7 +133,7 @@ class Product extends Model {
             }
 
             $product->withoutEvents(function () use ($product) {
-                $product->update(['selling_price' => $product->getSellingPrice()->amount()]);
+                $product->update(['selling_price' => $product->getSellingPrice()]);
             });
         });
 
@@ -383,6 +383,7 @@ class Product extends Model {
         if ($specialPrice < 0) {
             $specialPrice = 0;
         }
+        return $specialPrice;
     }
 
     public function hasPercentageSpecialPrice() {
