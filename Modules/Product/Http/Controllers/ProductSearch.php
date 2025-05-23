@@ -32,7 +32,7 @@ trait ProductSearch
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-dd($productIds);
+//dd(request()->filled('category'),$productIds);
 //        $query->where(function ($query) {
 //            $query->where('is_bundle', 0)
 //                ->orWhereNull('is_bundle');
