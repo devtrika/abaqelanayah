@@ -6,9 +6,10 @@ use Modules\Product\Entities\Product;
 use Modules\Category\Entities\Category;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Http\Controllers\ProductSearch;
+use Modules\Category\Entities\Category;
 
-class CategoryProductController
-{
+class CategoryProductController {
+
     use ProductSearch;
 
     /**
@@ -19,9 +20,10 @@ class CategoryProductController
      * @param \Modules\Product\Filters\ProductFilter $productFilter
      * @return \Illuminate\Http\Response
      */
-    public function index($slug, Product $model, ProductFilter $productFilter)
-    {
-        request()->merge(['category' => $slug]);
+    public function index($slug, Product $model, ProductFilter $productFilter) {
+        $category = Category::findBySlug($slug);
+        request()->merge(['category' => $category->id]);
+        //request()->merge(['category' => $slug]);
 
         if (request()->expectsJson()) {
             return $this->searchProducts($model, $productFilter);
