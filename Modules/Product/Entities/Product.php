@@ -23,8 +23,8 @@ use Modules\Attribute\Entities\ProductAttribute;
 use Lang;
 use Illuminate\Support\Facades\Cookie;
 
-class Product extends Model
-{
+class Product extends Model {
+
     use Translatable,
         Searchable,
         Sluggable,
@@ -51,7 +51,7 @@ class Product extends Model
         'sku',
         'price',
         'special_price',
-         'brand_price',
+        'brand_price',
         'special_price_type',
         'special_price_start',
         'special_price_end',
@@ -65,7 +65,7 @@ class Product extends Model
         'is_bundle',
         'inmain',
         'orderlist',
-         'compare',
+        'compare',
         'banner',
         'model',
         'serialnumber',
@@ -79,7 +79,7 @@ class Product extends Model
     protected $casts = [
         'manage_stock' => 'boolean',
         'in_stock' => 'boolean',
-        'is_active' => 'boolean',        
+        'is_active' => 'boolean',
     ];
 
     /**
@@ -126,10 +126,9 @@ class Product extends Model
      *
      * @return void
      */
-    protected static function booted()
-    {
+    protected static function booted() {
         static::saved(function ($product) {
-            if (! empty(request()->all())) {
+            if (!empty(request()->all())) {
                 $product->saveRelations(request()->all());
             }
 
@@ -141,51 +140,47 @@ class Product extends Model
         static::addActiveGlobalScope();
     }
 
-    public static function newArrivals($limit)
-    {
+    public static function newArrivals($limit) {
         return static::forCard()
-            ->latest()
-            ->take($limit)
-            ->get();
+                        ->latest()
+                        ->take($limit)
+                        ->get();
     }
 
-    public static function list($ids = [])
-    {
+    public static function list($ids = []) {
         return static::select('id')
-            ->withName()
-            ->whereIn('id', $ids)
-            ->when(! empty($ids), function ($query) use ($ids) {
-                $idsString = collect($ids)->filter()->implode(',');
+                        ->withName()
+                        ->whereIn('id', $ids)
+                        ->when(!empty($ids), function ($query) use ($ids) {
+                            $idsString = collect($ids)->filter()->implode(',');
 
-                $query->orderByRaw("FIELD(id, {$idsString})");
-            })
-            ->get()
-            ->mapWithKeys(function ($product) {
-                return [$product->id => $product->name];
-            });
+                            $query->orderByRaw("FIELD(id, {$idsString})");
+                        })
+                        ->get()
+                        ->mapWithKeys(function ($product) {
+                            return [$product->id => $product->name];
+                        });
     }
 
-    public function scopeForCard($query)
-    {
+    public function scopeForCard($query) {
         $query->withName()
-            ->withBaseImage()
-            ->withPrice()
-            ->withCount('options')
-            ->with('reviews')
-            ->addSelect([
-                'products.id',
-                'products.slug',
-                'products.in_stock',
-                'products.manage_stock',
-                'products.qty',
-                'products.new_from',
-                'products.new_to',
-            ]);
+                ->withBaseImage()
+                ->withPrice()
+                ->withCount('options')
+                ->with('reviews')
+                ->addSelect([
+                    'products.id',
+                    'products.slug',
+                    'products.in_stock',
+                    'products.manage_stock',
+                    'products.qty',
+                    'products.new_from',
+                    'products.new_to',
+        ]);
     }
 
-    public function scopeWithPrice($query)
-    {
-        
+    public function scopeWithPrice($query) {
+
         $query->addSelect([
             'products.price',
             'products.special_price',
@@ -196,113 +191,95 @@ class Product extends Model
         ]);
     }
 
-    public function scopeWithName($query)
-    {
+    public function scopeWithName($query) {
         $query->with('translations:id,product_id,locale,name');
     }
 
-    public function scopeWithBaseImage($query)
-    {
+    public function scopeWithBaseImage($query) {
         $query->with(['files' => function ($q) {
-            $q->wherePivot('zone', 'base_image');
-        }]);
+                $q->wherePivot('zone', 'base_image');
+            }]);
     }
 
-    public function brand()
-    {
+    public function brand() {
         return $this->belongsTo(Brand::class)->withDefault();
     }
 
-    public function categories()
-    {
+    public function categories() {
         return $this->belongsToMany(Category::class, 'product_categories');
     }
 
-    public function taxClass()
-    {
+    public function taxClass() {
         return $this->belongsTo(TaxClass::class)->withDefault();
     }
 
-    public function tags()
-    {
+    public function tags() {
         return $this->belongsToMany(Tag::class, 'product_tags');
     }
 
-    public function reviews()
-    {
+    public function reviews() {
         return $this->hasMany(Review::class);
     }
 
-    public function productColor()
-    {
+    public function productColor() {
         return $this->hasMany(ProductColor::class);
     }
 
-    public function attributes()
-    {
+    public function attributes() {
         return $this->hasMany(ProductAttribute::class);
     }
 
-    public function options()
-    {
+    public function options() {
         return $this->belongsToMany(Option::class, 'product_options')
-            ->orderBy('position')
-            ->withTrashed();
+                        ->orderBy('position')
+                        ->withTrashed();
     }
 
-    public function relatedProducts()
-    {
+    public function relatedProducts() {
         return $this->belongsToMany(static::class, 'related_products', 'product_id', 'related_product_id');
     }
 
-    public function upSellProducts()
-    {
+    public function upSellProducts() {
         return $this->belongsToMany(static::class, 'up_sell_products', 'product_id', 'up_sell_product_id');
     }
 
-    public function crossSellProducts()
-    {
+    public function crossSellProducts() {
         return $this->belongsToMany(static::class, 'cross_sell_products', 'product_id', 'cross_sell_product_id');
     }
 
-    public function filter($filter)
-    {
+    public function filter($filter) {
         return $filter->apply($this);
     }
 
-    public function getPriceAttribute($price)
-    {
+    public function getPriceAttribute($price) {
         return Money::inDefaultCurrency($price);
     }
 
-    public function getSpecialPriceAttribute($specialPrice)
-    {
-    
-       $valid = false;
-   $admin =false;
-       $lang = \Lang::getLocale();
-        if (\Request::is($lang.'/admin/*'))
-        $admin =true;
-       
-        if (! is_null($specialPrice)) {
-           
-            if(auth()->check()){
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
+    public function getSpecialPriceAttribute($specialPrice) {
+
+        $valid = false;
+        $admin = false;
+        $lang = \Lang::getLocale();
+        if (\Request::is($lang . '/admin/*'))
+            $admin = true;
+
+        if (!is_null($specialPrice)) {
+
+            if (auth()->check()) {
+                $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
             }
             $partnershipcode = Cookie::get('partnershipcode');
-            if((($valid && $valid['status'] == '1')||$partnershipcode)||$admin)
-            return Money::inDefaultCurrency($specialPrice);
+            if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin)
+                return Money::inDefaultCurrency($specialPrice);
 
-             if (setting('enabled_special_price'))
-                 return Money::inDefaultCurrency($specialPrice);
-             
-              return Money::inDefaultCurrency($specialPrice);
+            if (setting('enabled_special_price'))
+                return Money::inDefaultCurrency($specialPrice);
+
+            return Money::inDefaultCurrency($specialPrice);
         }
-         
     }
 
-    public function getSellingPriceAttribute($sellingPrice)
-    {
+    public function getSellingPriceAttribute($sellingPrice) {
         if (FlashSale::contains($this)) {
             $sellingPrice = FlashSale::pivot($this)->price->amount();
         }
@@ -310,8 +287,7 @@ class Product extends Model
         return Money::inDefaultCurrency($sellingPrice);
     }
 
-    public function getTotalAttribute($total)
-    {
+    public function getTotalAttribute($total) {
 //        return 22;
         return Money::inDefaultCurrency($total);
     }
@@ -321,8 +297,7 @@ class Product extends Model
      *
      * @return \Modules\Media\Entities\File
      */
-    public function getBaseImageAttribute()
-    {
+    public function getBaseImageAttribute() {
         return $this->files->where('pivot.zone', 'base_image')->first() ?: new File;
     }
 
@@ -331,63 +306,52 @@ class Product extends Model
      *
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function getAdditionalImagesAttribute()
-    {
+    public function getAdditionalImagesAttribute() {
         return $this->files
-            ->where('pivot.zone', 'additional_images')
-            ->sortBy('pivot.id');
+                        ->where('pivot.zone', 'additional_images')
+                        ->sortBy('pivot.id');
     }
 
-    public function getFormattedPriceAttribute()
-    {
-        
+    public function getFormattedPriceAttribute() {
+
         return product_price_formatted($this);
     }
 
-    public function getRatingPercentAttribute()
-    {
+    public function getRatingPercentAttribute() {
         if ($this->relationLoaded('reviews')) {
             return $this->ratingPercent();
         }
     }
 
-    public function getIsInStockAttribute()
-    {
+    public function getIsInStockAttribute() {
         return $this->isInStock();
     }
 
-    public function getIsOutOfStockAttribute()
-    {
+    public function getIsOutOfStockAttribute() {
         return $this->isOutOfStock();
     }
 
-    public function getIsNewAttribute()
-    {
+    public function getIsNewAttribute() {
         return $this->isNew();
     }
 
-    public function getHasPercentageSpecialPriceAttribute()
-    {
+    public function getHasPercentageSpecialPriceAttribute() {
         return $this->hasPercentageSpecialPrice();
     }
 
-    public function getSpecialPricePercentAttribute()
-    {
+    public function getSpecialPricePercentAttribute() {
         return $this->getSpecialPricePercent();
     }
 
-    public function getAttributeSetsAttribute()
-    {
+    public function getAttributeSetsAttribute() {
         return $this->getAttribute('attributes')->groupBy('attributeSet');
     }
 
-    public function url()
-    {
+    public function url() {
         return route('products.show', ['slug' => $this->slug]);
     }
 
-    public function isInStock()
-    {
+    public function isInStock() {
         if (FlashSale::contains($this)) {
             return FlashSale::remainingQty($this) > 0;
         }
@@ -399,186 +363,167 @@ class Product extends Model
         return $this->in_stock;
     }
 
-    public function isOutOfStock()
-    {
-        return ! $this->isInStock();
+    public function isOutOfStock() {
+        return !$this->isInStock();
     }
 
-    public function outOfStock()
-    {
+    public function outOfStock() {
         $this->update(['in_stock' => false]);
     }
 
-    public function hasAnyAttribute()
-    {
+    public function hasAnyAttribute() {
         return $this->getAttribute('attributes')->isNotEmpty();
     }
 
-    public function hasAnyOption()
-    {
+    public function hasAnyOption() {
         return $this->options->isNotEmpty();
     }
 
-    public function getSellingPrice()
-    {
+    public function getSellingPrice() {
         $valid = false;
-         if(auth()->check()){
+        if (auth()->check()) {
             $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-            }
-           $partnershipcode = Cookie::get('partnershipcode');
-            if((($valid && $valid['status'] == '1')||$partnershipcode))
-        if ($this->hasSpecialPrice()) {
-            return $this->getSpecialPrice();
         }
-if (setting('enabled_special_price'))
-    return $this->getSpecialPrice();
+        $partnershipcode = Cookie::get('partnershipcode');
+        if ((($valid && $valid['status'] == '1') || $partnershipcode))
+            if ($this->hasSpecialPrice()) {
+                return $this->getSpecialPrice();
+            }
+        if (setting('enabled_special_price'))
+            return $this->getSpecialPrice();
 
         return $this->price;
     }
 
-    public function getSpecialPrice()
-    {
-      
+    public function getSpecialPrice() {
+
         $specialPrice = $this->attributes['special_price'];
         $valid = false;
-        $admin =false;
-       $lang = \Lang::getLocale();
-               $partnershipcode = Cookie::get('partnershipcode');
-        if (\Request::is($lang.'/admin/*'))
-        $admin =true;
-        
-        if(auth()->check()){
+        $admin = false;
+        $lang = \Lang::getLocale();
+        $partnershipcode = Cookie::get('partnershipcode');
+        if (\Request::is($lang . '/admin/*'))
+            $admin = true;
+
+        if (auth()->check()) {
             $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-            }
-                   $brand_id = Cookie::get('brand_id');
-        if ($brand_id && (($valid && $valid['status'] == '1')||$partnershipcode)  &&!$admin) {
+        }
+        $brand_id = Cookie::get('brand_id');
+        if ($brand_id && (($valid && $valid['status'] == '1') || $partnershipcode) && !$admin) {
             $value = \Modules\Brand\Entities\BrandPrice::where('brand_id', $brand_id)->where('prod_id', $this->id)->whereNull('deleted_at')->first();
-          if ($value && $value['price']) {
+            if ($value && $value['price']) {
                 $this->brand_price = $value->price;
                 $this->save();
-                $specialPrice= $value->price;
-            }
-            else {
+                $specialPrice = $value->price;
+            } else {
                 $this->brand_price = $this->special_price->amount();
                 $this->save();
                 $specialPrice = $this->special_price->amount();
-            }                          
-
-        return Money::inDefaultCurrency($specialPrice);
-        }
-        
-            if((($valid && $valid['status'] == '1')||$partnershipcode)||$admin)
-            {
-        $specialPrice = $this->attributes['special_price'];
-
-        if ($this->special_price_type === 'percent') {
-            $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
-
-            $specialPrice = $this->attributes['price'] - $discountedPrice;
-        }
-
-        if ($specialPrice < 0) {
-            $specialPrice = 0;
-        }
-
-        return Money::inDefaultCurrency($specialPrice);
             }
-            
-            if (setting('enabled_special_price')){
-                $specialPrice = $this->attributes['special_price'];
 
-         
-        if ($this->special_price_type === 'percent') {
-            $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
-
-            $specialPrice = $this->attributes['price'] - $discountedPrice;
+            return Money::inDefaultCurrency($specialPrice);
         }
 
-        if ($specialPrice < 0) {
-            $specialPrice = 0;
-        }
-        return Money::inDefaultCurrency($specialPrice);
+        if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin) {
+            $specialPrice = $this->attributes['special_price'];
+
+            if ($this->special_price_type === 'percent') {
+                $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
+
+                $specialPrice = $this->attributes['price'] - $discountedPrice;
             }
-                        $specialPrice = $this->attributes['price'];
-              return Money::inDefaultCurrency($specialPrice);
+
+            if ($specialPrice < 0) {
+                $specialPrice = 0;
+            }
+
+            return Money::inDefaultCurrency($specialPrice);
+        }
+
+        if (setting('enabled_special_price')) {
+            $specialPrice = $this->attributes['special_price'];
+
+            if ($this->special_price_type === 'percent') {
+                $discountedPrice = ($specialPrice / 100) * $this->attributes['price'];
+
+                $specialPrice = $this->attributes['price'] - $discountedPrice;
+            }
+
+            if ($specialPrice < 0) {
+                $specialPrice = 0;
+            }
+            return Money::inDefaultCurrency($specialPrice);
+        }
+        $specialPrice = $this->attributes['price'];
+        return Money::inDefaultCurrency($specialPrice);
     }
 
-    public function hasPercentageSpecialPrice()
-    {
+    public function hasPercentageSpecialPrice() {
         return $this->hasSpecialPrice() && $this->special_price_type === 'percent';
     }
 
-    public function getSpecialPricePercent()
-    {
+    public function getSpecialPricePercent() {
         if ($this->hasPercentageSpecialPrice()) {
             return round($this->special_price->amount(), 2);
         }
     }
 
-    public function hasSpecialPrice()
-    {
+    public function hasSpecialPrice() {
         $valid = false;
-        $admin =false;
-       $lang = \Lang::getLocale();
-        if (\Request::is($lang.'/admin/*'))
-        $admin =true;
-         if(auth()->check()){
-            
+        $admin = false;
+        $lang = \Lang::getLocale();
+        if (\Request::is($lang . '/admin/*'))
+            $admin = true;
+        if (auth()->check()) {
+
             $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
+        }
+        $partnershipcode = Cookie::get('partnershipcode');
+        if ((($valid && $valid['status'] == '1') || $partnershipcode) || $admin || setting('enabled_special_price') || $partnershipcode) {
+            if (is_null($this->special_price)) {
+                return false;
             }
-                    $partnershipcode = Cookie::get('partnershipcode');
-            if((($valid && $valid['status'] == '1')||$partnershipcode) ||$admin || setting('enabled_special_price')||$partnershipcode)
-            {
-        if (is_null($this->special_price)) {
-            return false;
-        }
 
-        if ($this->hasSpecialPriceStartDate() && $this->hasSpecialPriceEndDate()) {
-            return $this->specialPriceStartDateIsValid() && $this->specialPriceEndDateIsValid();
-        }
-
-        if ($this->hasSpecialPriceStartDate()) {
-            return $this->specialPriceStartDateIsValid();
-        }
-
-        if ($this->hasSpecialPriceEndDate()) {
-            return $this->specialPriceEndDateIsValid();
-        }
-
-        return true;
+            if ($this->hasSpecialPriceStartDate() && $this->hasSpecialPriceEndDate()) {
+                return $this->specialPriceStartDateIsValid() && $this->specialPriceEndDateIsValid();
             }
-            
-         
-            return false;
+
+            if ($this->hasSpecialPriceStartDate()) {
+                return $this->specialPriceStartDateIsValid();
+            }
+
+            if ($this->hasSpecialPriceEndDate()) {
+                return $this->specialPriceEndDateIsValid();
+            }
+
+            return true;
+        }
+
+
+        return false;
     }
 
-    private function hasSpecialPriceStartDate()
-    {
-        return ! is_null($this->special_price_start);
+    private function hasSpecialPriceStartDate() {
+        return !is_null($this->special_price_start);
     }
 
-    private function hasSpecialPriceEndDate()
-    {
-        return ! is_null($this->special_price_end);
+    private function hasSpecialPriceEndDate() {
+        return !is_null($this->special_price_end);
     }
 
-    private function specialPriceStartDateIsValid()
-    {
+    private function specialPriceStartDateIsValid() {
         return today() >= $this->special_price_start;
     }
 
-    private function specialPriceEndDateIsValid()
-    {
+    private function specialPriceEndDateIsValid() {
         return today() <= $this->special_price_end;
     }
 
-    public function ratingPercent()
-    {
+    public function ratingPercent() {
         return ($this->reviews->avg->rating / 5) * 100;
     }
 
-    public function isNew()
-    {
+    public function isNew() {
         if ($this->hasNewFromDate() && $this->hasNewToDate()) {
             return $this->newFromDateIsValid() && $this->newToDateIsValid();
         }
@@ -594,59 +539,50 @@ if (setting('enabled_special_price'))
         return false;
     }
 
-    private function hasNewFromDate()
-    {
-        return ! is_null($this->new_from);
+    private function hasNewFromDate() {
+        return !is_null($this->new_from);
     }
 
-    private function hasNewToDate()
-    {
-        return ! is_null($this->new_to);
+    private function hasNewToDate() {
+        return !is_null($this->new_to);
     }
 
-    private function newFromDateIsValid()
-    {
+    private function newFromDateIsValid() {
         return today() >= $this->new_from;
     }
 
-    private function newToDateIsValid()
-    {
+    private function newToDateIsValid() {
         return today() <= $this->new_to;
     }
 
-    public function relatedProductList()
-    {
+    public function relatedProductList() {
         return $this->relatedProducts()
-            ->withoutGlobalScope('active')
-            ->pluck('related_product_id');
+                        ->withoutGlobalScope('active')
+                        ->pluck('related_product_id');
     }
 
-    public function upSellProductList()
-    {
+    public function upSellProductList() {
         return $this->upSellProducts()
-            ->withoutGlobalScope('active')
-            ->pluck('up_sell_product_id');
+                        ->withoutGlobalScope('active')
+                        ->pluck('up_sell_product_id');
     }
 
-    public function crossSellProductList()
-    {
+    public function crossSellProductList() {
         return $this->crossSellProducts()
-            ->withoutGlobalScope('active')
-            ->pluck('cross_sell_product_id');
+                        ->withoutGlobalScope('active')
+                        ->pluck('cross_sell_product_id');
     }
 
-    public static function findBySlug($slug)
-    {
+    public static function findBySlug($slug) {
         return self::with([
-            'categories', 'tags', 'attributes.attribute.attributeSet',
-            'options', 'files', 'relatedProducts', 'upSellProducts',
-        ])
-        ->where('slug', $slug)
-        ->firstOrFail();
+                            'categories', 'tags', 'attributes.attribute.attributeSet',
+                            'options', 'files', 'relatedProducts', 'upSellProducts',
+                        ])
+                        ->where('slug', $slug)
+                        ->firstOrFail();
     }
 
-    public function clean()
-    {
+    public function clean() {
         return array_except($this->toArray(), [
             'description',
             'short_description',
@@ -654,7 +590,7 @@ if (setting('enabled_special_price'))
             'categories',
             'files',
             'is_active',
-           'is_bundle',
+            'is_bundle',
             'in_stock',
             'brand_id',
             'tax_class',
@@ -672,17 +608,16 @@ if (setting('enabled_special_price'))
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function table($request)
-    {
+    public function table($request) {
         $query = $this->newQuery()
-            ->withoutGlobalScope('active')
-            ->withName()
-            ->withBaseImage()
-            ->withPrice()
-            ->addSelect(['id', 'is_active','is_bundle','inmain', 'created_at', 'model', 'serialnumber'])
-            ->when($request->has('except'), function ($query) use ($request) {
-                $query->whereNotIn('id', explode(',', $request->except));
-            });
+                ->withoutGlobalScope('active')
+                ->withName()
+                ->withBaseImage()
+                ->withPrice()
+                ->addSelect(['id', 'is_active', 'is_bundle', 'inmain', 'created_at', 'model', 'serialnumber'])
+                ->when($request->has('except'), function ($query) use ($request) {
+            $query->whereNotIn('id', explode(',', $request->except));
+        });
 
         return new ProductTable($query);
     }
@@ -693,8 +628,7 @@ if (setting('enabled_special_price'))
      * @param array $attributes
      * @return void
      */
-    public function saveRelations($attributes = [])
-    {
+    public function saveRelations($attributes = []) {
         $this->categories()->sync(array_get($attributes, 'categories', []));
         $this->tags()->sync(array_get($attributes, 'tags', []));
         $this->upSellProducts()->sync(array_get($attributes, 'up_sells', []));
@@ -707,32 +641,28 @@ if (setting('enabled_special_price'))
      *
      * @return array
      */
-    public function toSearchableArray()
-    {
+    public function toSearchableArray() {
         // MySQL Full-Text search handles indexing automatically.
         if (config('scout.driver') === 'mysql') {
             return [];
         }
 
         $translations = $this->translations()
-            ->withoutGlobalScope('locale')
-            ->get(['name', 'description', 'short_description']);
+                ->withoutGlobalScope('locale')
+                ->get(['name', 'description', 'short_description']);
 
         return ['id' => $this->id, 'translations' => $translations];
     }
 
-    public function searchTable()
-    {
+    public function searchTable() {
         return 'product_translations';
     }
 
-    public function searchKey()
-    {
+    public function searchKey() {
         return 'product_id';
     }
 
-    public function searchColumns()
-    {
+    public function searchColumns() {
         return ['name'];
     }
 }

@@ -63,7 +63,7 @@ if (! function_exists('currency')) {
             $currency = setting('default_currency');
         }
 
-        return 'KWD';
+        return $currency;
     }
 }
 
