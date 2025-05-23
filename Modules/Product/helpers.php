@@ -26,7 +26,7 @@ if (!function_exists('product_price_formatted')) {
 //        }
 
         $price = $product->price->convertToCurrentCurrency()->format();
-        $specialPrice = $product->special_price->convertToCurrentCurrency()->format();
+        $specialPrice = $product->getSpecialPrice()->convertToCurrentCurrency()->format();
 
         if (is_callable($callback)) {
             return $callback($price, $specialPrice);
