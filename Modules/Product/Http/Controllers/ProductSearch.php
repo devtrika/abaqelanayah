@@ -28,9 +28,9 @@ trait ProductSearch {
         $query = $model->filter($productFilter);
 
 
-        if (request()->filled('category')) {
-            $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
-        }
+//        if (request()->filled('category')) {
+//            $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
+//        }
         $products = $query->paginate(request('perPage', 30));
 dd($products);
         event(new ShowingProductList($products));
