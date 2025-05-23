@@ -56,7 +56,7 @@ class ProductController extends Controller {
         $products = $query->paginate(request('perPage', 15))
                 ->appends(request()->query());
 
-        if (request()->wantsJson()) {
+        if (request()->expectsJson()) {
             return response()->json($products);
         }
 
