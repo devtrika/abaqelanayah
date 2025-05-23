@@ -26,13 +26,13 @@ trait ProductSearch {
             $productIds = $model->keys();
         }
         $query = $model->filter($productFilter);
-dd($model->get());
+
 
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
         $products = $query->paginate(request('perPage', 30));
-
+dd($products);
         event(new ShowingProductList($products));
 
         return response()->json([
