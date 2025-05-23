@@ -39,7 +39,7 @@ trait ProductSearch
         });
 
         $products = $query->paginate(request('perPage', 30));
-
+dd($products);
         event(new ShowingProductList($products));
 
         return response()->json([

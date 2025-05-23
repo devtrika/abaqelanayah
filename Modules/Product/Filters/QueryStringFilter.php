@@ -74,105 +74,28 @@ class QueryStringFilter {
     }
 
     public function price_low_to_high($query) {
-
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->orderBy('special_price');
-        } else {
-            $partnershipcode = Cookie::get('partnershipcode');
-            if((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->orderBy('special_price');
-            else
-                $query->orderBy('price');
-        }
+        $query->orderBy('selling_price');
     }
 
     public function priceLowToHigh($query) {
 
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->orderBy('special_price');
-        } else {
-             $partnershipcode = Cookie::get('partnershipcode');
-            if ((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->orderBy('special_price');
-            else
-                $query->orderBy('price');
-        }
+        $query->orderBy('selling_price');
     }
 
     public function price_high_to_low($query) {
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->orderByDesc('special_price');
-        } else {
-             $partnershipcode = Cookie::get('partnershipcode');
-            if ((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->orderByDesc('special_price');
-            else
-                $query->orderByDesc('price');
-        }
+        $query->orderByDesc('selling_price');
     }
 
     public function priceHighToLow($query) {
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->orderByDesc('special_price');
-        } else {
-                         $partnershipcode = Cookie::get('partnershipcode');
-
-            if ((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->orderByDesc('special_price');
-            else
-                $query->orderByDesc('price');
-        }
+        $query->orderByDesc('selling_price');
     }
 
     public function fromPrice($query, $price) {
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->where('special_price', '>=', $this->convertPrice($price));
-        } else {
-
-             $partnershipcode = Cookie::get('partnershipcode');
-
-            if ((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->where('special_price', '>=', $this->convertPrice($price));
-            else
-                $query->where('price', '>=', $this->convertPrice($price));
-        }
+        $query->where('selling_price', '>=', $this->convertPrice($price));
     }
 
     public function toPrice($query, $price) {
-        $valid = false;
-                     $partnershipcode = Cookie::get('partnershipcode');
-
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        if (setting('enabled_special_price')) {
-            $query->where('special_price', '<=', $this->convertPrice($price));
-        } else {
-            if ((($valid && $valid['status'] == '1')||$partnershipcode))
-                $query->where('special_price', '<=', $this->convertPrice($price));
-            else
-                $query->where('price', '<=', $this->convertPrice($price));
-        }
+        $query->where('selling_price', '<=', $this->convertPrice($price));
     }
 
     private function convertPrice($price) {
@@ -216,9 +139,8 @@ class QueryStringFilter {
     private function getAttributeValueIds($attributeFilters) {
         return once(function () use ($attributeFilters) {
             return AttributeValue::whereTranslationIn('value', array_flatten($attributeFilters))
-                            ->pluck('id')
-                            ->implode(',') ?: 'null';
+                    ->pluck('id')
+                    ->implode(',') ?: 'null';
         });
     }
-
 }
