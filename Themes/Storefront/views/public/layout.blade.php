@@ -316,5 +316,8 @@
     .home-slider .slick-arrow.slick-prev:before{
         color:black
     }
+    .swiper-wrapper {
+  justify-content: center;
+}
 </style>
 </html>
