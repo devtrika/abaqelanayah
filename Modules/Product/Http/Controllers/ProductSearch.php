@@ -27,12 +27,12 @@ trait ProductSearch {
         }
         $query = $model->filter($productFilter);
 
-
-//        if (request()->filled('category')) {
-//            $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
-//        }
+dd($query->paginate(request('perPage', 30)));
+        if (request()->filled('category')) {
+            $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
+        }
         $products = $query->paginate(request('perPage', 30));
-dd($products);
+
         event(new ShowingProductList($products));
 
         return response()->json([
