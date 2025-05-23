@@ -9,6 +9,7 @@ use Modules\Product\Events\ProductViewed;
 use Modules\Product\Filters\ProductFilter;
 use Modules\Product\Http\Middleware\SetProductSortOption;
 use Illuminate\Support\Facades\Cookie;
+use Modules\Product\Events\ShowingProductList;
 
 class ProductController extends Controller {
 
