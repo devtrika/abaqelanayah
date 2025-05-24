@@ -26,7 +26,7 @@ trait ProductSearch {
             $productIds = $model->keys();
         }
 
-        $query = $model->filter($productFilter);
+//        $query = $model->filter($productFilter);
 
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
