@@ -144,7 +144,7 @@
                                         </ul>
                                     </div>
 
-                                    <div class="product-price productpricenew" v-html="product.formatted_price" v-if="isAuthUser"></div>
+                                    <div class="product-price productpricenew" v-html="product.formatted_price" ></div>
                                     <div class="product-card border-0 m-0 bg-transparent shadow-none" v-if="isComparePage">
                                         <div class="actions">
                                             <button
