@@ -21,7 +21,7 @@
             </div>
             @endif
 
-            <h4 class="section-title pb-2 d-none d-lg-block">
+<!--            <h4 class="section-title pb-2 d-none d-lg-block">
                 {{ trans('storefront::products.filters') }}
             </h4>
 
@@ -58,7 +58,7 @@
 
                     <div ref="priceRange" @change="fetchProducts"></div>
                 </form>
-            </div>
+            </div>-->
 
         </div>
 
