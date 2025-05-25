@@ -21,13 +21,13 @@
             </div>
             @endif
 
-<!--            <h4 class="section-title pb-2 d-none d-lg-block">
+            <h4 class="section-title pb-2 d-none d-lg-block" style="display: none">
                 {{ trans('storefront::products.filters') }}
             </h4>
 
-            <h6>{{ trans('storefront::products.price') }}</h6>
+            <h6  style="display: none">{{ trans('storefront::products.price') }}</h6>
 
-            <div class="filter-price">
+            <div class="filter-price"  style="display: none">
                 <form @submit.prevent="fetchProducts">
 
                     <div class="price-input">
@@ -58,7 +58,7 @@
 
                     <div ref="priceRange" @change="fetchProducts"></div>
                 </form>
-            </div>-->
+            </div>
 
         </div>
 
