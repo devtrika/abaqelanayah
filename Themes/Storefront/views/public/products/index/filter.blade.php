@@ -27,7 +27,7 @@
 
             <h6  style="display: none">{{ trans('storefront::products.price') }}</h6>
 
-            <div class="filter-price"  style="display: none">
+            <div class="filter-price"  style="display: none !important;">
                 <form @submit.prevent="fetchProducts">
 
                     <div class="price-input">
