@@ -21,9 +21,9 @@
             </div>
             @endif
 
-            <h4 class="section-title pb-2 d-none d-lg-block" style="display: none">
+<!--            <h4 class="section-title pb-2 d-none d-lg-block" style="display: none">
                 {{ trans('storefront::products.filters') }}
-            </h4>
+            </h4>-->
 
             <h6  style="display: none">{{ trans('storefront::products.price') }}</h6>
 
