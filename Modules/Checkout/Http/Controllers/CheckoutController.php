@@ -85,22 +85,22 @@ class CheckoutController extends Controller {
                 $products = [];
                 foreach ($orderprds as $prd) {
                     array_push($products, (object) [
-                                "ProductId" => null,
-                                "ProductName" => $prd->product->name,
+//                                "ProductId" => null,
+                                "ItemName" => $prd->product->name,
                                 "Quantity" => $prd->qty,
                                 "UnitPrice" => $prd->unit_price->amount()
                     ]);
                 }
 
                 array_push($products, (object) [
-                            "ProductId" => null,
-                            "ProductName" => $order->shipping_method,
+//                            "ProductId" => null,
+                            "ItemName" => $order->shipping_method,
                             "Quantity" => 1,
                             "UnitPrice" => $order->shipping_cost->amount()
                 ]);
                 array_push($products, (object) [
-                            "ProductId" => null,
-                            "ProductName" => trans('coupon::coupons.coupon'),
+//                            "ProductId" => null,
+                            "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
@@ -138,7 +138,8 @@ class CheckoutController extends Controller {
                 $t = time();
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
-                $phone = $request->customer_phone ? $request->customer_phone : '12345678';
+                $phone = $request->customer_phone ?? '12345678';
+
                 $post_string = json_encode([
                     "InvoiceValue" => $order->total,
                     "CustomerName" => $name,
@@ -146,18 +147,15 @@ class CheckoutController extends Controller {
                     "CustomerMobileCountryCode" => "966",
                     "CustomerMobile" => $phone,
                     "CustomerEmail" => $request->customer_email,
-//                    "CustomerAddress" => $order->shipping_address_1,
-//                    "CustomerReference" => (string) $t,
-                    "DisplayCurrencyIsoAlpha" => "SAR",
-//                    "SendInvoiceOption" => 1,
-//                    "udf1" => $order->id,
+                    "CustomerReference" => (string) $t,
+                    "DisplayCurrencyIso" => "SAR",
                     "InvoiceItems" => $products,
                     "CallBackUrl" => url('knetsuc'),
                     "ErrorUrl" => url('knetfail'),
-                   "Language" => "ar",
-//                    "Comments" => (string) $order->id,
-                    "ExpireDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
+                    "Language" => "ar",
+                    "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
+
                 $curl = curl_init();
                 curl_setopt($curl, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPayment");
                 curl_setopt($curl, CURLOPT_POST, true);
