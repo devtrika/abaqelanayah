@@ -29,6 +29,6 @@
         @include('public.account.orders.show.order_totals')
     </div>
 
-</section>
+</section> 
 
 @endsection
