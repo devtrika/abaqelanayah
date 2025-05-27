@@ -11,7 +11,9 @@
             <div class="section-title d-flex flex-wrap justify-content-between align-items-center">
                 <h3 class="my-1">{{ trans('storefront::account.view_order.view_order') }}</h3>
                 <div class="order-actions">
-                    <button class="btn font-weight-normal m-1 btn-primary" id="print-order-btn">{{ trans('order::orders.print') }}<i class="las la-print h4 m-0 mr-1"></i></button>
+                    <button class="btn font-weight-normal m-1 btn-primary" id="print-order-btn">{{ trans('order::orders.print') }}
+                        <i class="las la-print h4 m-0 ml-1"></i>
+                    </button>
 
                 </div>
             </div>
