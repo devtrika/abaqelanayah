@@ -108,7 +108,7 @@ class CheckoutController extends Controller {
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
                 $curl = curl_init();
-                curl_setopt($curl, CURLOPT_URL, 'https://apiSa.myfatoorah.com/Token');
+                curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
                 curl_setopt($curl, CURLOPT_POST, 1);
                 curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -162,7 +162,7 @@ class CheckoutController extends Controller {
   "ErrorUrl": "' . url('knetfail') . '"
           }';
                     $soap_do = curl_init();
-                    curl_setopt($soap_do, CURLOPT_URL, "https://apiSa.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
+                    curl_setopt($soap_do, CURLOPT_URL, "https://api-sa.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
                     curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
                     curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
                     curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
@@ -294,7 +294,7 @@ class CheckoutController extends Controller {
         $username = setting('knet_user');
         $password = setting('knet_pass');
         $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://apiSa.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -311,7 +311,7 @@ class CheckoutController extends Controller {
             $id = $_GET['paymentId'];
         }
 
-        $url = 'https://apiSa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $url = 'https://api-sa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
         $soap_do1 = curl_init();
         curl_setopt($soap_do1, CURLOPT_URL, $url);
         curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
@@ -356,7 +356,7 @@ class CheckoutController extends Controller {
         $password = setting('knet_pass');
 
         $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://apiSa.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -373,7 +373,7 @@ class CheckoutController extends Controller {
             $id = $_GET['paymentId'];
         }
 
-        $url = 'https://apiSa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $url = 'https://api-sa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
         $soap_do1 = curl_init();
         curl_setopt($soap_do1, CURLOPT_URL, $url);
         curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
