@@ -139,7 +139,13 @@ class CheckoutController extends Controller {
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
                 $phone = $request->customer_phone ?? '12345678';
-
+$products = [
+    [
+        "ItemName" => "منتج 1",
+        "Quantity" => 1,
+        "UnitPrice" => 100
+    ]
+];
                 $post_string = json_encode([
                     "InvoiceValue" => $order->total,
                     "CustomerName" => $name,
