@@ -107,36 +107,36 @@ class CheckoutController extends Controller {
 
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
-                $curl = curl_init();
-                curl_setopt($curl, CURLOPT_URL, 'https://apikw.myfatoorah.com/Token');
-                curl_setopt($curl, CURLOPT_POST, 1);
-                curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
-                curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
-                $result = curl_exec($curl);
-                $info = curl_getinfo($curl);
-                curl_close($curl);
-                $json = json_decode($result, true);
+//                $curl = curl_init();
+//                curl_setopt($curl, CURLOPT_URL, 'https://apikw.myfatoorah.com/Token');
+//                curl_setopt($curl, CURLOPT_POST, 1);
+//                curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+//                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+//                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+//                curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
+//                $result = curl_exec($curl);
+//                $info = curl_getinfo($curl);
+//                curl_close($curl);
+//                $json = json_decode($result, true);
+//
+//                if (isset($json['access_token']) && !empty($json['access_token'])) {
+//                    $access_token = $json['access_token'];
+//                } else {
+//                    $access_token = '';
+//                }
+//                if (isset($json['token_type']) && !empty($json['token_type'])) {
+//                    $token_type = $json['token_type'];
+//                } else {
+//                    $token_type = '';
+//                }
+                $access_token = "PdE0BHdsopQc1a01-jizjexiM1MigNl6J2bUQmkTyuGvK3MsJ62rNn4Myc4tQCTVAIqUEWfCyHLZ0Ow7T-RO2g47fYzy5liNggOXAUw00ERJKSAj187hXwO8z_KVTO52q3PoBaQKn_IjBN2m6mjET28F2WoFEgY2tIQG5VVUPNcEwHs3AoDw7LD5MLv3244csJMz-9vyDnnp0mUuGVF3YPUT1dPpSgbQpOP7qz3qpAzsZHP284uMeODk83fcoJXGbtn_FCSN2i9GCjRtx1DwuRqZiZwR2pqDXzMBaSZBm0jSfEkHDynOaPUE8MyTDMiMBin3OtxbiiHXi6Z0KZeqPyqLlzEFLsAhkjuCKNuL-2qB-Noc9dsHsZIfKjy05iYzpNb_ky2XgQvyfVava8TuiX6fbWB_xkVLbgbTPnYmT4xm6LVh33ILnP6gAAYsQQQ0NEn1mZkYO8kUTtITCeFV4SuNem1X5pMVKFq3mIxl7_UDayvrUL_c6KY-_DzcSCnwt7-DY3H78Clavgyou9pYaWU3qYWWyYigvUDCgs2qKgblI3jMVpLBpjKpHgqUiVT-CCmSUJP5q5qP61LJeea4Nd2d7M0IVCA7CYnDVlcnvxt02zA3_I89sXoUCzhfpI0VQjDWnXeA9qlmjFi3kyEALjgZcq7nHKG0cpnQQmTxBcnMYi5XIXbbk9iTdjI_WCW2aNMAdD9MW1jXZLdZ5Ynf9vgglt_3RIFVBjTAig6NuE_NKcey";
+//                if (isset($json['access_token']) && !empty($json['access_token'])) {
+                $t = time();
 
-                if (isset($json['access_token']) && !empty($json['access_token'])) {
-                    $access_token = $json['access_token'];
-                } else {
-                    $access_token = '';
-                }
-                if (isset($json['token_type']) && !empty($json['token_type'])) {
-                    $token_type = $json['token_type'];
-                } else {
-                    $token_type = '';
-                }
+                $name = $order->customer_first_name . ' ' . $order->customer_last_name;
+                $phone = $request->customer_phone ? $request->customer_phone : '12345678';
 
-                if (isset($json['access_token']) && !empty($json['access_token'])) {
-                    $t = time();
-
-                    $name = $order->customer_first_name . ' ' . $order->customer_last_name;
-                    $phone = $request->customer_phone ? $request->customer_phone : '12345678';
-
-                    $post_string = '{
+                $post_string = '{
             "InvoiceValue": ' . $order->total . ',
                "CustomerName": "' . $name . '",
             "CustomerBlock": "block",
@@ -162,34 +162,34 @@ class CheckoutController extends Controller {
                                "ApiCustomFileds": "' . $order->id . '",
   "ErrorUrl": "' . url('knetfail') . '"
           }';
-                    $soap_do = curl_init();
-                    curl_setopt($soap_do, CURLOPT_URL, "https://apikw.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
-                    curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
-                    curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
-                    curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
-                    curl_setopt($soap_do, CURLOPT_SSL_VERIFYPEER, false);
-                    curl_setopt($soap_do, CURLOPT_SSL_VERIFYHOST, false);
-                    curl_setopt($soap_do, CURLOPT_POST, true);
-                    curl_setopt($soap_do, CURLOPT_POSTFIELDS, $post_string);
-                    curl_setopt($soap_do, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Content-Length: ' . strlen($post_string), 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
-                    $result1 = curl_exec($soap_do);
-                    $err = curl_error($soap_do);
-                    $json1 = json_decode($result1, true);
+                $soap_do = curl_init();
+                curl_setopt($soap_do, CURLOPT_URL, "https://apikw.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
+                curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
+                curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
+                curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($soap_do, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($soap_do, CURLOPT_SSL_VERIFYHOST, false);
+                curl_setopt($soap_do, CURLOPT_POST, true);
+                curl_setopt($soap_do, CURLOPT_POSTFIELDS, $post_string);
+                curl_setopt($soap_do, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Content-Length: ' . strlen($post_string), 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
+                $result1 = curl_exec($soap_do);
+                $err = curl_error($soap_do);
+                $json1 = json_decode($result1, true);
 
-                     dd($json1);
+                dd($json1);
 
-                    $RedirectUrl = $json1['RedirectUrl'];
-                    $ref_Ex = explode('/', $RedirectUrl);
-                    $referenceId = $ref_Ex[4];
-                    curl_close($soap_do);
-                    return response()->json([
-                                'redirectUrl' => $RedirectUrl,
-                    ]);
-                    return redirect($RedirectUrl);
-                } else {
-                    $orderService->delete($order);
-                    return back()->withInput()->withError('حدث خطأ');
-                }
+                $RedirectUrl = $json1['RedirectUrl'];
+                $ref_Ex = explode('/', $RedirectUrl);
+                $referenceId = $ref_Ex[4];
+                curl_close($soap_do);
+                return response()->json([
+                            'redirectUrl' => $RedirectUrl,
+                ]);
+                return redirect($RedirectUrl);
+//                } else {
+//                    $orderService->delete($order);
+//                    return back()->withInput()->withError('حدث خطأ');
+//                }
             } catch (Exception $e) {
                 $orderService->delete($order);
 
