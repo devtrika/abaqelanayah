@@ -122,9 +122,8 @@
                 <div class="row">
                     <div class="col-md-9">
                         <h5 class="section-title border-0 mb-4">{{ trans('storefront::checkout.account_details') }}</h4>
-                            <div class="form-group floating-input">
-
-
+                            <div class="form-row">
+                        <div class="form-group floating-input">
                                 <input type="text" name="first_name" value="{{ old('first_name') }}" id="first-name" class="form-control" placeholder=" ">
                                 <label for="first-name">
                                     {{ trans('user::auth.first_name') }}<span>*</span>
@@ -144,6 +143,7 @@
                                 @error('last_name')
                                 <span class="error-message">{{ $message }}</span>
                                 @enderror
+                            </div>
                             </div>
                             <!--                            <div class="form-group floating-input">
                                                             <input type="text" name="full_name" id="full-name" class="form-control" placeholder=" ">
