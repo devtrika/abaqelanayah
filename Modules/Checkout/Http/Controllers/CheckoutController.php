@@ -142,20 +142,21 @@ class CheckoutController extends Controller {
                 $post_string = json_encode([
                     "InvoiceValue" => $order->total,
                     "CustomerName" => $name,
+                    "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
                     "CustomerMobile" => $phone,
                     "CustomerEmail" => $request->customer_email,
-                    "CustomerAddress" => $order->shipping_address_1,
-                    "CustomerReference" => (string) $t,
+//                    "CustomerAddress" => $order->shipping_address_1,
+//                    "CustomerReference" => (string) $t,
                     "DisplayCurrencyIsoAlpha" => "SAR",
-                    "SendInvoiceOption" => 1,
+//                    "SendInvoiceOption" => 1,
                     "udf1" => $order->id,
                     "InvoiceItemsCreate" => $products,
                     "CallBackUrl" => url('knetsuc'),
                     "ErrorUrl" => url('knetfail'),
-                    "Language" => 2,
-                    "Comments" => (string) $order->id,
-                    "ExpireDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
+                    "Language" => "ar",
+//                    "Comments" => (string) $order->id,
+//                    "ExpireDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
                 $curl = curl_init();
                 curl_setopt($curl, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPayment");
