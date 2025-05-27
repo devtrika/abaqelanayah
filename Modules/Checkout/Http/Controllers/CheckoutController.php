@@ -290,11 +290,13 @@ class CheckoutController extends Controller {
     }
 
     public function knetsuc(\Illuminate\Http\Request $request) {
-        dd($request);
-        $getRecorById = 1111;
         if (isset($_GET['order_id'])) {
             $id = $_GET['order_id'];
         }
+        if (isset($_GET['paymentId'])) {
+            $paymentId = $_GET['paymentId'];
+        }
+
         $order = \Modules\Order\Entities\Order::withTrashed()->find($id);
         $order->deleted_at = NULL;
         $order->save();
@@ -305,7 +307,7 @@ class CheckoutController extends Controller {
 //        $order->status = 'processing';
 //        $order->save();
         session()->put('placed_order', $order);
-        $order->storeKnetTransaction($getRecorById);
+        $order->storeKnetTransaction($paymentId);
 
         //  Cart::clear();
         return redirect('checkout/complete')->withSuccess(trans('admin::messages.payment_sucessfully'));
