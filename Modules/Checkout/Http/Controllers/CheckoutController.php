@@ -159,7 +159,7 @@ class CheckoutController extends Controller {
 
                 $curl = curl_init();
 //                https://api-sa.myfatoorah.com/v2/SendPayment
-                curl_setopt($curl, CURLOPT_URL, "https://apitest.myfatoorah.com/v2/SendPayment");
+                curl_setopt($curl, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPayment");
                 curl_setopt($curl, CURLOPT_POST, true);
                 curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($curl, CURLOPT_POSTFIELDS, $post_string);
@@ -183,7 +183,7 @@ class CheckoutController extends Controller {
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'],
                 ]);
-                return redirect($RedirectUrl);
+//                return redirect($RedirectUrl);
 //                } else {
 //                    $orderService->delete($order);
 //                    return back()->withInput()->withError('حدث خطأ');
