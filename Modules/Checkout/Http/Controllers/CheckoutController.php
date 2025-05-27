@@ -141,7 +141,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => $order->total,
+                    "InvoiceValue" => $order->total->amount(),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
@@ -155,7 +155,6 @@ class CheckoutController extends Controller {
                     "Language" => "ar",
                     "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
-dd($order->total->amount);
 
                 $curl = curl_init();
                 curl_setopt($curl, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPayment");
