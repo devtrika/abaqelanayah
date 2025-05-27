@@ -120,7 +120,6 @@
             <form method="POST" action="{{ route('register.post') }}" id="registerform" class="checkout-form validated-form">
                 @csrf
                 <div class="row">
-                    <div class="col-md-9">
                         <h5 class="section-title border-0 mb-4">{{ trans('storefront::checkout.account_details') }}</h5>
 
                         <div class="form-row">
@@ -184,7 +183,6 @@
                             </div>
                         </div>
 
-                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-black signup-btn rounded w-100 py-2">
