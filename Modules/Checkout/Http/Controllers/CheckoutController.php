@@ -158,7 +158,7 @@ class CheckoutController extends Controller {
                     "ExpireDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
                 $soap_do = curl_init();
-                curl_setopt($soap_do, CURLOPT_URL, "https://api-sa.myfatoorah.compost/v2/SendPaymen");
+                curl_setopt($soap_do, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPaymen");
                 curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
                 curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
                 curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
