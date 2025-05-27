@@ -23,7 +23,7 @@
 
                     <p>(KNET,VISA/MASTER,Sadad,Benefit,Debit Cards UAE,Qatar Debit Cards)</p>
                @endif
-               <div class="form-group radio">
+<!--               <div class="form-group radio">
                         <input type="radio" 
                                 name="form.payment_method"
                     v-model="form.payment_method"
@@ -37,7 +37,7 @@
 
                         @endif
                         </label>
-                    </div>
+                    </div>-->
                <div class="form-radio"  id="formpayment"  v-for="(gateway, name) in gateways">
           
             
