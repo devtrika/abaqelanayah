@@ -167,7 +167,7 @@ class CheckoutController extends Controller {
                 ]);
 
                 $response = curl_exec($curl);
-                curl_close($curl);
+               // curl_close($curl);
 
                 $json = json_decode($response, true);
 //                dd()
