@@ -149,9 +149,10 @@ class CheckoutController extends Controller {
                     "CustomerEmail" => $request->customer_email,
                     "CustomerReference" => (string) $t,
                     "DisplayCurrencyIso" => "SAR",
+                    "CurrencyIso" => "SAR",
                     "InvoiceItems" => $products,
                     "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
-                    "ErrorUrl" => url('knetfail'). '?order_id=' . $order->id,
+                    "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
                     "Language" => "ar",
                     "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
@@ -351,40 +352,11 @@ class CheckoutController extends Controller {
     }
 
     public function knetfail(\Illuminate\Http\Request $request) {
-        dd($request);
-        //live token
-//                $access_token = "PdE0BHdsopQc1a01-jizjexiM1MigNl6J2bUQmkTyuGvK3MsJ62rNn4Myc4tQCTVAIqUEWfCyHLZ0Ow7T-RO2g47fYzy5liNggOXAUw00ERJKSAj187hXwO8z_KVTO52q3PoBaQKn_IjBN2m6mjET28F2WoFEgY2tIQG5VVUPNcEwHs3AoDw7LD5MLv3244csJMz-9vyDnnp0mUuGVF3YPUT1dPpSgbQpOP7qz3qpAzsZHP284uMeODk83fcoJXGbtn_FCSN2i9GCjRtx1DwuRqZiZwR2pqDXzMBaSZBm0jSfEkHDynOaPUE8MyTDMiMBin3OtxbiiHXi6Z0KZeqPyqLlzEFLsAhkjuCKNuL-2qB-Noc9dsHsZIfKjy05iYzpNb_ky2XgQvyfVava8TuiX6fbWB_xkVLbgbTPnYmT4xm6LVh33ILnP6gAAYsQQQ0NEn1mZkYO8kUTtITCeFV4SuNem1X5pMVKFq3mIxl7_UDayvrUL_c6KY-_DzcSCnwt7-DY3H78Clavgyou9pYaWU3qYWWyYigvUDCgs2qKgblI3jMVpLBpjKpHgqUiVT-CCmSUJP5q5qP61LJeea4Nd2d7M0IVCA7CYnDVlcnvxt02zA3_I89sXoUCzhfpI0VQjDWnXeA9qlmjFi3kyEALjgZcq7nHKG0cpnQQmTxBcnMYi5XIXbbk9iTdjI_WCW2aNMAdD9MW1jXZLdZ5Ynf9vgglt_3RIFVBjTAig6NuE_NKcey";
-//              //test token
-        $access_token = "rLtt6JWvbUHDDhsZnfpAhpYk4dxYDQkbcPTyGaKp2TYqQgG7FGZ5Th_WD53Oq8Ebz6A53njUoo1w3pjU1D4vs_ZMqFiz_j0urb_BH9Oq9VZoKFoJEDAbRZepGcQanImyYrry7Kt6MnMdgfG5jn4HngWoRdKduNNyP4kzcp3mRv7x00ahkm9LAK7ZRieg7k1PDAnBIOG3EyVSJ5kK4WLMvYr7sCwHbHcu4A5WwelxYK0GMJy37bNAarSJDFQsJ2ZvJjvMDmfWwDVFEVe_5tOomfVNt6bOg9mexbGjMrnHBnKnZR1vQbBtQieDlQepzTZMuQrSuKn-t5XZM7V6fCW7oP-uXGX-sMOajeX65JOf6XVpk29DP6ro8WTAflCDANC193yof8-f5_EYY-3hXhJj7RBXmizDpneEQDSaSz5sFk0sV5qPcARJ9zGG73vuGFyenjPPmtDtXtpx35A-BVcOSBYVIWe9kndG3nclfefjKEuZ3m4jL9Gg1h2JBvmXSMYiZtp9MR5I6pvbvylU_PP5xJFSjVTIz7IQSjcVGO41npnwIxRXNRxFOdIUHn0tjQ-7LwvEcTXyPsHXcMD8WtgBh-wxR8aKX7WPSsT1O8d8reb2aR7K3rkV3K82K_0OgawImEpwSvp9MNKynEAJQS6ZHe_J_l77652xwPNxMRTMASk1ZsJL";
-
-        $token_type = $json['token_type'];
-        if (isset($_GET['paymentId'])) {
-            $id = $_GET['paymentId'];
+        if (isset($_GET['order_id'])) {
+            $id = $_GET['order_id'];
         }
-
-        $url = 'https://apitest.myfatoorah.com/ApiInvoices/Transaction/' . $id;
-        $soap_do1 = curl_init();
-        curl_setopt($soap_do1, CURLOPT_URL, $url);
-        curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
-        curl_setopt($soap_do1, CURLOPT_TIMEOUT, 10);
-        curl_setopt($soap_do1, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($soap_do1, CURLOPT_POST, false);
-        curl_setopt($soap_do1, CURLOPT_POST, 0);
-        curl_setopt($soap_do1, CURLOPT_HTTPGET, 1);
-        curl_setopt($soap_do1, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
-        $result_in = curl_exec($soap_do1);
-        $err_in = curl_error($soap_do1);
-        $file_contents = htmlspecialchars(curl_exec($soap_do1));
-        curl_close($soap_do1);
-        $getRecorById = json_decode($result_in, true);
-
-        $str_arr = explode(",", $getRecorById['ApiCustomFileds']);
-
-//        $order = \Illuminate\Support\Facades\DB::table('orders')->where('id', $str_arr[0]);
-//
-//        $order->delete();
+        $order = \Illuminate\Support\Facades\DB::table('orders')->where('id', $id);
+        $order->delete();
         return redirect('/checkout')->withInput()->withError(trans('admin::messages.payment_fail'));
     }
 
