@@ -181,6 +181,7 @@ class CheckoutController extends Controller {
                     $ref_Ex = explode('/', $RedirectUrl);
                     $referenceId = $ref_Ex[4];
                     curl_close($soap_do);
+                    dd($RedirectUrl);
                     return response()->json([
                                 'redirectUrl' => $RedirectUrl,
                     ]);
