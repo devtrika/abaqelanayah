@@ -170,15 +170,16 @@ class CheckoutController extends Controller {
                 curl_close($curl);
 
                 $json = json_decode($response, true);
-
-                dd($json);
-
-                $RedirectUrl = $json1['RedirectUrl'];
-                $ref_Ex = explode('/', $RedirectUrl);
-                $referenceId = $ref_Ex[4];
-                curl_close($soap_do);
+//                dd()
+//                return response()->json([
+//                    'redirectUrl' => $json['Data']['InvoiceURL'],
+//                ]);
+//                $RedirectUrl = $json1['RedirectUrl'];
+//                $ref_Ex = explode('/', $RedirectUrl);
+//                $referenceId = $ref_Ex[4];
+                curl_close($curl);
                 return response()->json([
-                            'redirectUrl' => $RedirectUrl,
+                            'redirectUrl' => $json['Data']['InvoiceURL'],
                 ]);
                 return redirect($RedirectUrl);
 //                } else {
