@@ -151,7 +151,7 @@ class CheckoutController extends Controller {
                     "DisplayCurrencyIso" => "SAR",
                     "InvoiceItems" => $products,
                     "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
-                    "ErrorUrl" => url('knetfail'),
+                    "ErrorUrl" => url('knetfail'). '?order_id=' . $order->id,
                     "Language" => "ar",
                     "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
