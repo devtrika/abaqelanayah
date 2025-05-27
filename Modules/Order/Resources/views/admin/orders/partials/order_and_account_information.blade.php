@@ -108,21 +108,7 @@
                                     {{ is_null($order->customer_id) ? trans('order::orders.guest') : trans('order::orders.registered') }}
                                 </td>
                             </tr>
-                            <tr>
-                                <td>{{ trans('user::messages.users.customercode') }}</td>
-
-                                <td>
-                                    <?php
-                                    if ($order['customer_id']) {
-                                        $user = \Modules\User\Entities\User::where('id', $order['customer_id'])->first();
-                                        if ($user) {
-                                            echo $user['customercode'];
-                                        }
-                                    }
-                                    echo '';
-                                    ?>
-                                </td>
-                            </tr>
+                     
                         </tbody>
                     </table>
                 </div>
