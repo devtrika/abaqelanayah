@@ -291,48 +291,11 @@ class CheckoutController extends Controller {
 
     public function knetsuc(\Illuminate\Http\Request $request) {
         dd($request);
-        $username = setting('knet_user');
-        $password = setting('knet_pass');
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://apitest.myfatoorah.com/Token');
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
-        $result = curl_exec($curl);
-        $error = curl_error($curl);
-        $info = curl_getinfo($curl);
-        curl_close($curl);
-        $json = json_decode($result, true);
-        $access_token = $json['access_token'];
-        $token_type = $json['token_type'];
-        if (isset($_GET['paymentId'])) {
-            $id = $_GET['paymentId'];
+        $getRecorById = 1111;
+        if (isset($_GET['order_id'])) {
+            $id = $_GET['order_id'];
         }
-
-        $url = 'https://apitest.myfatoorah.com/ApiInvoices/Transaction/' . $id;
-        $soap_do1 = curl_init();
-        curl_setopt($soap_do1, CURLOPT_URL, $url);
-        curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
-        curl_setopt($soap_do1, CURLOPT_TIMEOUT, 10);
-        curl_setopt($soap_do1, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($soap_do1, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($soap_do1, CURLOPT_POST, false);
-        curl_setopt($soap_do1, CURLOPT_POST, 0);
-        curl_setopt($soap_do1, CURLOPT_HTTPGET, 1);
-        curl_setopt($soap_do1, CURLOPT_HTTPHEADER, array('Content-Type: application/json; charset=utf-8', 'Accept: application/json', 'Authorization: Bearer ' . $access_token));
-        $result_in = curl_exec($soap_do1);
-        $err_in = curl_error($soap_do1);
-        $file_contents = htmlspecialchars(curl_exec($soap_do1));
-        curl_close($soap_do1);
-        $getRecorById = json_decode($result_in, true);
-
-        $str_arr = explode(",", $getRecorById['ApiCustomFileds']);
-
-        $order = \Modules\Order\Entities\Order::withTrashed()->find($str_arr[0]);
-
+        $order = \Modules\Order\Entities\Order::withTrashed()->find($id);
         $order->deleted_at = NULL;
         $order->save();
         Cart::reduceStock();
@@ -341,8 +304,6 @@ class CheckoutController extends Controller {
 //        $order = \Modules\Order\Entities\Order::where('id', $str_arr[0])->first();
 //        $order->status = 'processing';
 //        $order->save();
-
-
         session()->put('placed_order', $order);
         $order->storeKnetTransaction($getRecorById);
 
