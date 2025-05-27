@@ -128,6 +128,7 @@
                     v-model="form.billing.floor"
                     id="billing-floor"
                     class="form-control"
+                    value="علامة مميزة"
                     >
                 <label for="billing-floor">
                     {{ trans('checkout::attributes.floor') }}<span>*</span>
