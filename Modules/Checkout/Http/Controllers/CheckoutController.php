@@ -129,7 +129,7 @@ class CheckoutController extends Controller {
                 } else {
                     $token_type = '';
                 }
-dd(1);
+dd($json['access_token']);
                 if (isset($json['access_token']) && !empty($json['access_token'])) {
                     $t = time();
 
