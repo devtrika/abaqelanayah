@@ -108,7 +108,7 @@ class CheckoutController extends Controller {
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
 //                $curl = curl_init();
-//                curl_setopt($curl, CURLOPT_URL, 'https://apitest.myfatoorah.com/Token');
+//                curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
 //                curl_setopt($curl, CURLOPT_POST, 1);
 //                curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 //                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -131,9 +131,9 @@ class CheckoutController extends Controller {
 //                }
 //                dd(4,$token_type);
 //                //live token
-                //  $access_token = "PdE0BHdsopQc1a01-jizjexiM1MigNl6J2bUQmkTyuGvK3MsJ62rNn4Myc4tQCTVAIqUEWfCyHLZ0Ow7T-RO2g47fYzy5liNggOXAUw00ERJKSAj187hXwO8z_KVTO52q3PoBaQKn_IjBN2m6mjET28F2WoFEgY2tIQG5VVUPNcEwHs3AoDw7LD5MLv3244csJMz-9vyDnnp0mUuGVF3YPUT1dPpSgbQpOP7qz3qpAzsZHP284uMeODk83fcoJXGbtn_FCSN2i9GCjRtx1DwuRqZiZwR2pqDXzMBaSZBm0jSfEkHDynOaPUE8MyTDMiMBin3OtxbiiHXi6Z0KZeqPyqLlzEFLsAhkjuCKNuL-2qB-Noc9dsHsZIfKjy05iYzpNb_ky2XgQvyfVava8TuiX6fbWB_xkVLbgbTPnYmT4xm6LVh33ILnP6gAAYsQQQ0NEn1mZkYO8kUTtITCeFV4SuNem1X5pMVKFq3mIxl7_UDayvrUL_c6KY-_DzcSCnwt7-DY3H78Clavgyou9pYaWU3qYWWyYigvUDCgs2qKgblI3jMVpLBpjKpHgqUiVT-CCmSUJP5q5qP61LJeea4Nd2d7M0IVCA7CYnDVlcnvxt02zA3_I89sXoUCzhfpI0VQjDWnXeA9qlmjFi3kyEALjgZcq7nHKG0cpnQQmTxBcnMYi5XIXbbk9iTdjI_WCW2aNMAdD9MW1jXZLdZ5Ynf9vgglt_3RIFVBjTAig6NuE_NKcey";
+                  $access_token = "PdE0BHdsopQc1a01-jizjexiM1MigNl6J2bUQmkTyuGvK3MsJ62rNn4Myc4tQCTVAIqUEWfCyHLZ0Ow7T-RO2g47fYzy5liNggOXAUw00ERJKSAj187hXwO8z_KVTO52q3PoBaQKn_IjBN2m6mjET28F2WoFEgY2tIQG5VVUPNcEwHs3AoDw7LD5MLv3244csJMz-9vyDnnp0mUuGVF3YPUT1dPpSgbQpOP7qz3qpAzsZHP284uMeODk83fcoJXGbtn_FCSN2i9GCjRtx1DwuRqZiZwR2pqDXzMBaSZBm0jSfEkHDynOaPUE8MyTDMiMBin3OtxbiiHXi6Z0KZeqPyqLlzEFLsAhkjuCKNuL-2qB-Noc9dsHsZIfKjy05iYzpNb_ky2XgQvyfVava8TuiX6fbWB_xkVLbgbTPnYmT4xm6LVh33ILnP6gAAYsQQQ0NEn1mZkYO8kUTtITCeFV4SuNem1X5pMVKFq3mIxl7_UDayvrUL_c6KY-_DzcSCnwt7-DY3H78Clavgyou9pYaWU3qYWWyYigvUDCgs2qKgblI3jMVpLBpjKpHgqUiVT-CCmSUJP5q5qP61LJeea4Nd2d7M0IVCA7CYnDVlcnvxt02zA3_I89sXoUCzhfpI0VQjDWnXeA9qlmjFi3kyEALjgZcq7nHKG0cpnQQmTxBcnMYi5XIXbbk9iTdjI_WCW2aNMAdD9MW1jXZLdZ5Ynf9vgglt_3RIFVBjTAig6NuE_NKcey";
 //              //test token
-                $access_token = "rLtt6JWvbUHDDhsZnfpAhpYk4dxYDQkbcPTyGaKp2TYqQgG7FGZ5Th_WD53Oq8Ebz6A53njUoo1w3pjU1D4vs_ZMqFiz_j0urb_BH9Oq9VZoKFoJEDAbRZepGcQanImyYrry7Kt6MnMdgfG5jn4HngWoRdKduNNyP4kzcp3mRv7x00ahkm9LAK7ZRieg7k1PDAnBIOG3EyVSJ5kK4WLMvYr7sCwHbHcu4A5WwelxYK0GMJy37bNAarSJDFQsJ2ZvJjvMDmfWwDVFEVe_5tOomfVNt6bOg9mexbGjMrnHBnKnZR1vQbBtQieDlQepzTZMuQrSuKn-t5XZM7V6fCW7oP-uXGX-sMOajeX65JOf6XVpk29DP6ro8WTAflCDANC193yof8-f5_EYY-3hXhJj7RBXmizDpneEQDSaSz5sFk0sV5qPcARJ9zGG73vuGFyenjPPmtDtXtpx35A-BVcOSBYVIWe9kndG3nclfefjKEuZ3m4jL9Gg1h2JBvmXSMYiZtp9MR5I6pvbvylU_PP5xJFSjVTIz7IQSjcVGO41npnwIxRXNRxFOdIUHn0tjQ-7LwvEcTXyPsHXcMD8WtgBh-wxR8aKX7WPSsT1O8d8reb2aR7K3rkV3K82K_0OgawImEpwSvp9MNKynEAJQS6ZHe_J_l77652xwPNxMRTMASk1ZsJL";
+//                $access_token = "rLtt6JWvbUHDDhsZnfpAhpYk4dxYDQkbcPTyGaKp2TYqQgG7FGZ5Th_WD53Oq8Ebz6A53njUoo1w3pjU1D4vs_ZMqFiz_j0urb_BH9Oq9VZoKFoJEDAbRZepGcQanImyYrry7Kt6MnMdgfG5jn4HngWoRdKduNNyP4kzcp3mRv7x00ahkm9LAK7ZRieg7k1PDAnBIOG3EyVSJ5kK4WLMvYr7sCwHbHcu4A5WwelxYK0GMJy37bNAarSJDFQsJ2ZvJjvMDmfWwDVFEVe_5tOomfVNt6bOg9mexbGjMrnHBnKnZR1vQbBtQieDlQepzTZMuQrSuKn-t5XZM7V6fCW7oP-uXGX-sMOajeX65JOf6XVpk29DP6ro8WTAflCDANC193yof8-f5_EYY-3hXhJj7RBXmizDpneEQDSaSz5sFk0sV5qPcARJ9zGG73vuGFyenjPPmtDtXtpx35A-BVcOSBYVIWe9kndG3nclfefjKEuZ3m4jL9Gg1h2JBvmXSMYiZtp9MR5I6pvbvylU_PP5xJFSjVTIz7IQSjcVGO41npnwIxRXNRxFOdIUHn0tjQ-7LwvEcTXyPsHXcMD8WtgBh-wxR8aKX7WPSsT1O8d8reb2aR7K3rkV3K82K_0OgawImEpwSvp9MNKynEAJQS6ZHe_J_l77652xwPNxMRTMASk1ZsJL";
 //                  if (isset($json['access_token']) && !empty($json['access_token'])) {
                 $t = time();
 
@@ -158,7 +158,7 @@ class CheckoutController extends Controller {
                     "ExpireDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
                 $soap_do = curl_init();
-                curl_setopt($soap_do, CURLOPT_URL, "https://apitest.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
+                curl_setopt($soap_do, CURLOPT_URL, "https://api-sa.myfatoorah.com/ApiInvoices/CreateInvoiceIso");
                 curl_setopt($soap_do, CURLOPT_CONNECTTIMEOUT, 10);
                 curl_setopt($soap_do, CURLOPT_TIMEOUT, 10);
                 curl_setopt($soap_do, CURLOPT_RETURNTRANSFER, true);
@@ -290,7 +290,7 @@ class CheckoutController extends Controller {
         $username = setting('knet_user');
         $password = setting('knet_pass');
         $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://apitest.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -307,7 +307,7 @@ class CheckoutController extends Controller {
             $id = $_GET['paymentId'];
         }
 
-        $url = 'https://apitest.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $url = 'https://api-sa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
         $soap_do1 = curl_init();
         curl_setopt($soap_do1, CURLOPT_URL, $url);
         curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
@@ -352,7 +352,7 @@ class CheckoutController extends Controller {
         $password = setting('knet_pass');
 
         $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://apitest.myfatoorah.com/Token');
+        curl_setopt($curl, CURLOPT_URL, 'https://api-sa.myfatoorah.com/Token');
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
@@ -369,7 +369,7 @@ class CheckoutController extends Controller {
             $id = $_GET['paymentId'];
         }
 
-        $url = 'https://apitest.myfatoorah.com/ApiInvoices/Transaction/' . $id;
+        $url = 'https://api-sa.myfatoorah.com/ApiInvoices/Transaction/' . $id;
         $soap_do1 = curl_init();
         curl_setopt($soap_do1, CURLOPT_URL, $url);
         curl_setopt($soap_do1, CURLOPT_CONNECTTIMEOUT, 10);
