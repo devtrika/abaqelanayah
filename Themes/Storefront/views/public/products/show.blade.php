@@ -187,12 +187,6 @@
 
                                                         </div>
 
-                                                        {{-- <p class="partners-discount mt-4"><span class="text-white">*</span>
-                                         {{ trans('storefront::index.specialoffersforus') }}
-
-                                                        <a href="/partners">
-                                                            {{ trans('storefront::index.ourpartners') }}
-                                                        </a></p> --}}
                                                     </form>
                                                 </div>
 
@@ -234,7 +228,7 @@
                                     </div>
                                     {{-- @include('public.products.show.right_sidebar') --}}
                                 </div>
-                                {{-- <div class="container">
+                                <div class="container">
                 <div class="product-details-bottom flex-column-reverse flex-lg-row">
                 @include('public.products.show.left_sidebar')
 
