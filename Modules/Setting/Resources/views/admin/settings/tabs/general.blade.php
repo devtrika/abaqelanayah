@@ -7,8 +7,8 @@
         {{ Form::select('default_timezone', trans('setting::attributes.default_timezone'), $errors, $timeZones, $settings, ['required' => true]) }}
         {{ Form::select('customer_role', trans('setting::attributes.customer_role'), $errors, $roles, $settings, ['required' => true]) }}
         
-        {{ Form::checkbox('enabled_special_price', trans('setting::attributes.enabled_special_price'), '', $errors, $settings) }}
-        {{ Form::checkbox('enabled_source_accept', trans('setting::attributes.enabled_source_accept'), '', $errors, $settings) }}
+        <!--{{ Form::checkbox('enabled_special_price', trans('setting::attributes.enabled_special_price'), '', $errors, $settings) }}-->
+        <!--{{ Form::checkbox('enabled_source_accept', trans('setting::attributes.enabled_source_accept'), '', $errors, $settings) }}-->
 
         {{ Form::checkbox('reviews_enabled', trans('setting::attributes.reviews_enabled'), trans('setting::settings.form.allow_reviews'), $errors, $settings) }}
         {{ Form::checkbox('auto_approve_reviews', trans('setting::attributes.auto_approve_reviews'), trans('setting::settings.form.approve_reviews_automatically'), $errors, $settings) }}
