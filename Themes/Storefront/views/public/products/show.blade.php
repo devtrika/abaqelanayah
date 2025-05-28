@@ -224,7 +224,7 @@
                                 <label>{{ trans('storefront::product.categories') }}</label>
 
                                             @foreach ($product->categories as $category)
-                                <a style="color:#716518" href="{{ $category->url() }}">{{ $category->name }}</a>{{ $loop->last ? '' : ',' }}
+                                <a style="color:#007bff" href="{{ $category->url() }}">{{ $category->name }}</a>{{ $loop->last ? '' : ',' }}
                             @endforeach
                                     </li>
 @endif
@@ -234,7 +234,7 @@
                                 <label >{{ trans('storefront::product.tags') }}</label>
 
                                             @foreach ($product->tags as $tag)
-                                <a style="color:#716518" href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
+                                <a style="color:#007bff" href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
                             @endforeach
                                     </li>
 @endif
