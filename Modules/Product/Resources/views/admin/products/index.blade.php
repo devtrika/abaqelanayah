@@ -19,7 +19,7 @@
                         <input type="file" name="file" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">
-                        {{ __('اضافة جديد') }}
+                        {{ __('رفع المنتجات') }}
                     </button>
                 </form>
             </div>
@@ -37,7 +37,7 @@
                         <input type="file" name="file" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-warning w-100">
-                        {{ __('تحديث جماعي') }}
+                        {{ __('تحديث المنتجات') }}
                     </button>
                 </form>
             </div>
