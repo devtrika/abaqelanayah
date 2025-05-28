@@ -213,9 +213,9 @@
                                 <ul class="list-inline additional-info">
                                     @unless (is_null($product->sku))
                             <li class="sku">
-                                <label style="color:#716518">{{ trans('storefront::product.sku') }}</label> {{ $product->sku }}
+                                <label >{{ trans('storefront::product.sku') }}</label> <span style="color:#716518"> {{ $product->sku }}</span>
                                     </li>@endunless @unless (is_null($product->serialnumber)) <li class="sku">
-                                <label style="color:#716518">{{ trans('admin::dashboard.serialnumber') }}</label> {{ $product->serialnumber }}
+                                <label >{{ trans('admin::dashboard.serialnumber') }}</label> <span style="color:#716518"> {{ $product->serialnumber }}</span>
                                     </li>
 @endunless
 
@@ -224,17 +224,17 @@
                                 <label>{{ trans('storefront::product.categories') }}</label>
 
                                             @foreach ($product->categories as $category)
-                                <a href="{{ $category->url() }}">{{ $category->name }}</a>{{ $loop->last ? '' : ',' }}
+                                <a style="color:#716518" href="{{ $category->url() }}">{{ $category->name }}</a>{{ $loop->last ? '' : ',' }}
                             @endforeach
                                     </li>
 @endif
 
                         @if ($product->tags->isNotEmpty())
                             <li>
-                                <label style="color:#716518">{{ trans('storefront::product.tags') }}</label>
+                                <label >{{ trans('storefront::product.tags') }}</label>
 
                                             @foreach ($product->tags as $tag)
-                                <a href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
+                                <a style="color:#716518" href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
                             @endforeach
                                     </li>
 @endif
