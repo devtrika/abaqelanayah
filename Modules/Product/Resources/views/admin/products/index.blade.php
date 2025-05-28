@@ -5,7 +5,7 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-<form method="POST" action="{{ route('admin.products.update', $product) }}" class="form-horizontal" id="product-edit-form" novalidate>
+<form method="POST" action="" class="form-horizontal" id="product-edit-form" novalidate>
     {{ csrf_field() }}
     {{ method_field('put') }}
 <input type="file" name="file" class="form-control" required>
@@ -14,7 +14,7 @@
         </button>
 </form>
 
- <form method="POST" action="{{ route('admin.products.update', $product) }}" class="form-horizontal" id="product-edit-form" novalidate>
+ <form method="POST" action="" class="form-horizontal" id="product-edit-form" novalidate>
     {{ csrf_field() }}
     {{ method_field('put') }}
 <input type="file" name="file" class="form-control" required>
