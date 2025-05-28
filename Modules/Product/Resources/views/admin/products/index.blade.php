@@ -5,6 +5,10 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
+
+
+{{-- ✅ Products Table --}}
+@component('admin::components.page.index_table')
 {{-- ✅ Bulk Upload and Update Forms --}}
 <div class="mb-4 d-flex gap-3 flex-wrap">
     <!-- Form to Upload Bulk New Products -->
@@ -26,9 +30,6 @@
         </button>
     </form>
 </div>
-
-{{-- ✅ Products Table --}}
-@component('admin::components.page.index_table')
     @slot('buttons', ['create'])
     @slot('resource', 'products')
     @slot('name', trans('product::products.product'))
