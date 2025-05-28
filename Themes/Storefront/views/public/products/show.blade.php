@@ -213,12 +213,14 @@
                                 <ul class="list-inline additional-info">
                                     @unless (is_null($product->sku))
                             <li class="sku">
-                                <label>{{ trans('storefront::product.sku') }}</label> {{ $product->sku }}
+                                <label style="color:#716518">{{ trans('storefront::product.sku') }}</label> {{ $product->sku }}
+                                    </li>@endunless @unless (is_null($product->serialnumber)) <li class="sku">
+                                <label style="color:#716518">{{ trans('admin::dashboard.serialnumber') }}</label> {{ $product->serialnumber }}
                                     </li>
 @endunless
 
                         @if ($product->categories->isNotEmpty())
-                            <li>
+                            <li style="color:#716518">
                                 <label>{{ trans('storefront::product.categories') }}</label>
 
                                             @foreach ($product->categories as $category)
@@ -229,7 +231,7 @@
 
                         @if ($product->tags->isNotEmpty())
                             <li>
-                                <label>{{ trans('storefront::product.tags') }}</label>
+                                <label style="color:#716518">{{ trans('storefront::product.tags') }}</label>
 
                                             @foreach ($product->tags as $tag)
                                 <a href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
