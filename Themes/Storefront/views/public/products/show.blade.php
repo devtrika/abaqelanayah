@@ -119,12 +119,11 @@
                                         @endforeach
                                     </div>
                                 @endif
-                                <?php $partnershipcode = Cookie::get('partnershipcode'); ?>
-                                @if (auth()->check() || $partnershipcode)
+                               
                                     <div class="product-price" v-html="price">
                                         {!! $product->formatted_price !!}
                                     </div>
-                                @endif
+                              
                                 {{--                                <div class="product-price d-flex flex-wrap mb-2">--}}
                                 {{--                                    <span class="new-price">200KWD</span>--}}
                                 {{--                                    <span class="old-price mx-2">| <del>300KWD</del> |</span>--}}
@@ -362,178 +361,7 @@
                 {!! $product->description !!}
             </div>
 
-            <!-- bundle section -->
-            <section class="bundle-section black-bundle">
-                <div class="container">
-                    <div class="row justify-content-center align-items-center">
-                        <div class="col-sm-14 col-md-8 col-xl-7 m-b-30 bundle-image-container">
-                            <!-- bundle-image -->
-                            <div class="bundle-image text-center">
-                                <img src="{{$product->base_image ?  $product->base_image->path :''  }}"
-                                        alt="{{$product->name}}" class="mw-100">
-                            </div>
-                            <!-- endbundle-image -->
-                        </div>
-
-                        <!-- bundle-desc -->
-                        <div class="col-sm-14 col-md-8 col-xl-7 m-b-30 bundle-desc-container">
-                            <div class="bundle-desc">
-                                <h2 class="bundle-name heading-md mb-3"><a href="/products/{{$product->slug}}" class="text-white">{{ $product->name }}</a></h2>
-                                <ul class="features-list pl-3">
-                                    @if($product->short_description)
-                                        <li class="feature-item font-weight-normal">{{$product->short_description}}
-                                        </li>
-                                    @endif
-                                </ul>@if (auth()->check() || $partnershipcode)
-                                <div class="bundle-price d-flex flex-wrap h6 mt-4">
-                                    {!!  $product->formatted_price !!}
-                                </div>@endif
-
-                                <form
-                                    @submit.prevent="addToCart"
-                                    @input="errors.clear($event.target.name)"
-                                    @change="updatePrice"
-                                    @nice-select-updated="updatePrice"
-                                    class="product-details-top p-0 m-0"
-                                >
-                                    <div class="product-details-info details-info-middle-actions flex-row flex-wrap w-auto p-0 mt-3">
-
-                                        <button
-                                                type="submit"
-                                                class="btn btn-primary rounded-pill btn-add-to-cart m-0 mr-3"
-                                                :class="{'btn-loading': addingToCart }"
-                                                {{ $product->isOutOfStock() ? 'disabled' : '' }}
-                                        >
-                                            {{ trans('storefront::product_card.buy') }}
-                                        </button>
-
-                                        <button
-                                                class="btn btn-wishlist px-2 mr-3"
-                                                :class="{ 'added': inWishlist }"
-                                                @click="syncWishlist"
-                                                type="button"
-                                        >
-                                            <i class="la-heart" :class="inWishlist ? 'las' : 'lar'"></i>
-                                        </button>
-                                        @if($product->is_bundle != '1')
-                                        @if($product->compare == '1')
-                                            <button
-                                                    class="btn btn-compare px-2"
-                                                    :class="{ 'added': inCompareList }"
-                                                    @click="syncCompareList"
-                                                    type="button"
-                                            >
-                                                <i class="las la-random"></i>
-                                                {{ trans('storefront::product.compare') }}
-                                            </button>
-                                        @endif
-                                        @endif
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        <!-- end bundle-desc -->
-                    </div>
-                </div>
-            </section>
-            <!-- end bundle section -->
-
-
-            <!-- bundle section -->
-            {{-- @if(isset($relatedProducts[2]))
-                <section class="bundle-section black-bundle">
-                    <div class="container">
-                        <div class="row justify-content-center align-items-center">
-                            <div class="col-sm-14 col-md-8 col-xl-7 m-b-30 bundle-image-container">
-                                <!-- bundle-image -->
-                                <div class="bundle-image text-center">
-                                    <img src="{{$relatedProducts[2]->base_image ?  $relatedProducts[2]->base_image->path :''  }}"
-                                         alt="{{$relatedProducts[2]->name}}" class="mw-100">
-                                </div>
-                                <!-- endbundle-image -->
-                            </div>
-
-                            <!-- bundle-desc -->
-                            <div class="col-sm-14 col-md-8 col-xl-7 m-b-30 bundle-desc-container">
-                                <div class="bundle-desc">
-                                    <h2 class="bundle-name heading-md mb-3"><a href="/products/{{$relatedProducts[2]->slug}}" class="text-white">{{$relatedProducts[2]->name}}</a></h2>
-                                    <ul class="features-list pl-3">
-                                        @if($relatedProducts[2]->short_description)
-                                            <li class="feature-item font-weight-normal">{{$relatedProducts[2]->short_description}}
-                                            </li>
-                                        @endif
-                                    </ul> @if (auth()->check()||$partnershipcode)
-                                    <div class="bundle-price d-flex flex-wrap h6 mt-4">
-                                        {!!  $relatedProducts[2]->formatted_price !!}
-                                    </div>@endif
-                                    <div class="bundle-actions mt-3">
-                                        <button class="btn btn-primary rounded-pill mr-3 buy-bundle-btn" data-id="{{$relatedProducts[2]->id}}">Buy Now</button>
-                                        <a href="/products/{{$relatedProducts[2]->slug}}" class="gray-link h6 m-0">Know
-                                            more
-                                            <small><i class="las la-angle-right rotate-180"></i></small>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- end bundle-desc -->
-                        </div>
-                    </div>
-                </section>
-        @endif --}}
-        <!-- end bundle section -->
-
-<!--             top products 
-            <section class="top-products">
-                <div class="container">
-                    <h2 class="heading-md text-center mb-4">Top Products</h2>
-
-                    <div class="grid-view-products col-xl-15 mx-auto p-0">
-                         should display top four products
-                            you could use product-card component
-                            i used html just for test 
-
-                        <div class="col" v-for="i in 4">
-                            <div class="product-card">
-                                <div class="product-card-top">
-                                    <a href="https://fleetcart.envaysoft.com/en/products/meolin-charm-creative-twisted-crystal-pendant-necklace-fashion-stylish"
-                                       class="product-image"><img
-                                                src="https://fleetcart.envaysoft.com/storage/media/2M83s7WSSIzNhPps7tDDLihAaftXeQJ0v5k2ojDd.webp"
-                                                alt="product image" class=""></a>
-
-
-                                    <ul class="list-inline product-badge">
-                                        <li class="badge badge-success">
-                                            Discount -11%
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="product-card-middle">
-                                    <a href="https://fleetcart.envaysoft.com/en/products/meolin-charm-creative-twisted-crystal-pendant-necklace-fashion-stylish"
-                                       class="product-name">
-                                        <h6 class="text-center">Meolin Charm Creative Twisted Crystal
-                                            Pendant Necklace Fashion Stylish</h6>
-                                    </a>
-
-                                    <div
-                                            class="product-price product-price-clone m-auto text-center d-block">
-                                        SAR&nbsp;13.35 <span class="previous-price">SAR&nbsp;15.00</span>
-                                    </div>
-
-                                </div>
-                                <div class="d-flex actions mt-1 flex-wrap justify-content-center">
-                                    <button class="btn mt-1 buy-btn col">Buy</button>
-                                    <button title="Wishlist" class="btn mt-1 wishlist-btn mx-1"><i
-                                                class="la-heart lar"></i></button>
-                                    <button title="Compare"
-                                            class="btn mt-1 compare-btn col">Compare
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-             end top products -->
+         
         </section>
     </product-show>
 @endsection
