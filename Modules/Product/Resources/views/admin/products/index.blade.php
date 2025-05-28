@@ -5,7 +5,9 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-{{-- ✅ Bulk Upload and Update Forms --}}
+
+
+@component('admin::components.page.index_table')
 <div class="row mb-4">
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm border">
@@ -43,8 +45,6 @@
     </div>
 </div>
 
-{{-- ✅ Products Table --}}
-@component('admin::components.page.index_table')
     @slot('buttons', ['create'])
     @slot('resource', 'products')
     @slot('name', trans('product::products.product'))
