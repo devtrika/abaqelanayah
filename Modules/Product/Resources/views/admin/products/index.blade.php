@@ -1,35 +1,41 @@
 @extends('admin::layout')
 
 @component('admin::components.page.header')
-@slot('title', trans('product::products.products'))
-<li class="active">{{ trans('product::products.products') }}</li>
+    @slot('title', trans('product::products.products'))
+    <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
+{{-- ✅ Bulk Upload and Update Forms --}}
+<div class="mb-4 d-flex gap-3 flex-wrap">
+    <!-- Form to Upload Bulk New Products -->
+    <form action="{{ route('admin.products.import.create') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
+        @csrf
+        <input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-primary">
+            {{ __('اضافة جديد') }}
+        </button>
+    </form>
 
+    <!-- Form to Upload Bulk Update -->
+    <form action="{{ route('admin.products.import.update') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
+        @csrf
+        @method('PUT')
+        <input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-warning">
+            {{ __('تحديث جماعي') }}
+        </button>
+    </form>
+</div>
+
+{{-- ✅ Products Table --}}
 @component('admin::components.page.index_table')
-<form method="POST" action="/" class="form-horizontal" >
-    {{ csrf_field() }}
-    <input type="file" name="file" class="form-control" required>
-    <button type="submit" class="btn btn-primary">
-        {{ __('اضافة جديد') }}
-    </button>
-</form>
+    @slot('buttons', ['create'])
+    @slot('resource', 'products')
+    @slot('name', trans('product::products.product'))
 
-<form method="POST" action="/" class="form-horizontal" >
-    {{ csrf_field() }}
-    {{ method_field('put') }}
-    <input type="file" name="file" class="form-control" required>
-    <button type="submit" class="btn btn-warning">
-        {{ __('تحديث جماعي') }}
-    </button>
-</form>
-@slot('buttons', ['create'])
-@slot('resource', 'products')
-@slot('name', trans('product::products.product'))
-
-@slot('thead')
-@include('product::admin.products.partials.thead', ['name' => 'products-index'])
-@endslot
+    @slot('thead')
+        @include('product::admin.products.partials.thead', ['name' => 'products-index'])
+    @endslot
 @endcomponent
 
 @push('scripts')
