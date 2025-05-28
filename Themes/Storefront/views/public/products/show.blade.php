@@ -220,7 +220,7 @@
 @endunless
 
                         @if ($product->categories->isNotEmpty())
-                            <li style="color:#716518">
+                            <li >
                                 <label>{{ trans('storefront::product.categories') }}</label>
 
                                             @foreach ($product->categories as $category)
