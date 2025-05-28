@@ -5,26 +5,23 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-<div class="mb-4 d-flex gap-3 flex-wrap">
-    <!-- Form to Upload Bulk New Products -->
-    <form action="/" method="POST" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
-        @csrf
-        <input type="file" name="file" class="form-control" required>
-        <button type="submit" class="btn btn-success">
-            {{ __('رفع منتجات جديدة') }}
-        </button>
-    </form>
-
-    <!-- Form to Upload Bulk Update -->
-    <form action="/" method="POST" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
-        @csrf
-        <input type="file" name="file" class="form-control" required>
+<form method="POST" action="{{ route('admin.products.update', $product) }}" class="form-horizontal" id="product-edit-form" novalidate>
+    {{ csrf_field() }}
+    {{ method_field('put') }}
+<input type="file" name="file" class="form-control" required>
         <button type="submit" class="btn btn-warning">
             {{ __('تحديث جماعي') }}
         </button>
-    </form>
-</div>
+</form>
 
+ <form method="POST" action="{{ route('admin.products.update', $product) }}" class="form-horizontal" id="product-edit-form" novalidate>
+    {{ csrf_field() }}
+    {{ method_field('put') }}
+<input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-warning">
+            {{ __('تحديث جماعي') }}
+        </button>
+</form>
 @component('admin::components.page.index_table')
     @slot('buttons', ['create'])
     @slot('resource', 'products')
