@@ -5,6 +5,8 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
+
+@component('admin::components.page.index_table')
 <form method="POST" action="" class="form-horizontal" id="product-edit-form" novalidate>
     {{ csrf_field() }}
     {{ method_field('put') }}
@@ -22,7 +24,6 @@
             {{ __('تحديث جماعي') }}
         </button>
 </form>
-@component('admin::components.page.index_table')
     @slot('buttons', ['create'])
     @slot('resource', 'products')
     @slot('name', trans('product::products.product'))
