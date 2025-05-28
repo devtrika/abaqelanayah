@@ -235,11 +235,11 @@
                     <div class="product-details-bottom-inner w-100">
                     <div class="product-details-tab clearfix">
                             <ul class="nav nav-tabs tabs">
-                                <li class="nav-item">
+<!--                                <li class="nav-item">
                                     <a href="#description" data-toggle="tab" class="nav-link" :class="{ active: activeTab === 'description' }">
                                 {{ trans('storefront::product.description') }}
                             </a>
-                        </li>
+                        </li>-->
 
 @if ($product->hasAnyAttribute())
                         <li class="nav-item">
