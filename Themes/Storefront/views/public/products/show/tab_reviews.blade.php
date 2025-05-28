@@ -1,4 +1,4 @@
-@if (setting('reviews_enabled')) 
+
     <div id="reviews" class="tab-pane reviews" :class="{ active: activeTab === 'reviews' }">
         <div class="row">
             <div class="col-xl-9 col-lg-18">
@@ -110,4 +110,4 @@
             </div>
         </div>
     </div>
-@endif
+
