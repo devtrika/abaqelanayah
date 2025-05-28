@@ -1,19 +1,40 @@
 @extends('admin::layout')
 
 @component('admin::components.page.header')
-@slot('title', trans('product::products.products'))
-
-<li class="active">{{ trans('product::products.products') }}</li>
+    @slot('title', trans('product::products.products'))
+    <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-@component('admin::components.page.index_table')
-@slot('buttons', ['create'])
-@slot('resource', 'products')
-@slot('name', trans('product::products.product'))
+{{-- ✅ Bulk Upload and Update Forms --}}
+<div class="mb-4 d-flex gap-3 flex-wrap">
+    <!-- Form to Upload Bulk New Products -->
+    <form action="{{ route('admin.products.import.create') }}" method="POST" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
+        @csrf
+        <input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-success">
+            {{ __('رفع منتجات جديدة') }}
+        </button>
+    </form>
 
-@slot('thead')
-@include('product::admin.products.partials.thead', ['name' => 'products-index'])
-@endslot
+    <!-- Form to Upload Bulk Update -->
+    <form action="{{ route('admin.products.import.update') }}" method="POST" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
+        @csrf
+        <input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-warning">
+            {{ __('تحديث جماعي') }}
+        </button>
+    </form>
+</div>
+
+{{-- ✅ Products Table --}}
+@component('admin::components.page.index_table')
+    @slot('buttons', ['create'])
+    @slot('resource', 'products')
+    @slot('name', trans('product::products.product'))
+
+    @slot('thead')
+        @include('product::admin.products.partials.thead', ['name' => 'products-index'])
+    @endslot
 @endcomponent
 
 @push('scripts')

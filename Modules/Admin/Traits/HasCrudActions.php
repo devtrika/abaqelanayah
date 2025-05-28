@@ -59,57 +59,13 @@ trait HasCrudActions {
 
         $inputs = $this->getRequest('store')->all();
 
-        if (isset($inputs['productbrandsprices']) && isset($inputs['productbrands'])) {
-            \Modules\Brand\Entities\BrandPrice::where('prod_id', $entity['id'])->delete();
-            $tt = 0;
-            foreach ($inputs['productbrandsprices'] as $productbrandsprices) {
-                $prdprice = new \Modules\Brand\Entities\BrandPrice();
-                $prdprice->prod_id = $entity['id'];
-                $prdprice->brand_id = $inputs['productbrands'][$tt];
-                $prdprice->price = $productbrandsprices;
-                $prdprice->save();
-                $tt++;
-            }
-        }
+//        if (isset($inputs['productbrandsprices']) && isset($inputs['productbrands'])) {
+//        }
         if (isset($inputs['special_price'])) {
             $entity->selling_price = $inputs['special_price'];
             $entity->save();
         }
-        if (isset($inputs['brands_users_upload'])) {
 
-            if (isset($inputs['user_name']) && $inputs['user_nums']) {
-                $usess = new \Modules\Brand\Entities\BrandUser();
-                $usess->brand_id = $entity['id'];
-                $usess->locale = '';
-                $usess->status = '1';
-                $usess->name = $inputs['user_name'];
-                $usess->nums = $inputs['user_nums'];
-                $usess->collegue = $inputs['user_collegue'];
-                $usess->spec = $inputs['user_spec'];
-                $usess->sex = $inputs['user_sex'];
-                $usess->nation = $inputs['user_nation'];
-                $usess->save();
-            }
-            if (isset($inputs['filemr']) && $inputs['filemr']) {
-                $import = new \FleetCart\Imports\BrandUserImport();
-
-                Excel::import($import, $inputs['filemr']);
-
-                foreach ($import->rows as $rs) {
-                    $usess = new \Modules\Brand\Entities\BrandUser();
-                    $usess->brand_id = $entity['id'];
-                    $usess->locale = '';
-                    $usess->status = '1';
-                    $usess->name = $rs[0];
-                    $usess->nums = $rs[1];
-                    $usess->collegue = $rs[2];
-                    $usess->spec = $rs[3];
-                    $usess->sex = $rs[4];
-                    $usess->nation = $rs[5];
-                    $usess->save();
-                }
-            }
-        }
         $this->searchable($entity);
 
         if (method_exists($this, 'redirectTo')) {
@@ -164,91 +120,8 @@ trait HasCrudActions {
 
         $inputs = $this->getRequest('update')->all();
 
-        if (isset($inputs['products']) && isset($inputs['colors'])) {
-//            \Modules\Product\Entities\ProductColor::where('product_id', $id)->delete();
-            $colors = $inputs['colors'];
-            \Modules\Product\Entities\ProductColor::where('product_id', $id)->delete();
-            $ii = 0;
-            foreach ($inputs['products'] as $products) {
-
-                if ($products) {
-                    $first = \Modules\Product\Entities\Product::where('id', $products)->first();
-                    $prod = new \Modules\Product\Entities\ProductColor();
-                    $prod->product_id = $id;
-                    $prod->color = $colors[$ii];
-                    $prod->other = $products;
-                    $prod->product_url = 'products/' . $first['slug'];
-                    $prod->save();
-                    $ii++;
-//                    foreach ($inputs['products'] as $prods) {
-//                        if ($products && $prods) {
-//                              
-//                            $first = \Modules\Product\Entities\Product::where('id', $prods)->first();
-//                            $prod = \Modules\Product\Entities\ProductColor::where('product_id', $products)->where('other', $prods)->first();
-//
-//                            if (!$prod)
-//                                $prod = new \Modules\Product\Entities\ProductColor();
-//
-//                            $prod->product_id = $products;
-//                            $prod->color = $colors[$ii];
-//                            $prod->other = $prods;
-//                            $prod->product_url = 'products/' . $first['slug'];
-//
-//                            $prod->save();
-//                            
-//                        }
-//                        
-//                    }
-                }
-            }
-        }
-        if (isset($inputs['productbrandsprices']) && isset($inputs['productbrands'])) {
-            \Modules\Brand\Entities\BrandPrice::where('prod_id', $entity['id'])->delete();
-            $tt = 0;
-            foreach ($inputs['productbrandsprices'] as $productbrandsprices) {
-                $prdprice = new \Modules\Brand\Entities\BrandPrice();
-                $prdprice->prod_id = $entity['id'];
-                $prdprice->brand_id = $inputs['productbrands'][$tt];
-                $prdprice->price = $productbrandsprices;
-                $prdprice->save();
-                $tt++;
-            }
-        }
-        if (isset($inputs['brands_users_upload'])) {
-            if (isset($inputs['user_name']) && $inputs['user_nums']) {
-                $usess = new \Modules\Brand\Entities\BrandUser();
-                $usess->brand_id = $entity['id'];
-                $usess->locale = '';
-                $usess->status = '1';
-                $usess->name = $inputs['user_name'];
-                $usess->nums = $inputs['user_nums'];
-                $usess->collegue = $inputs['user_collegue'];
-                $usess->spec = $inputs['user_spec'];
-                $usess->sex = $inputs['user_sex'];
-                $usess->nation = $inputs['user_nation'];
-                $usess->save();
-            }
-            if (isset($inputs['filemr']) && $inputs['filemr']) {
-                $import = new \FleetCart\Imports\BrandUserImport();
-
-                Excel::import($import, $inputs['filemr']);
-
-                foreach ($import->rows as $rs) {
-                    $usess = new \Modules\Brand\Entities\BrandUser();
-                    $usess->brand_id = $id;
-                    $usess->locale = '';
-                    $usess->status = '1';
-                    $usess->name = $rs[0];
-                    $usess->nums = $rs[1];
-                    $usess->collegue = $rs[2];
-                    $usess->spec = $rs[3];
-                    $usess->sex = $rs[4];
-                    $usess->nation = $rs[5];
-                    $usess->save();
-                }
-            }
-        }
         $entity->update($inputs);
+
         if (isset($inputs['special_price'])) {
             $entity->selling_price = $inputs['special_price'];
             $entity->save();
