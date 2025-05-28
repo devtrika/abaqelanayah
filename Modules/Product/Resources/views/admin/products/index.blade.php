@@ -5,15 +5,13 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-
-
 @component('admin::components.page.index_table')
 <div class="row mb-4">
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('رفع منتجات جديدة (Bulk Create)') }}</h5>
-                <form action="{{ url('admin.products.import.create') }}" method="POST" enctype="multipart/form-data">
+                <form id="create-form" action="{{ url('admin.products.import.create') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-2">
                         <input type="file" name="file" class="form-control" required>
@@ -30,7 +28,7 @@
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('تحديث المنتجات (Bulk Update)') }}</h5>
-                <form action="{{ url('admin.products.import.update') }}" method="POST" enctype="multipart/form-data">
+                <form id="update-form" action="{{ url('admin.products.import.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="mb-2">
@@ -45,17 +43,31 @@
     </div>
 </div>
 
-    @slot('buttons', ['create'])
-    @slot('resource', 'products')
-    @slot('name', trans('product::products.product'))
+@slot('buttons', ['create'])
+@slot('resource', 'products')
+@slot('name', trans('product::products.product'))
 
-    @slot('thead')
-        @include('product::admin.products.partials.thead', ['name' => 'products-index'])
-    @endslot
+@slot('thead')
+    @include('product::admin.products.partials.thead', ['name' => 'products-index'])
+@endslot
 @endcomponent
 
 @push('scripts')
 <script>
+    // تأكيد قبل رفع المنتجات
+    document.getElementById('create-form').addEventListener('submit', function (e) {
+        if (!confirm('هل أنت متأكد أنك تريد رفع منتجات جديدة؟ سيتم إضافتها للنظام.')) {
+            e.preventDefault();
+        }
+    });
+
+    // تأكيد قبل تحديث المنتجات
+    document.getElementById('update-form').addEventListener('submit', function (e) {
+        if (!confirm('هل أنت متأكد أنك تريد تحديث المنتجات؟ قد يتم تعديل البيانات الموجودة.')) {
+            e.preventDefault();
+        }
+    });
+
     new DataTable('#products-table .table', {
         columns: [
             {data: 'checkbox', orderable: false, searchable: false, width: '3%'},
