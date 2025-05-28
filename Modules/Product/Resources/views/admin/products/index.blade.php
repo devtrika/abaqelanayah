@@ -8,7 +8,7 @@
 {{-- ✅ Bulk Upload and Update Forms --}}
 <div class="mb-4 d-flex gap-3 flex-wrap">
     <!-- Form to Upload Bulk New Products -->
-    <form action="{{ route('admin.products.import.create') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
+    <form action="{{ url('admin.products.import.create') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
         @csrf
         <input type="file" name="file" class="form-control" required>
         <button type="submit" class="btn btn-primary">
@@ -17,7 +17,7 @@
     </form>
 
     <!-- Form to Upload Bulk Update -->
-    <form action="{{ route('admin.products.import.update') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
+    <form action="{{ url('admin.products.import.update') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
         @csrf
         @method('PUT')
         <input type="file" name="file" class="form-control" required>
