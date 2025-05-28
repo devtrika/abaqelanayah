@@ -5,31 +5,46 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
+{{-- ✅ Bulk Upload and Update Forms --}}
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm border">
+            <div class="card-body">
+                <h5 class="card-title">{{ __('رفع منتجات جديدة (Bulk Create)') }}</h5>
+                <form action="{{ route('admin.products.import.create') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-2">
+                        <input type="file" name="file" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        {{ __('اضافة جديد') }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
 
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm border">
+            <div class="card-body">
+                <h5 class="card-title">{{ __('تحديث المنتجات (Bulk Update)') }}</h5>
+                <form action="{{ route('admin.products.import.update') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+                    <div class="mb-2">
+                        <input type="file" name="file" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">
+                        {{ __('تحديث جماعي') }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 {{-- ✅ Products Table --}}
 @component('admin::components.page.index_table')
-{{-- ✅ Bulk Upload and Update Forms --}}
-<div class="mb-4 d-flex gap-3 flex-wrap">
-    <!-- Form to Upload Bulk New Products -->
-    <form action="{{ url('admin.products.import.create') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
-        @csrf
-        <input type="file" name="file" class="form-control" required>
-        <button type="submit" class="btn btn-primary">
-            {{ __('اضافة جديد') }}
-        </button>
-    </form>
-
-    <!-- Form to Upload Bulk Update -->
-    <form action="{{ url('admin.products.import.update') }}" method="POST" enctype="multipart/form-data" class="form-inline d-flex gap-2 align-items-center">
-        @csrf
-        @method('PUT')
-        <input type="file" name="file" class="form-control" required>
-        <button type="submit" class="btn btn-warning">
-            {{ __('تحديث جماعي') }}
-        </button>
-    </form>
-</div>
     @slot('buttons', ['create'])
     @slot('resource', 'products')
     @slot('name', trans('product::products.product'))
