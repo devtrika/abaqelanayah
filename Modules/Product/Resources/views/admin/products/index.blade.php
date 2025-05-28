@@ -5,7 +5,6 @@
     <li class="active">{{ trans('product::products.products') }}</li>
 @endcomponent
 
-{{-- ✅ Bulk Upload and Update Forms --}}
 <div class="mb-4 d-flex gap-3 flex-wrap">
     <!-- Form to Upload Bulk New Products -->
     <form action="/" method="POST" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
@@ -26,7 +25,6 @@
     </form>
 </div>
 
-{{-- ✅ Products Table --}}
 @component('admin::components.page.index_table')
     @slot('buttons', ['create'])
     @slot('resource', 'products')
