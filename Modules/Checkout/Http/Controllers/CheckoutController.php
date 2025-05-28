@@ -107,34 +107,12 @@ class CheckoutController extends Controller {
 
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
-//                $curl = curl_init();
-//                curl_setopt($curl, CURLOPT_URL, 'https://apitest.myfatoorah.com/Token');
-//                curl_setopt($curl, CURLOPT_POST, 1);
-//                curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-//                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-//                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
-//                curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query(array('grant_type' => 'password', 'username' => $username, 'password' => $password)));
-//                $result = curl_exec($curl);
-//                $info = curl_getinfo($curl);
-//                curl_close($curl);
-//                $json = json_decode($result, true);
-//
-//                if (isset($json['access_token']) && !empty($json['access_token'])) {
-//                    $access_token = $json['access_token'];
-//                } else {
-//                    $access_token = '';
-//                }
-//                if (isset($json['token_type']) && !empty($json['token_type'])) {
-//                    $token_type = $json['token_type'];
-//                } else {
-//                    $token_type = '';
-//                }
-//                dd(4,$token_type);
+
 //                //live token
                 $access_token = "PdE0BHdsopQc1a01-jizjexiM1MigNl6J2bUQmkTyuGvK3MsJ62rNn4Myc4tQCTVAIqUEWfCyHLZ0Ow7T-RO2g47fYzy5liNggOXAUw00ERJKSAj187hXwO8z_KVTO52q3PoBaQKn_IjBN2m6mjET28F2WoFEgY2tIQG5VVUPNcEwHs3AoDw7LD5MLv3244csJMz-9vyDnnp0mUuGVF3YPUT1dPpSgbQpOP7qz3qpAzsZHP284uMeODk83fcoJXGbtn_FCSN2i9GCjRtx1DwuRqZiZwR2pqDXzMBaSZBm0jSfEkHDynOaPUE8MyTDMiMBin3OtxbiiHXi6Z0KZeqPyqLlzEFLsAhkjuCKNuL-2qB-Noc9dsHsZIfKjy05iYzpNb_ky2XgQvyfVava8TuiX6fbWB_xkVLbgbTPnYmT4xm6LVh33ILnP6gAAYsQQQ0NEn1mZkYO8kUTtITCeFV4SuNem1X5pMVKFq3mIxl7_UDayvrUL_c6KY-_DzcSCnwt7-DY3H78Clavgyou9pYaWU3qYWWyYigvUDCgs2qKgblI3jMVpLBpjKpHgqUiVT-CCmSUJP5q5qP61LJeea4Nd2d7M0IVCA7CYnDVlcnvxt02zA3_I89sXoUCzhfpI0VQjDWnXeA9qlmjFi3kyEALjgZcq7nHKG0cpnQQmTxBcnMYi5XIXbbk9iTdjI_WCW2aNMAdD9MW1jXZLdZ5Ynf9vgglt_3RIFVBjTAig6NuE_NKcey";
 //              //test token
 //                $access_token = "rLtt6JWvbUHDDhsZnfpAhpYk4dxYDQkbcPTyGaKp2TYqQgG7FGZ5Th_WD53Oq8Ebz6A53njUoo1w3pjU1D4vs_ZMqFiz_j0urb_BH9Oq9VZoKFoJEDAbRZepGcQanImyYrry7Kt6MnMdgfG5jn4HngWoRdKduNNyP4kzcp3mRv7x00ahkm9LAK7ZRieg7k1PDAnBIOG3EyVSJ5kK4WLMvYr7sCwHbHcu4A5WwelxYK0GMJy37bNAarSJDFQsJ2ZvJjvMDmfWwDVFEVe_5tOomfVNt6bOg9mexbGjMrnHBnKnZR1vQbBtQieDlQepzTZMuQrSuKn-t5XZM7V6fCW7oP-uXGX-sMOajeX65JOf6XVpk29DP6ro8WTAflCDANC193yof8-f5_EYY-3hXhJj7RBXmizDpneEQDSaSz5sFk0sV5qPcARJ9zGG73vuGFyenjPPmtDtXtpx35A-BVcOSBYVIWe9kndG3nclfefjKEuZ3m4jL9Gg1h2JBvmXSMYiZtp9MR5I6pvbvylU_PP5xJFSjVTIz7IQSjcVGO41npnwIxRXNRxFOdIUHn0tjQ-7LwvEcTXyPsHXcMD8WtgBh-wxR8aKX7WPSsT1O8d8reb2aR7K3rkV3K82K_0OgawImEpwSvp9MNKynEAJQS6ZHe_J_l77652xwPNxMRTMASk1ZsJL";
-//                  if (isset($json['access_token']) && !empty($json['access_token'])) {
+
                 $t = time();
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
@@ -169,25 +147,13 @@ class CheckoutController extends Controller {
                 ]);
 
                 $response = curl_exec($curl);
-                // curl_close($curl);
-
+                
                 $json = json_decode($response, true);
-//                dd()
-//                return response()->json([
-//                    'redirectUrl' => $json['Data']['InvoiceURL'],
-//                ]);
-//                $RedirectUrl = $json1['RedirectUrl'];
-//                $ref_Ex = explode('/', $RedirectUrl);
-//                $referenceId = $ref_Ex[4];
+
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'],
                 ]);
-//                return redirect($RedirectUrl);
-//                } else {
-//                    $orderService->delete($order);
-//                    return back()->withInput()->withError('حدث خطأ');
-//                }
             } catch (Exception $e) {
                 $orderService->delete($order);
 
