@@ -232,7 +232,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                  @include('public.products.show.right_sidebar') 
+                                    {{-- @include('public.products.show.right_sidebar') --}}
                                 </div>
                                 {{-- <div class="container">
                 <div class="product-details-bottom flex-column-reverse flex-lg-row">
@@ -273,7 +273,7 @@
                                             <related-products :products="{{ $relatedProducts }}"></related-products>
                                 </div>
                                 </div>
-                                </div> --}}
+                                </div> 
 
                                 <!-- end bundles-offer-section -->
 
