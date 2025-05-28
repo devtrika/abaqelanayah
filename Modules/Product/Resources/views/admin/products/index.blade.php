@@ -7,7 +7,7 @@
 
 
 @component('admin::components.page.index_table')
-<form method="POST" action="/" class="form-horizontal" id="product-edit-form" >
+<form method="POST" action="/" class="form-horizontal" >
     {{ csrf_field() }}
     <input type="file" name="file" class="form-control" required>
     <button type="submit" class="btn btn-primary">
@@ -15,7 +15,7 @@
     </button>
 </form>
 
-<form method="POST" action="/" class="form-horizontal" id="product-edit-form" >
+<form method="POST" action="/" class="form-horizontal" >
     {{ csrf_field() }}
     {{ method_field('put') }}
     <input type="file" name="file" class="form-control" required>
