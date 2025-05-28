@@ -90,17 +90,6 @@
                                                 </div>
 
                                                 <div class="details-info-middle border-0 pt-0">
-                                                    {{-- bundle-products --}}
-                                                    @if($product->is_bundle =='1')
-                                                    <div class="bundle-products my-4">
-                                                        @foreach($relatedProducts as $related)
-                                                        {{-- add class active to the link for active product --}}
-                                                        <a href="/products/{{$relatedProducts[0]->slug}}" class="product rounded-pill m-1">{{$relatedProducts[0]->name}}</a>
-                                                        @endforeach
-                                                    </div>
-                                                    @endif
-                                                    {{-- end bundle-products --}}
-
                                                     @if($productColors)
                                                     <div class="color-options">
                                                         @foreach($productColors as $productColor)
@@ -243,7 +232,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    {{-- @include('public.products.show.right_sidebar') --}}
+                                  @include('public.products.show.right_sidebar') 
                                 </div>
                                 {{-- <div class="container">
                 <div class="product-details-bottom flex-column-reverse flex-lg-row">
