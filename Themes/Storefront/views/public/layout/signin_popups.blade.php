@@ -10,7 +10,7 @@
                     <?php
                     $lang = Config::get('app.locale');
                     ?>
-                    <h3 class="mt-3 mb-4 pb-2 font-weight-normal">{{$lang =='en'?'To get offers and discounts, please login':'للحصول علي العرض عليك بتسجيل الدخول'}}</h3>
+                    <h3 class="mt-3 mb-4 pb-2 font-weight-normal">{{$lang =='en'?'To get offers and discounts, please login':'للحصول علي العروض والخصومات عليك بتسجيل الدخول'}}</h3>
                     <button type="submit" class="btn btn-black rounded px-3 mx-2 mb-3" data-dismiss="modal"
                             data-toggle="modal" data-target="#signin-modal">{{ trans('user::auth.sign_in') }}</button>
                     <!--                    <button type="submit" class="btn btn-outline-black rounded px-3 mx-2 mb-3" data-dismiss="modal"
