@@ -20,7 +20,7 @@
 
 <footer class="main-footer">
     <div class="pull-right hidden-xs">
-        <span>v{{ fleetcart_version() }}</span>
+        <span></span>
     </div>
 
     <a href="#" data-toggle="modal" data-target="#keyboard-shortcuts-modal">
