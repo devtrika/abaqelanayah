@@ -281,6 +281,7 @@ class CheckoutController extends Controller {
     }
 
     public function knetfail(\Illuminate\Http\Request $request) {
+        dd($request);
         if (isset($_GET['order_id'])) {
             $id = $_GET['order_id'];
         }
