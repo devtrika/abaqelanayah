@@ -42,8 +42,8 @@
                     rtl: {{ is_rtl() ? 'true' : 'false' }},
                     storeName: '{{ setting("store_name") }}',
                     storeLogo: '{{ $logo }}',
-                    loggedIn: {{ auth()->check() ? 'true' : 'false' }},
-                    isAuthUser: {{ auth()->check()  ? 'true' : 'false' }},
+                    loggedIn: {{ auth() - > check() ? 'true' : 'false' }},
+                    isAuthUser: {{ auth() - > check()  ? 'true' : 'false' }},
                     csrfToken: '{{ csrf_token() }}',
                     stripePublishableKey: '{{ setting("stripe_publishable_key") }}',
                     razorpayKeyId: '{{ setting("razorpay_key_id") }}',
@@ -142,7 +142,7 @@
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel">Payment Details</h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body px-2">
@@ -173,10 +173,14 @@
                             prevEl: '.swiper-button-prev',
                     },
                     breakpoints: {
-                    480: {
-                    slidesPerView: 4.5,
-                            spaceBetween: 6,
+                    0: {
+                    slidesPerView: 'auto',
+                            spaceBetween: 0,
                     },
+                            480: {
+                            slidesPerView: 4.5,
+                                    spaceBetween: 6,
+                            },
                             768: {
                             slidesPerView: 6,
                                     spaceBetween: 8,
@@ -200,8 +204,10 @@
                     },
             });
             });
+            
 </script>
 <style>
+    
     .categories-section {
         position: relative; /* مهم جداً */
         margin-top: 30px; /* مسافة من فوق */
@@ -286,7 +292,10 @@
             width: 70px;
             height: 70px;
         }
-
+        .swiper-button-next,
+        .swiper-button-prev {
+            display: none !important;
+        }
         .swiper-slide p {
             font-size: 12px;
             max-width: 60px;
@@ -317,7 +326,24 @@
         color:black
     }
     .swiper-wrapper {
-  justify-content: center;
+        justify-content: center;
+    }
+    @media (max-width: 768px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
+    }
+
+    .swiper-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .swiper-slide {
+        width: auto !important;
+        flex: 0 0 auto;
+    }
 }
 </style>
 </html>
