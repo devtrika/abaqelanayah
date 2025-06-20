@@ -328,21 +328,25 @@
     .swiper-wrapper {
         justify-content: center;
     }
-    @media (max-width: 768px) {
-    .swiper-button-next,
-    .swiper-button-prev {
-        display: none !important;
-    }
-
+@media (max-width: 768px) {
     .swiper-wrapper {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        justify-items: center;
     }
 
     .swiper-slide {
-        width: auto !important;
-        flex: 0 0 auto;
+        width: 100% !important;
+        height: auto;
+        flex: none !important;
+        padding: 0;
+        margin: 0;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
     }
 }
 </style>
