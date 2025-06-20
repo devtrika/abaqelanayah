@@ -68,9 +68,9 @@ $categoriems = Modules\Category\Entities\Category::with('files')->where('is_acti
 <banner-three-column-full-width :data="{{ json_encode($threeColumnFullWidthBanners) }}"></banner-three-column-full-width>
 @endif
 
-@if (setting('storefront_product_tabs_1_section_enabled'))
+<!--@if (setting('storefront_product_tabs_1_section_enabled'))
 <product-tabs-one :data="{{ json_encode($productTabsOne) }}"></product-tabs-one>
-@endif
+@endif-->
 
 @if (setting('storefront_top_brands_section_enabled') && $topBrands->isNotEmpty())
 <top-brands :top-brands="{{ json_encode($topBrands) }}"></top-brands>
