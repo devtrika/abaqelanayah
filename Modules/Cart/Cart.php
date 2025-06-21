@@ -48,38 +48,10 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
         $options = array_filter($options);
         $product = Product::with('files', 'categories', 'taxClass')->findOrFail($productId);
         $chosenOptions = new ChosenProductOptions($product, $options);
-        $price = $product->price->amount();
-
-        $valid = false;
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-        $partnershipcode = Cookie::get('partnershipcode');
-        if ((($valid && $valid['status'] == '1') || $partnershipcode))
-            $price = $product->special_price->amount();
-
-        if (setting('enabled_special_price'))
-            $price = $product->special_price->amount();
-
-        $brand_id = Cookie::get('brand_id');
-        if ($brand_id && (($valid && $valid['status'] == '1') || $partnershipcode)) {
-            $value = \Modules\Brand\Entities\BrandPrice::where('brand_id', $brand_id)->where('prod_id', $product->id)->whereNull('deleted_at')->first();
-
-            if ($value && $value->price) {
-                $product->brand_price = $value->price;
-                $product->save();
-                  $price = $value->price;
-            } else {
-                $product->brand_price = $product->special_price->amount();
-                $product->save();
-                   $price = $product->special_price->amount();
-            }
-        }
-
         $this->add([
             'id' => md5("product_id.{$product->id}:options." . serialize($options)),
             'name' => $product->name,
-            'price' => $price,
+            'price' => $product->selling_price->amount(),,
             'quantity' => $qty,
             'attributes' => [
                 'product' => $product,
@@ -186,14 +158,14 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
         $this->removeShippingMethod();
 
         $this->condition(new CartCondition([
-            'name' => $shippingMethod->label,
-            'type' => 'shipping_method',
-            'target' => 'total',
-            'value' => "+{$shippingMethod->cost->amount()}",
-            'order' => 1,
-            'attributes' => [
-                'shipping_method' => $shippingMethod,
-            ],
+                    'name' => $shippingMethod->label,
+                    'type' => 'shipping_method',
+                    'target' => 'total',
+                    'value' => "+{$shippingMethod->cost->amount()}",
+                    'order' => 1,
+                    'attributes' => [
+                        'shipping_method' => $shippingMethod,
+                    ],
         ]));
 
         $this->refreshFreeShippingCoupon();
@@ -244,14 +216,14 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
         $this->removeCoupon();
 
         $this->condition(new CartCondition([
-            'name' => $coupon->code,
-            'type' => 'coupon',
-            'target' => 'total',
-            'value' => $this->getCouponValue($coupon),
-            'order' => 2,
-            'attributes' => [
-                'coupon_id' => $coupon->id,
-            ],
+                    'name' => $coupon->code,
+                    'type' => 'coupon',
+                    'target' => 'total',
+                    'value' => $this->getCouponValue($coupon),
+                    'order' => 2,
+                    'attributes' => [
+                        'coupon_id' => $coupon->id,
+                    ],
         ]));
 
         return $this->coupon();
@@ -313,14 +285,14 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
 
         $this->findTaxes($request)->each(function ($taxRate) {
             $this->condition(new CartCondition([
-                'name' => $taxRate->id,
-                'type' => 'tax',
-                'target' => 'total',
-                'value' => "+{$taxRate->rate}%",
-                'order' => 3,
-                'attributes' => [
-                    'tax_rate_id' => $taxRate->id,
-                ],
+                        'name' => $taxRate->id,
+                        'type' => 'tax',
+                        'target' => 'total',
+                        'value' => "+{$taxRate->rate}%",
+                        'order' => 3,
+                        'attributes' => [
+                            'tax_rate_id' => $taxRate->id,
+                        ],
             ]));
         });
     }
@@ -381,5 +353,4 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
     public function __toString() {
         return json_encode($this->jsonSerialize());
     }
-
 }
