@@ -23,30 +23,6 @@ class CartItem implements JsonSerializable {
 
     public function unitPrice() {
 
-
-
-        $valid = false;
-
-        if (auth()->check()) {
-            $valid = \Modules\Brand\Entities\BrandUser::where('user_id', \auth()->user()['id'])->whereNull('deleted_at')->first();
-        }
-
-        $brand_id = Cookie::get('brand_id');
-        $partnershipcode = Cookie::get('partnershipcode');
-
-        if ($brand_id && (($valid && $valid['status'] == '1') || $partnershipcode)) {
-            $value = \Modules\Brand\Entities\BrandPrice::where('brand_id', $brand_id)->where('prod_id', $this->product->id)->whereNull('deleted_at')->first();
-            
-            if ($value && $value['price']) {
-                $this->product->brand_price = $value->price;
-                $this->product->save();
-            }else{
-                 $this->product->brand_price = $this->product->special_price->amount();
-                $this->product->save();
-            }
-            $price = Money::inDefaultCurrency($this->product->brand_price);
-            return $price->add($this->optionsPrice());
-        }
 //                $this->product->selling_price =   floatval($this->product->selling_price);
 //        $this->product->price =   floatval($this->product->price);
         if (setting('enabled_special_price'))
@@ -113,5 +89,4 @@ class CartItem implements JsonSerializable {
     public function __toString() {
         return json_encode($this->jsonSerialize());
     }
-
 }
