@@ -9,6 +9,7 @@ use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Mail;
 use Config;
 use Illuminate\Support\Facades\Cookie;
+use Excel;
 
 class FlashSaleProductController {
 
@@ -18,14 +19,36 @@ class FlashSaleProductController {
      * @return \Illuminate\Http\Response
      */
     public function nbk($order) {
-       return view('public.layout.nbk',compact('order'));
+        return view('public.layout.nbk', compact('order'));
     }
+
     public function index() {
         return FlashSale::active()->products->map->clean();
     }
 
     public function partnerregistration() {
         return view('public/auth/partner-registration/partner-registration');
+    }
+
+    public function importbulkproducts(\Illuminate\Http\Request $request) {
+        if (isset($request['importproducts']) && $request['importproducts']) {
+            $import = new \FleetCart\Imports\BrandUserImport();
+
+            Excel::import($import, $request['importproducts']);
+dd($import);
+            foreach ($import->rows as $rs) {
+                $usess = new \Modules\Brand\Entities\BrandUser();
+                $usess->locale = '';
+                $usess->status = '1';
+                $usess->name = $rs[0];
+                $usess->nums = $rs[1];
+                $usess->collegue = $rs[2];
+                $usess->spec = $rs[3];
+                $usess->sex = $rs[4];
+                $usess->nation = $rs[5];
+                $usess->save();
+            }
+        }
     }
 
     public function submitcreditcode($id, $name) {
@@ -82,7 +105,6 @@ class FlashSaleProductController {
 
         $brand->save();
 
-
         return back()->withSuccess($msg);
     }
 
@@ -131,5 +153,4 @@ class FlashSaleProductController {
 
         return back()->withSuccess($msg);
     }
-
 }

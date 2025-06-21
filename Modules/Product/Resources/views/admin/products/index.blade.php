@@ -11,10 +11,10 @@
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('رفع منتجات جديدة (Bulk Create)') }}</h5>
-                <form id="create-form" action="{{ url('admin.products.import.create') }}" method="POST" enctype="multipart/form-data">
+                <form id="create-form" action="{{ url('importbulkproducts') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-2">
-                        <input type="file" name="file" class="form-control" required>
+                        <input type="file" name="importproducts" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-warning w-100">
                         {{ __('رفع المنتجات') }}
@@ -28,11 +28,11 @@
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('تحديث المنتجات (Bulk Update)') }}</h5>
-                <form id="update-form" action="{{ url('admin.products.import.update') }}" method="POST" enctype="multipart/form-data">
+                <form id="update-form" action="{{ url('updatesbulkproducts') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="mb-2">
-                        <input type="file" name="file" class="form-control" required>
+                        <input type="file" name="updateproducts" class="form-control" required>
                     </div>
                     <button type="submit" class="btn btn-warning w-100">
                         {{ __('تحديث المنتجات') }}

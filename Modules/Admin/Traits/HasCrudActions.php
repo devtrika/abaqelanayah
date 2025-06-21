@@ -59,8 +59,6 @@ trait HasCrudActions {
 
         $inputs = $this->getRequest('store')->all();
 
-//        if (isset($inputs['productbrandsprices']) && isset($inputs['productbrands'])) {
-//        }
         if (isset($inputs['special_price'])) {
             $entity->selling_price = $inputs['special_price'];
             $entity->save();

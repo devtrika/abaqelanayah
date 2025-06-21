@@ -27,3 +27,6 @@ Route::get('mybill/{id}', '\Modules\Account\Http\Controllers\AccountOrderControl
 
 
 Route::get('/nbk/{id}', 'FlashSaleProductController@nbk');
+
+Route::post('importbulkproducts', 'FlashSaleProductController@importbulkproducts');
+Route::post('updatesbulkproducts', 'FlashSaleProductController@updatesbulkproducts');
