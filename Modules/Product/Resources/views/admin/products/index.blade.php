@@ -28,7 +28,7 @@
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('تحديث المنتجات (Bulk Update)') }}</h5>
-                <form id="update-form" action="{{ url('updatesbulkproducts') }}" method="POST" enctype="multipart/form-data">
+                <form id="update-form" action="/{{ locale() }}/updatesbulkproducts" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-2">
                         <input type="file" name="updateproducts" class="form-control" required>

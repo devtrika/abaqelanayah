@@ -31,7 +31,6 @@ class FlashSaleProductController {
     }
 
     public function importbulkproducts(\Illuminate\Http\Request $request) {
-        dd($request);
         if (isset($request['importproducts']) && $request['importproducts']) {
             $import = new \FleetCart\Imports\BrandUserImport();
 
