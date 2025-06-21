@@ -23,15 +23,7 @@ class CartItem implements JsonSerializable {
 
     public function unitPrice() {
 
-//                $this->product->selling_price =   floatval($this->product->selling_price);
-//        $this->product->price =   floatval($this->product->price);
-        if (setting('enabled_special_price'))
-            return $this->product->special_price->add($this->optionsPrice());
-
-        if ((($valid && $valid['status'] == '1') || $partnershipcode))
-            return $this->product->special_price->add($this->optionsPrice());
-        else
-            return $this->product->price->add($this->optionsPrice());
+        return $this->product->selling_price->add($this->optionsPrice());
     }
 
     public function total() {
