@@ -37,7 +37,7 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows as $rs) {
-                dd($rs);
+                dd($import->rows[1]);
                 $product = new \Modules\Product\Entities\Product();
                 $product->price = '';
                 $product->special_price = '1';
