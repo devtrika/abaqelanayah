@@ -35,18 +35,21 @@ class FlashSaleProductController {
             $import = new \FleetCart\Imports\BrandUserImport();
 
             Excel::import($import, $request['importproducts']);
-dd($import);
+
             foreach ($import->rows as $rs) {
-                $usess = new \Modules\Brand\Entities\BrandUser();
-                $usess->locale = '';
-                $usess->status = '1';
-                $usess->name = $rs[0];
-                $usess->nums = $rs[1];
-                $usess->collegue = $rs[2];
-                $usess->spec = $rs[3];
-                $usess->sex = $rs[4];
-                $usess->nation = $rs[5];
-                $usess->save();
+                dd($rs);
+                $product = new \Modules\Product\Entities\Product();
+                $product->price = '';
+                $product->special_price = '1';
+                $product->selling_price = $rs[0];
+                $product->qty = $rs[1];
+                $product->in_stock = $product->qty == 0 ? '0' : '1';
+                $product->manage_stock = '1';
+                $product->serialnumber = $rs[4];
+                $product->is_active = '1';
+                $product->slug = slugify('product_name');
+
+                $product->save();
             }
         }
     }
