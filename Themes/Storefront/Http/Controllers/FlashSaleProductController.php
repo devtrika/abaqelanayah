@@ -38,7 +38,8 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
-                dd(slugify($import->rows[2][1]));
+                $slug =slugify($import->rows[2][1]);
+                dd($slug);
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
                     //for new products
