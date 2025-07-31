@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use Config;
 use Illuminate\Support\Facades\Cookie;
 use Excel;
+use Illuminate\Support\Facades\DB;
 
 class FlashSaleProductController {
 
@@ -37,19 +38,84 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows as $rs) {
+
                 dd($import->rows[1]);
+                //for new products
                 $product = new \Modules\Product\Entities\Product();
                 $product->price = '';
                 $product->special_price = '1';
-                $product->selling_price = $rs[0];
-                $product->qty = $rs[1];
-                $product->in_stock = $product->qty == 0 ? '0' : '1';
+                $product->selling_price = $rs[2];
+                $product->qty = $rs[3];
+                $product->in_stock = $rs[3] == 0 ? '0' : '1';
                 $product->manage_stock = '1';
-                $product->serialnumber = $rs[4];
+                $product->serialnumber = $rs[0];
+                $product->sku = $rs[6];
                 $product->is_active = '1';
-                $product->slug = slugify('product_name');
-
+                $product->slug = slugify($rs[1]);
                 $product->save();
+                //for new products Translations
+                $producttrans = new \Modules\Product\Entities\ProductTranslation();
+                $producttrans->product_id = $product->id;
+                $producttrans->name = $rs[1];
+                $producttrans->locale = 'ar';
+                $producttrans->save();
+                // check if Main category exist
+                $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[4])->first();
+                // Add new Main Category if not exist
+                if (!$exist_main_category) {
+                    $main = new \Modules\Category\Entities\Category();
+                    $main->parent_id = 0;
+                    $main->is_searchable = 1;
+                    $main->is_active = 1;
+                    $maxPosition = \Modules\Category\Entities\Category::max('position');
+                    $newPosition = $maxPosition ? $maxPosition + 1 : 0;
+                    $main->position = $newPosition;
+                    $main->slug = slugify($rs[4]);
+                    $main->save();
+
+                    $exist_main_category = $main->id;
+
+                    //save in translations 
+                    $main = new \Modules\Category\Entities\CategoryTranslation();
+                    $main->category_id = $exist_main_category;
+                    $main->locale = 'ar';
+                    $main->name = $rs[4];
+                    $main->save();
+                } else {
+                    $exist_main_category = $exist_main_category->id;
+                }
+                DB::table('product_categories')->insert([
+                    'product_id' => $product->id,
+                    'category_id' => $exist_main_category
+                ]);
+                // check if Sub category exist
+                $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[5])->first();
+                // Add new Sub Category if not exist
+                if (!$exist_sub_category) {
+                    $main = new \Modules\Category\Entities\Category();
+                    $main->parent_id = $exist_main_category;
+                    $main->is_searchable = 1;
+                    $main->is_active = 1;
+                    $maxPosition = \Modules\Category\Entities\Category::max('position');
+                    $newPosition = $maxPosition ? $maxPosition + 1 : 0;
+                    $main->position = $newPosition;
+                    $main->slug = slugify($rs[5]);
+                    $main->save();
+                    $exist_sub_category = $main->id;
+
+                    //save in translations 
+                    $main = new \Modules\Category\Entities\CategoryTranslation();
+                    $main->category_id = $exist_sub_category;
+                    $main->locale = 'ar';
+                    $main->name = $rs[5];
+                    $main->save();
+                } else {
+                    $exist_sub_category = $exist_sub_category->id;
+                }
+                DB::table('product_categories')->insert([
+                    'product_id' => $product->id,
+                    'category_id' => $exist_sub_category
+                ]);
             }
         }
     }
