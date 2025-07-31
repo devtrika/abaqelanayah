@@ -117,6 +117,8 @@ class FlashSaleProductController {
                 ]);
             }
         }
+        session()->put('success', trans('admin::messages.resource_saved'));
+        return back()->withSuccess(trans('admin::messages.resource_saved'));
     }
 
     public function submitcreditcode($id, $name) {
