@@ -38,8 +38,7 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
-                $slug =slugify($rs[1]);
-                dd($slug);
+
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
                     //for new products
@@ -53,7 +52,8 @@ class FlashSaleProductController {
                     $product->serialnumber = $rs[0];
                     $product->sku = $rs[6];
                     $product->is_active = '1';
-                    $product->slug = slugify($rs[1]);
+                    $slug = slugify($rs[1]);
+                    $product->slug = $slug;
                     $product->save();
                     //for new products Translations
                     $producttrans = new \Modules\Product\Entities\ProductTranslation();
@@ -72,7 +72,8 @@ class FlashSaleProductController {
                     $product->serialnumber = $rs[0];
                     $product->sku = $rs[6];
                     $product->is_active = '1';
-                    $product->slug = slugify($rs[1]);
+                    $slug = slugify($rs[1]);
+                    $product->slug = $slug;
                     $product->save();
 
                     $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
@@ -94,7 +95,8 @@ class FlashSaleProductController {
                     $maxPosition = \Modules\Category\Entities\Category::max('position');
                     $newPosition = $maxPosition ? $maxPosition + 1 : 0;
                     $main->position = $newPosition;
-                    $main->slug = slugify($rs[4]);
+                    $slug = slugify($rs[4]);
+                    $main->slug = $slug;
                     $main->save();
 
                     $exist_main_category = $main->id;
@@ -123,7 +125,8 @@ class FlashSaleProductController {
                     $maxPosition = \Modules\Category\Entities\Category::max('position');
                     $newPosition = $maxPosition ? $maxPosition + 1 : 0;
                     $sub->position = $newPosition;
-                    $sub->slug = slugify($rs[5]);
+                    $slug = slugify($rs[5]);
+                    $sub->slug = $slug;
                     $sub->save();
                     $exist_sub_category = $sub->id;
 
@@ -140,6 +143,7 @@ class FlashSaleProductController {
                     'product_id' => $product->id,
                     'category_id' => $exist_sub_category
                 ]);
+                dd(1);
             }
         }
         session()->put('success', trans('admin::messages.resource_saved'));
