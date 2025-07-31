@@ -37,7 +37,7 @@ class FlashSaleProductController {
 
             Excel::import($import, $request['importproducts']);
 
-            foreach ($import->rows as $rs) {
+            foreach ($import->rows->skip(1) as $rs) {
 
                 //for new products
                 $product = new \Modules\Product\Entities\Product();
