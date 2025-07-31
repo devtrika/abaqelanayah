@@ -176,7 +176,6 @@ if (! function_exists('slugify')) {
      */
     function slugify($value)
     {
-        dd($value);
         $slug = preg_replace('/[\s<>[\]{}|\\^%&\$,\/:;=?@#\'\"]/', '-', mb_strtolower($value));
 
         // Remove duplicate separators.
