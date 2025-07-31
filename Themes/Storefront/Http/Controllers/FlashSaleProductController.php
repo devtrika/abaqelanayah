@@ -143,7 +143,6 @@ class FlashSaleProductController {
                     'product_id' => $product->id,
                     'category_id' => $exist_sub_category
                 ]);
-                dd(1);
             }
         }
         session()->put('success', trans('admin::messages.resource_saved'));
