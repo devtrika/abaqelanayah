@@ -34,7 +34,7 @@ class FlashSaleProductController {
     public function importbulkproducts(\Illuminate\Http\Request $request) {
         if (isset($request['importproducts']) && $request['importproducts']) {
             $import = new \FleetCart\Imports\BrandUserImport();
-
+            ini_set('max_execution_time', 3000);
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
