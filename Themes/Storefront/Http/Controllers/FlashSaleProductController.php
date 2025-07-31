@@ -61,7 +61,6 @@ class FlashSaleProductController {
                 $producttrans->save();
                 // check if Main category exist
                 $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[4])->first();
-                dd($exist_main_category);
                 // Add new Main Category if not exist
                 if (!$exist_main_category) {
                     $main = new \Modules\Category\Entities\Category();
@@ -83,7 +82,7 @@ class FlashSaleProductController {
                     $main->name = $rs[4];
                     $main->save();
                 } else {
-                    $exist_main_category = $exist_main_category->id;
+                    $exist_main_category = $exist_main_category->category_id;
                 }
                 DB::table('product_categories')->insert([
                     'product_id' => $product->id,
@@ -111,7 +110,7 @@ class FlashSaleProductController {
                     $sub->name = $rs[5];
                     $sub->save();
                 } else {
-                    $exist_sub_category = $exist_sub_category->id;
+                    $exist_sub_category = $exist_sub_category->category_id;
                 }
                 DB::table('product_categories')->insert([
                     'product_id' => $product->id,
