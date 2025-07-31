@@ -64,7 +64,7 @@ class FlashSaleProductController {
                 // Add new Main Category if not exist
                 if (!$exist_main_category) {
                     $main = new \Modules\Category\Entities\Category();
-                    $main->parent_id = 0;
+//                    $main->parent_id = 0;
                     $main->is_searchable = 1;
                     $main->is_active = 1;
                     $maxPosition = \Modules\Category\Entities\Category::max('position');
