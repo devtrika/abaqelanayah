@@ -38,31 +38,50 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
+                dd($rs,slugify($rs[1]));
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
                     //for new products
                     $product = new \Modules\Product\Entities\Product();
+                    $product->price = $rs[2];
+                    $product->special_price = $rs[2];
+                    $product->selling_price = $rs[2];
+                    $product->qty = $rs[3];
+                    $product->in_stock = $rs[3] == 0 ? '0' : '1';
+                    $product->manage_stock = '1';
+                    $product->serialnumber = $rs[0];
+                    $product->sku = $rs[6];
+                    $product->is_active = '1';
+                    $product->slug = slugify($rs[1]);
+                    $product->save();
+                    //for new products Translations
+                    $producttrans = new \Modules\Product\Entities\ProductTranslation();
+                    $producttrans->product_id = $product->id;
+                    $producttrans->name = $rs[1];
+                    $producttrans->description = $rs[1];
+                    $producttrans->locale = 'ar';
+                    $producttrans->save();
+                } else {
+                    $product->price = $rs[2];
+                    $product->special_price = $rs[2];
+                    $product->selling_price = $rs[2];
+                    $product->qty = $rs[3];
+                    $product->in_stock = $rs[3] == 0 ? '0' : '1';
+                    $product->manage_stock = '1';
+                    $product->serialnumber = $rs[0];
+                    $product->sku = $rs[6];
+                    $product->is_active = '1';
+                    $product->slug = slugify($rs[1]);
+                    $product->save();
+
+                    $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
+                    $producttrans->name = $rs[1];
+                    $producttrans->description = $rs[1];
+                    $producttrans->locale = 'ar';
+                    $producttrans->save();
                 }
-                //for new products
-                $product = new \Modules\Product\Entities\Product();
-                $product->price = $rs[2];
-                $product->special_price = $rs[2];
-                $product->selling_price = $rs[2];
-                $product->qty = $rs[3];
-                $product->in_stock = $rs[3] == 0 ? '0' : '1';
-                $product->manage_stock = '1';
-                $product->serialnumber = $rs[0];
-                $product->sku = $rs[6];
-                $product->is_active = '1';
-                $product->slug = slugify($rs[1]);
-                $product->save();
-                //for new products Translations
-                $producttrans = new \Modules\Product\Entities\ProductTranslation();
-                $producttrans->product_id = $product->id;
-                $producttrans->name = $rs[1];
-                $producttrans->description = $rs[1];
-                $producttrans->locale = 'ar';
-                $producttrans->save();
+
+
                 // check if Main category exist
                 $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[4])->first();
                 // Add new Main Category if not exist
