@@ -61,6 +61,7 @@ class FlashSaleProductController {
                 $producttrans->save();
                 // check if Main category exist
                 $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[4])->first();
+                dd($exist_main_category);
                 // Add new Main Category if not exist
                 if (!$exist_main_category) {
                     $main = new \Modules\Category\Entities\Category();
@@ -92,23 +93,23 @@ class FlashSaleProductController {
                 $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[5])->first();
                 // Add new Sub Category if not exist
                 if (!$exist_sub_category) {
-                    $main = new \Modules\Category\Entities\Category();
-                    $main->parent_id = $exist_main_category;
-                    $main->is_searchable = 1;
-                    $main->is_active = 1;
+                    $sub = new \Modules\Category\Entities\Category();
+                    $sub->parent_id = $exist_main_category;
+                    $sub->is_searchable = 1;
+                    $sub->is_active = 1;
                     $maxPosition = \Modules\Category\Entities\Category::max('position');
                     $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                    $main->position = $newPosition;
-                    $main->slug = slugify($rs[5]);
-                    $main->save();
-                    $exist_sub_category = $main->id;
+                    $sub->position = $newPosition;
+                    $sub->slug = slugify($rs[5]);
+                    $sub->save();
+                    $exist_sub_category = $sub->id;
 
                     //save in translations 
-                    $main = new \Modules\Category\Entities\CategoryTranslation();
-                    $main->category_id = $exist_sub_category;
-                    $main->locale = 'ar';
-                    $main->name = $rs[5];
-                    $main->save();
+                    $sub = new \Modules\Category\Entities\CategoryTranslation();
+                    $sub->category_id = $exist_sub_category;
+                    $sub->locale = 'ar';
+                    $sub->name = $rs[5];
+                    $sub->save();
                 } else {
                     $exist_sub_category = $exist_sub_category->id;
                 }
