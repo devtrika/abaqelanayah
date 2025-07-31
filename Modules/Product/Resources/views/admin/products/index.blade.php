@@ -10,7 +10,7 @@
     <div class="col-md-6 mb-3">
         <div class="card shadow-sm border">
             <div class="card-body">
-                <h5 class="card-title">{{ __('رفع منتجات جديدة (Bulk Create)') }}</h5>
+                <h5 class="card-title">{{ __('رفع وتعديل المنتجات  (Bulk Create)') }}</h5>
                 <form id="create-form" action="/{{ locale() }}/importbulkproducts" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-2">
@@ -24,22 +24,7 @@
         </div>
     </div>
 
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm border">
-            <div class="card-body">
-                <h5 class="card-title">{{ __('تحديث المنتجات (Bulk Update)') }}</h5>
-                <form id="update-form" action="/{{ locale() }}/updatesbulkproducts" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-2">
-                        <input type="file" name="updateproducts" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-warning w-100">
-                        {{ __('تحديث المنتجات') }}
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
+    
 </div>
 
 @slot('buttons', ['create'])
@@ -55,17 +40,12 @@
 <script>
     // تأكيد قبل رفع المنتجات
     document.getElementById('create-form').addEventListener('submit', function (e) {
-        if (!confirm('هل أنت متأكد أنك تريد رفع منتجات جديدة؟ سيتم إضافتها للنظام.')) {
+        if (!confirm('هل أنت متأكد أنك تريد رفع وتعديل المنتجات؟ .')) {
             e.preventDefault();
         }
     });
 
-    // تأكيد قبل تحديث المنتجات
-    document.getElementById('update-form').addEventListener('submit', function (e) {
-        if (!confirm('هل أنت متأكد أنك تريد تحديث المنتجات؟ قد يتم تعديل البيانات الموجودة.')) {
-            e.preventDefault();
-        }
-    });
+   
 
     new DataTable('#products-table .table', {
         columns: [
