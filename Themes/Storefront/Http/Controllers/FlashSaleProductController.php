@@ -42,7 +42,7 @@ class FlashSaleProductController {
                 //for new products
                 $product = new \Modules\Product\Entities\Product();
                 $product->price = $rs[2];
-                $product->special_price = '1';
+                $product->special_price = $rs[2];
                 $product->selling_price = $rs[2];
                 $product->qty = $rs[3];
                 $product->in_stock = $rs[3] == 0 ? '0' : '1';
@@ -56,6 +56,7 @@ class FlashSaleProductController {
                 $producttrans = new \Modules\Product\Entities\ProductTranslation();
                 $producttrans->product_id = $product->id;
                 $producttrans->name = $rs[1];
+                $producttrans->description = $rs[1];
                 $producttrans->locale = 'ar';
                 $producttrans->save();
                 // check if Main category exist
