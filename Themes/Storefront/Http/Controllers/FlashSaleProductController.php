@@ -39,7 +39,6 @@ class FlashSaleProductController {
 
             foreach ($import->rows as $rs) {
 
-                dd($import->rows[1]);
                 //for new products
                 $product = new \Modules\Product\Entities\Product();
                 $product->price = '';
