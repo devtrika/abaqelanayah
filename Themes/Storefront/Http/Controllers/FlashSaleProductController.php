@@ -41,7 +41,7 @@ class FlashSaleProductController {
 
                 //for new products
                 $product = new \Modules\Product\Entities\Product();
-                $product->price = '';
+                $product->price = $rs[2];
                 $product->special_price = '1';
                 $product->selling_price = $rs[2];
                 $product->qty = $rs[3];
