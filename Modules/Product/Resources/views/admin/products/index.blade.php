@@ -53,7 +53,7 @@
             {data: 'thumbnail', orderable: false, searchable: false, width: '10%'},
             {data: 'name', name: 'translations.name', orderable: false, defaultContent: ''},
             {data: 'price', searchable: false},
-            {data: 'model', searchable: false},
+            {data: 'sku', searchable: false},
             {data: 'serialnumber', searchable: false},
             {data: 'status', name: 'is_active', searchable: false},
             {data: 'created', name: 'created_at'},
