@@ -527,7 +527,7 @@ class Product extends Model {
                 ->withName()
                 ->withBaseImage()
                 ->withPrice()
-                ->addSelect(['id', 'is_active', 'is_bundle', 'inmain', 'created_at', 'model', 'serialnumber'])
+                ->addSelect(['id', 'is_active', 'is_bundle', 'inmain', 'created_at','sku', 'model', 'serialnumber'])
                 ->when($request->has('except'), function ($query) use ($request) {
             $query->whereNotIn('id', explode(',', $request->except));
         });
