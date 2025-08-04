@@ -40,6 +40,8 @@ class ProductTable extends AdminTable {
                     return $product->model;
                 })->editColumn('serialnumber', function ($product) {
                     return $product->serialnumber;
+                })->editColumn('sku', function ($product) {
+                    return $product->sku;
                 });
     }
 }
