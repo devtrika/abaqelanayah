@@ -31,11 +31,14 @@ class ProductController extends Controller {
      * @return \Illuminate\Http\Response
      */
     public function index(Product $model, ProductFilter $productFilter) {
+        $products = $this->searchProducts($model, $productFilter);
         if (request()->expectsJson()) {
-            return $this->searchProducts($model, $productFilter);
+            return $products;
         }
 
-        return view('public.products.index');
+        return view('public.products.index', [
+            'products' => $products,
+        ]);
     }
 
     /**
@@ -83,5 +86,4 @@ class ProductController extends Controller {
         }
         return view('public.products.bundles')->with(['brands_id' => $brand['id']]);
     }
-
 }
