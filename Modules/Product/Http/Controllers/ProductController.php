@@ -34,6 +34,7 @@ class ProductController extends Controller {
         if (request()->expectsJson()) {
             return $this->searchProducts($model, $productFilter);
         }
+        return 1;
 
         return view('public.products.index');
     }
