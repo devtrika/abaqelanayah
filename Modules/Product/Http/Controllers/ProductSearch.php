@@ -21,12 +21,12 @@ trait ProductSearch {
     public function searchProducts(Product $model, ProductFilter $productFilter) {
         $productIds = [];
 
-        if (request()->filled('query')) {
+        if (request()->filled('query') && request('query')) {
             $model = $model->search(request('query'));
             $productIds = $model->keys();
         }
 
-       $query = $model->filter($productFilter);
+        $query = $model->filter($productFilter);
 
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
