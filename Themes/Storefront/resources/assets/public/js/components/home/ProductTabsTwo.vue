@@ -50,8 +50,8 @@
             slickOptions() {
                 return {
                     rows: 0,
-                    dots: true,
-                    arrows: false,
+                    dots: false,
+                    arrows: true,
                     infinite: true,
                     slidesToShow: 6,
                     slidesToScroll: 6,
