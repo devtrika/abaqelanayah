@@ -93,91 +93,95 @@ class FlashSaleProductController {
                     $producttrans->locale = 'ar';
                     $producttrans->save();
                 }
+                if ($rs[8] != '') {
+                    $exist_brand = \Modules\Brand\Entities\BrandTranslation::where('locale', 'ar')->where('name', $rs[8])->first();
+                    if (!$exist_brand) {
 
-                $exist_brand = \Modules\Brand\Entities\BrandTranslation::where('locale', 'ar')->where('name', $rs[8])->first();
-                dd($exist_brand);
-                if (!$exist_brand && $rs[8] != '') {
-                    
-                    $main = new \Modules\Brand\Entities\Brand();
-                    $main->is_active = 1;
-                    $slug = slugify($rs[8]);
-                    $main->slug = $slug;
-                    $main->save();
-                    
-                    $product->brand_id = $main->id;
-                    $product->save();
+                        $main = new \Modules\Brand\Entities\Brand();
+                        $main->is_active = 1;
+                        $slug = slugify($rs[8]);
+                        $main->slug = $slug;
+                        $main->save();
 
-                    $main = new \Modules\Brand\Entities\BrandTranslation();
-                    $main->category_id = $main->id;
-                    $main->locale = 'ar';
-                    $main->name = $rs[8];
-                    $main->save();
-                } else {
-                    $product->brand_id = $exist_brand->brand_id;
-                    $product->save();
+                        $product->brand_id = $main->id;
+                        $product->save();
+
+                        $main = new \Modules\Brand\Entities\BrandTranslation();
+                        $main->category_id = $main->id;
+                        $main->locale = 'ar';
+                        $main->name = $rs[8];
+                        $main->save();
+                    } else {
+                        $product->brand_id = $exist_brand->brand_id;
+                        $product->save();
+                    }
                 }
-                // check if Main category exist
-                $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
-                // Add new Main Category if not exist
-                if (!$exist_main_category && $rs[6] != '') {
-                    $main = new \Modules\Category\Entities\Category();
+                if ($rs[6] != '') {
+                    // check if Main category exist
+                    $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
+                    // Add new Main Category if not exist
+                    if (!$exist_main_category) {
+                        $main = new \Modules\Category\Entities\Category();
 //                    $main->parent_id = 0;
-                    $main->is_searchable = 1;
-                    $main->is_active = 1;
-                    $maxPosition = \Modules\Category\Entities\Category::max('position');
-                    $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                    $main->position = $newPosition;
-                    $slug = slugify($rs[6]);
-                    $main->slug = $slug;
-                    $main->save();
+                        $main->is_searchable = 1;
+                        $main->is_active = 1;
+                        $maxPosition = \Modules\Category\Entities\Category::max('position');
+                        $newPosition = $maxPosition ? $maxPosition + 1 : 0;
+                        $main->position = $newPosition;
+                        $slug = slugify($rs[6]);
+                        $main->slug = $slug;
+                        $main->save();
 
-                    $exist_main_category = $main->id;
+                        $exist_main_category = $main->id;
 
-                    //save in translations 
-                    $main = new \Modules\Category\Entities\CategoryTranslation();
-                    $main->category_id = $exist_main_category;
-                    $main->locale = 'ar';
-                    $main->name = $rs[6];
-                    $main->save();
-                } else {
-                    $exist_main_category = $exist_main_category->category_id;
+                        //save in translations 
+                        $main = new \Modules\Category\Entities\CategoryTranslation();
+                        $main->category_id = $exist_main_category;
+                        $main->locale = 'ar';
+                        $main->name = $rs[6];
+                        $main->save();
+                    } else {
+                        $exist_main_category = $exist_main_category->category_id;
+                    }
+                    if ($exist_main_category && $rs[6] != '') {
+                        DB::table('product_categories')->insert([
+                            'product_id' => $product->id,
+                            'category_id' => $exist_main_category
+                        ]);
+                    }
                 }
-                if ($exist_main_category && $rs[6] != '') {
-                    DB::table('product_categories')->insert([
-                        'product_id' => $product->id,
-                        'category_id' => $exist_main_category
-                    ]);
-                }
-                // check if Sub category exist
-                $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
-                // Add new Sub Category if not exist
-                if (!$exist_sub_category && $rs[7] != '') {
-                    $sub = new \Modules\Category\Entities\Category();
-                    $sub->parent_id = $exist_main_category;
-                    $sub->is_searchable = 1;
-                    $sub->is_active = 1;
-                    $maxPosition = \Modules\Category\Entities\Category::max('position');
-                    $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                    $sub->position = $newPosition;
-                    $slug = slugify($rs[7]);
-                    $sub->slug = $slug;
-                    $sub->save();
-                    $exist_sub_category = $sub->id;
+                if ($rs[7] != '') {
+                    // check if Sub category exist
+                    $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
+                    // Add new Sub Category if not exist
+                    if (!$exist_sub_category && $rs[7] != '') {
+                        $sub = new \Modules\Category\Entities\Category();
+                        $sub->parent_id = $exist_main_category;
+                        $sub->is_searchable = 1;
+                        $sub->is_active = 1;
+                        $maxPosition = \Modules\Category\Entities\Category::max('position');
+                        $newPosition = $maxPosition ? $maxPosition + 1 : 0;
+                        $sub->position = $newPosition;
+                        $slug = slugify($rs[7]);
+                        $sub->slug = $slug;
+                        $sub->save();
+                        $exist_sub_category = $sub->id;
 
-                    //save in translations 
-                    $sub = new \Modules\Category\Entities\CategoryTranslation();
-                    $sub->category_id = $exist_sub_category;
-                    $sub->locale = 'ar';
-                    $sub->name = $rs[7];
-                    $sub->save();
-                } else {
-                    $exist_sub_category = $exist_sub_category->category_id;
-                }
-                if ($exist_sub_category && $rs[7] != '') {
-                    DB::table('product_categories')->insert([
-                        'product_id' => $product->id,
-                        'category_id' => $exist_sub_category
-                    ]);
+                        //save in translations 
+                        $sub = new \Modules\Category\Entities\CategoryTranslation();
+                        $sub->category_id = $exist_sub_category;
+                        $sub->locale = 'ar';
+                        $sub->name = $rs[7];
+                        $sub->save();
+                    } else {
+                        $exist_sub_category = $exist_sub_category->category_id;
+                    }
+                    if ($exist_sub_category && $rs[7] != '') {
+                        DB::table('product_categories')->insert([
+                            'product_id' => $product->id,
+                            'category_id' => $exist_sub_category
+                        ]);
+                    }
                 }
             }
         }
