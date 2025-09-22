@@ -38,6 +38,7 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
+                dd($rs);
                 $in_stock = '1';
                 $qty = null;
                 if ($rs[5] == '') {
