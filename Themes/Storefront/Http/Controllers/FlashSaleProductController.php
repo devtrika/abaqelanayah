@@ -95,6 +95,7 @@ class FlashSaleProductController {
                 }
 
                 $exist_brand = \Modules\Brand\Entities\BrandTranslation::where('locale', 'ar')->where('name', $rs[8])->first();
+                dd($exist_brand);
                 if (!$exist_brand && $rs[8] != '') {
                     
                     $main = new \Modules\Brand\Entities\Brand();
