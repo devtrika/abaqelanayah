@@ -38,7 +38,6 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
-                dd($rs);
                 $in_stock = '1';
                 $qty = null;
                 if ($rs[5] == '') {
@@ -59,9 +58,9 @@ class FlashSaleProductController {
                     $product->in_stock = $in_stock;
                     $product->manage_stock = '1';
                     $product->serialnumber = $rs[0];
-                    $product->sku = $rs[2];
+                    $product->sku = $rs[1];
                     $product->is_active = '1';
-                    $slug = slugify($rs[1]);
+                    $slug = slugify($rs[2]);
                     $product->slug = $slug;
                     $product->save();
                     //for new products Translations
@@ -82,7 +81,7 @@ class FlashSaleProductController {
 
                     $product->manage_stock = '1';
                     $product->serialnumber = $rs[0];
-                    $product->sku = $rs[2];
+                    $product->sku = $rs[1];
                     $product->is_active = '1';
 //                    $slug = slugify($rs[1]);
 //                    $product->slug = $slug;
