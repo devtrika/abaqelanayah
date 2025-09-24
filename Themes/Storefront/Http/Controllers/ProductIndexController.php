@@ -16,9 +16,8 @@ class ProductIndexController {
     }
 
     protected function getProducts($settingPrefix) {
-        dd(1);
         $type = setting("{$settingPrefix}_product_type", 'custom_products');
-        $limit = setting("{$settingPrefix}_products_limit");
+        $limit ='20';// setting("{$settingPrefix}_products_limit");
 
         if ($type === 'category_products') {
             return $this->categoryProducts($settingPrefix);
@@ -31,7 +30,6 @@ class ProductIndexController {
         return Product::forCard()
                         ->when($type === 'latest_products', $this->latestProductsCallback($limit))
                         ->when($type === 'custom_products', $this->customProductsCallback($settingPrefix))
-                        ->take(20)
                         ->get()
                         ->map
                         ->clean();
