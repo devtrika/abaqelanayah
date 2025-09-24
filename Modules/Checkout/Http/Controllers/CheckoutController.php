@@ -110,7 +110,7 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => $order->taxes->amount()
                 ]);
-                $products = (object) [];
+                //$products = (object) [];
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
 
