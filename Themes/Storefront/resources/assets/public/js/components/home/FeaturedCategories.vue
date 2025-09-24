@@ -32,7 +32,7 @@
         class="btn btn-primary"
         :href="`/ar/categories/${activeCategory.slug}/products`"
     >
-        {{ trans('storefront::products.show_more') }}dddddssss
+       المزيد
     </a>
 </div>
         </div>
