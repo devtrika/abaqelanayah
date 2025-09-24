@@ -39582,14 +39582,15 @@ __webpack_require__.r(__webpack_exports__);
 /*!*********************************************************************************************!*\
   !*** ./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue ***!
   \*********************************************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _FeaturedCategories_vue_vue_type_template_id_5b0e2ce3___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FeaturedCategories.vue?vue&type=template&id=5b0e2ce3& */ "./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue?vue&type=template&id=5b0e2ce3&");
 /* harmony import */ var _FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FeaturedCategories.vue?vue&type=script&lang=js& */ "./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -39619,13 +39620,15 @@ component.options.__file = "Themes/Storefront/resources/assets/public/js/compone
 /*!**********************************************************************************************************************!*\
   !*** ./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue?vue&type=script&lang=js& ***!
   \**********************************************************************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FeaturedCategories.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_FeaturedCategories_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
 
 /***/ }),
 
@@ -44427,120 +44430,10 @@ __webpack_require__.r(__webpack_exports__);
 /*!******************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue?vue&type=script&lang=js& ***!
   \******************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
+/*! no static exports found */
+/***/ (function(module, exports) {
 
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ProductCard_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../ProductCard.vue */ "./Themes/Storefront/resources/assets/public/js/components/ProductCard.vue");
-/* harmony import */ var _mixins_DynamicTabsMixin__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../mixins/DynamicTabsMixin */ "./Themes/Storefront/resources/assets/public/js/mixins/DynamicTabsMixin.js");
-/* harmony import */ var _functions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../functions */ "./Themes/Storefront/resources/assets/public/js/functions.js");
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    ProductCard: _ProductCard_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
-  },
-  mixins: [_mixins_DynamicTabsMixin__WEBPACK_IMPORTED_MODULE_1__["default"]],
-  props: ['data'],
-  methods: {
-    selector: function selector() {
-      return $('.featured-category-products');
-    },
-    slickOptions: function slickOptions() {
-      return {
-        rows: 0,
-        dots: true,
-        arrows: false,
-        infinite: true,
-        slidesToShow: 6,
-        slidesToScroll: 6,
-        rtl: window.FleetCart.rtl,
-        prevArrow: Object(_functions__WEBPACK_IMPORTED_MODULE_2__["slickPrevArrow"])(),
-        nextArrow: Object(_functions__WEBPACK_IMPORTED_MODULE_2__["slickNextArrow"])(),
-        responsive: [{
-          breakpoint: 1761,
-          settings: {
-            slidesToShow: 5,
-            slidesToScroll: 5
-          }
-        }, {
-          breakpoint: 1301,
-          settings: {
-            slidesToShow: 4,
-            slidesToScroll: 4
-          }
-        }, {
-          breakpoint: 1051,
-          settings: {
-            slidesToShow: 3,
-            slidesToScroll: 3
-          }
-        }, {
-          breakpoint: 992,
-          settings: {
-            slidesToShow: 4,
-            slidesToScroll: 4
-          }
-        }, {
-          breakpoint: 881,
-          settings: {
-            slidesToShow: 3,
-            slidesToScroll: 3
-          }
-        }, {
-          breakpoint: 641,
-          settings: {
-            slidesToShow: 2,
-            slidesToScroll: 2
-          }
-        }]
-      };
-    }
-  }
-});
+throw new Error("Module build failed (from ./node_modules/babel-loader/lib/index.js):\nSyntaxError: /Users/trika/Desktop/Tasawk/tabspens.com/Themes/Storefront/resources/assets/public/js/components/home/FeaturedCategories.vue: Unexpected token, expected \";\" (69:21)\n\n\u001b[0m \u001b[90m 67 | \u001b[39m          }\u001b[33m;\u001b[39m\u001b[0m\n\u001b[0m \u001b[90m 68 | \u001b[39m      methods\u001b[33m:\u001b[39m {\u001b[0m\n\u001b[0m\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 69 | \u001b[39m          selector() {\u001b[0m\n\u001b[0m \u001b[90m    | \u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[0m\n\u001b[0m \u001b[90m 70 | \u001b[39m              \u001b[36mreturn\u001b[39m $(\u001b[32m'.featured-category-products'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m\n\u001b[0m \u001b[90m 71 | \u001b[39m          }\u001b[33m,\u001b[39m\u001b[0m\n\u001b[0m \u001b[90m 72 | \u001b[39m\u001b[0m\n    at Parser._raise (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:754:17)\n    at Parser.raiseWithData (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:747:17)\n    at Parser.raise (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:741:17)\n    at Parser.unexpected (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:8844:16)\n    at Parser.semicolon (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:8826:40)\n    at Parser.parseExpressionStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11726:10)\n    at Parser.parseStatementContent (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11327:19)\n    at Parser.parseStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11193:17)\n    at Parser.parseBlockOrModuleBlockBody (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11768:25)\n    at Parser.parseBlockBody (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11754:10)\n    at Parser.parseBlock (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11738:10)\n    at Parser.parseStatementContent (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11269:21)\n    at Parser.parseStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11193:17)\n    at Parser.parseLabeledStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11718:22)\n    at Parser.parseStatementContent (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11325:19)\n    at Parser.parseStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11193:17)\n    at Parser.parseBlockOrModuleBlockBody (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11768:25)\n    at Parser.parseBlockBody (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11754:10)\n    at Parser.parseBlock (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11738:10)\n    at Parser.parseFunctionBody (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10745:24)\n    at Parser.parseFunctionBodyAndFinish (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10728:10)\n    at Parser.parseMethod (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10690:10)\n    at Parser.parseObjectMethod (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10606:19)\n    at Parser.parseObjPropValue (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10648:23)\n    at Parser.parseObjectMember (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10572:10)\n    at Parser.parseObj (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10485:25)\n    at Parser.parseExprAtom (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:10092:28)\n    at Parser.parseExprSubscripts (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:9693:23)\n    at Parser.parseMaybeUnary (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:9673:21)\n    at Parser.parseExprOps (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:9543:23)\n    at Parser.parseMaybeConditional (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:9516:23)\n    at Parser.parseMaybeAssign (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:9471:21)\n    at Parser.parseExportDefaultExpression (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:12395:24)\n    at Parser.parseExport (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:12297:31)\n    at Parser.parseStatementContent (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11297:27)\n    at Parser.parseStatement (/Users/trika/Desktop/Tasawk/tabspens.com/node_modules/@babel/parser/lib/index.js:11193:17)");
 
 /***/ }),
 
@@ -47373,7 +47266,29 @@ var render = function() {
             })
           }),
           1
-        )
+        ),
+        _vm._v(" "),
+        _vm.activeCategory
+          ? _c("div", { staticClass: "featured-category-show-more" }, [
+              _c(
+                "a",
+                {
+                  staticClass: "btn btn-primary",
+                  attrs: {
+                    href:
+                      "/ar/categories/" + _vm.activeCategory.slug + "/products"
+                  }
+                },
+                [
+                  _vm._v(
+                    "\n        " +
+                      _vm._s(_vm.trans("storefront::products.show_more")) +
+                      "\n    "
+                  )
+                ]
+              )
+            ])
+          : _vm._e()
       ]),
       _vm._v(" "),
       _vm._l(_vm.data.categories, function(category, index) {
