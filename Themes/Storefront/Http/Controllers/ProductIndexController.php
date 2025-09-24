@@ -20,7 +20,6 @@ class ProductIndexController {
         $limit = setting("{$settingPrefix}_products_limit");
 
         if ($type === 'category_products') {
-            dd(1);
             // return $this->categoryProducts($settingPrefix);
             return Category::findOrNew(setting("{$settingPrefix}_category_id"))
                             ->products()
@@ -30,10 +29,8 @@ class ProductIndexController {
         }
 
         if ($type === 'recently_viewed_products') {
-              dd(2);
             return $this->recentlyViewedProducts($limit);
         }
-  dd(3);
         return Product::forCard()
                         ->when($type === 'latest_products', $this->latestProductsCallback($limit))
                         ->when($type === 'custom_products', $this->customProductsCallback($settingPrefix))
