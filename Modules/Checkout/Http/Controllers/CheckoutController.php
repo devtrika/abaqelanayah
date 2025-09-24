@@ -104,7 +104,7 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
-                $orderTax = \Modules\Order\Entities\OrderTax::where('order_id',$order->id)->first();
+                $orderTax = $order->taxes->select('amount');
                 dd($totalTax);
                 array_push($products, (object) [
 //                            "ProductId" => null,
