@@ -16,6 +16,7 @@ class ProductIndexController {
     }
 
     protected function getProducts($settingPrefix) {
+        dd(1);
         $type = setting("{$settingPrefix}_product_type", 'custom_products');
         $limit = setting("{$settingPrefix}_products_limit");
 
