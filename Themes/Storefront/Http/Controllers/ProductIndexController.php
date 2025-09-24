@@ -32,7 +32,7 @@ class ProductIndexController
         return Product::forCard()
             ->when($type === 'latest_products', $this->latestProductsCallback($limit))
             ->when($type === 'custom_products', $this->customProductsCallback($settingPrefix))
-            ->get()
+            ->get(20)
             ->map
             ->clean();
     }
