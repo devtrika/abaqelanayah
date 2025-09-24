@@ -104,7 +104,8 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
-                dd($order->taxes[0]->order_tax);
+                $totalTax = $order->taxes->sum(fn($tax) => $tax->pivot->amount);
+                dd($totalTax);
                 array_push($products, (object) [
 //                            "ProductId" => null,
                             "ItemName" => trans('tax::taxes.taxes'),
