@@ -82,35 +82,35 @@ class CheckoutController extends Controller {
             $order->save();
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
-//                $products = [];
-//                foreach ($orderprds as $prd) {
-//                    array_push($products, (object) [
-////                                "ProductId" => null,
-//                                "ItemName" => $prd->product->name,
-//                                "Quantity" => $prd->qty,
-//                                "UnitPrice" => $prd->unit_price->amount()
-//                    ]);
-//                }
-//
-//                array_push($products, (object) [
-////                            "ProductId" => null,
-//                            "ItemName" => $order->shipping_method,
-//                            "Quantity" => 1,
-//                            "UnitPrice" => $order->shipping_cost->amount()
-//                ]);
-//                array_push($products, (object) [
-////                            "ProductId" => null,
-//                            "ItemName" => trans('coupon::coupons.coupon'),
-//                            "Quantity" => 1,
-//                            "UnitPrice" => '-' . $order->discount->amount()
-//                ]);
-//                dd($order);
-//                array_push($products, (object) [
-////                            "ProductId" => null,
-//                            "ItemName" => trans('tax::taxes.taxes'),
-//                            "Quantity" => 1,
-//                            "UnitPrice" => $order->tax[0]->amount()
-//                ]);
+                $products = [];
+                foreach ($orderprds as $prd) {
+                    array_push($products, (object) [
+//                                "ProductId" => null,
+                                "ItemName" => $prd->product->name,
+                                "Quantity" => $prd->qty,
+                                "UnitPrice" => $prd->unit_price->amount()
+                    ]);
+                }
+
+                array_push($products, (object) [
+//                            "ProductId" => null,
+                            "ItemName" => $order->shipping_method,
+                            "Quantity" => 1,
+                            "UnitPrice" => $order->shipping_cost->amount()
+                ]);
+                array_push($products, (object) [
+//                            "ProductId" => null,
+                            "ItemName" => trans('coupon::coupons.coupon'),
+                            "Quantity" => 1,
+                            "UnitPrice" => '-' . $order->discount->amount()
+                ]);
+                dd($order->taxes);
+                array_push($products, (object) [
+//                            "ProductId" => null,
+                            "ItemName" => trans('tax::taxes.taxes'),
+                            "Quantity" => 1,
+                            "UnitPrice" => $order->tax[0]->amount()
+                ]);
                 $products = (object) [];
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
@@ -159,7 +159,7 @@ class CheckoutController extends Controller {
 
                 curl_close($curl);
                 return response()->json([
-                            'redirectUrl' => $json//['Data']['InvoiceURL'],
+                            'redirectUrl' => $json['Data']['InvoiceURL'],
                 ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
