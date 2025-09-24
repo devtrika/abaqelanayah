@@ -1,4 +1,5 @@
 <ul class="list-inline browse-categories">
+    <?php dd($categories); ?>
     @foreach ($categories as $category)
         <li :class="{ active: queryParams.category === '{{ $category->slug }}' }">
             <a
