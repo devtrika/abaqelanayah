@@ -76,7 +76,7 @@ class ProductShowPageComposer
                 $breadcrumb .= $this->getCategoryBreadCrumb($category->items);
             }
         }
-dd($breadcrumb);
+
         return $breadcrumb;
     }
 }
