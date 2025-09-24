@@ -26,15 +26,6 @@
             <div class="tab-content featured-category-products">
                 <ProductCard v-for="product in products" :key="product.id" :product="product"/>
             </div>
-
-<div class="featured-category-show-more" v-if="activeCategory">
-    <a
-        class="btn btn-primary"
-        :href="`/ar/categories/${activeCategory.slug}/products`"
-    >
-       المزيد
-    </a>
-</div>
         </div>
 
         <dynamic-tab
@@ -61,11 +52,7 @@
         ],
 
         props: ['data'],
-  data() {
-            return {
-                activeCategory: null,
-            }
-},
+
         methods: {
             selector() {
                 return $('.featured-category-products');
@@ -127,14 +114,6 @@
                         },
                     ],
                 };
-            },
-
-            // ✨ هنا ضيف change
-            change(tab) {
-                this.activeCategory = this.data.categories.find(
-                    (cat) => cat.name === tab.label
-                );
-                this.$emit('change', tab);
             },
         },
     };
