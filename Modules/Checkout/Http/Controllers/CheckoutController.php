@@ -108,7 +108,7 @@ class CheckoutController extends Controller {
 //                            "ProductId" => null,
                             "ItemName" => trans('tax::taxes.taxes'),
                             "Quantity" => 1,
-                            "UnitPrice" => $order->taxes->amount()
+                            "UnitPrice" => $order->tax[0]->amount()
                 ]);
                 //$products = (object) [];
                 $username = setting('knet_user');
