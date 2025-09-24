@@ -9,7 +9,7 @@
 /Themes/Storefront/node_modules
 /public/hot
 /public/storage
-
+/vendor
 /.idea
 /.vagrant
 Homestead.json
