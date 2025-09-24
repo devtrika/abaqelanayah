@@ -104,7 +104,7 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
-
+                $products = (object) [];
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
 
@@ -152,7 +152,7 @@ class CheckoutController extends Controller {
 
                 curl_close($curl);
                 return response()->json([
-                            'redirectUrl' => $json//['Data']['InvoiceURL'],
+                            'redirectUrl' => $json['Data']['InvoiceURL'],
                 ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
