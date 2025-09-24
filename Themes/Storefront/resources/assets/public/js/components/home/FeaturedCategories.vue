@@ -64,7 +64,7 @@
   data() {
             return {
                 activeCategory: null,
-            };
+            },
         methods: {
             selector() {
                 return $('.featured-category-products');
