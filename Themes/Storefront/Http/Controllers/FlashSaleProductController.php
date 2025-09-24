@@ -71,7 +71,7 @@ class FlashSaleProductController {
                     $product->slug = $slug;
                     $product->save();
                     //for new products Translations
-                    if( $rs[2 != '') {
+                    if( $rs[2] != '') {
                         $producttrans = new \Modules\Product\Entities\ProductTranslation();
                         $producttrans->product_id = $product->id;
                         $producttrans->name = $rs[2];
@@ -102,7 +102,7 @@ class FlashSaleProductController {
 //                    $slug = slugify($rs[1]);
 //                    $product->slug = $slug;
                     $product->save();
-                    if( $rs[2 != '') {
+                    if( $rs[2] != '') {
                         $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
                         $producttrans->name = $rs[2];
                         $producttrans->description = $rs[2];
