@@ -14,5 +14,5 @@
             @endif
         </li>
     @endforeach
-      <?php dd($categories); ?>
+      <?php dd($categories->toArray()); ?>
 </ul>
