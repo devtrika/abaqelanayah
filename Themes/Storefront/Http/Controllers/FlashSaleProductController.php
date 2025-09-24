@@ -38,60 +38,77 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
-                $in_stock = '1';
+                $in_stock = null;
                 $qty = null;
-                if ($rs[5] == '') {
-                    $in_stock = $rs[5] == 0 ? '0' : '1';
-                } else {
+                if ($rs[5] != '') {
                     $qty = $rs[5];
+                    $in_stock = $rs[5] == 0 ? '0' : '1';
                 }
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
                     //for new products
                     $product = new \Modules\Product\Entities\Product();
-                    $product->price = $rs[3];
-                    $product->special_price = $rs[4];
-                    $product->selling_price = $rs[4];
+                    if ($rs[3] != '') {
+                        $product->price = $rs[3];
+                    }
+                    if ($rs[4] != '') {
+                        $product->special_price = $rs[4];
+                        $product->selling_price = $rs[4];
+                    }
                     if ($qty) {
                         $product->qty = $qty;
                     }
-                    $product->in_stock = $in_stock;
+                    if ($in_stock) {
+                        $product->in_stock = $in_stock;
+                    }
                     $product->manage_stock = '1';
-                    $product->serialnumber = $rs[0];
-                    $product->sku = $rs[1];
+                    if ($rs[0] != '')
+                        $product->serialnumber = $rs[0];
+                    if ($rs[1] != '')
+                        $product->sku = $rs[1];
                     $product->is_active = '1';
                     $slug = slugify($rs[2]);
                     $product->slug = $slug;
                     $product->save();
                     //for new products Translations
-                    $producttrans = new \Modules\Product\Entities\ProductTranslation();
-                    $producttrans->product_id = $product->id;
-                    $producttrans->name = $rs[2];
-                    $producttrans->description = $rs[2];
-                    $producttrans->locale = 'ar';
-                    $producttrans->save();
+                    if( $rs[2 != '') {
+                        $producttrans = new \Modules\Product\Entities\ProductTranslation();
+                        $producttrans->product_id = $product->id;
+                        $producttrans->name = $rs[2];
+                        $producttrans->description = $rs[2];
+                        $producttrans->locale = 'ar';
+                        $producttrans->save();
+                    }
                 } else {
-                    $product->price = $rs[3];
-                    $product->special_price = $rs[4];
-                    $product->selling_price = $rs[4];
+                    if ($rs[3] != '') {
+                        $product->price = $rs[3];
+                    }
+                    if ($rs[4] != '') {
+                        $product->special_price = $rs[4];
+                        $product->selling_price = $rs[4];
+                    }
                     if ($qty) {
                         $product->qty = $qty;
                     }
-                    $product->in_stock = $in_stock;
-
+                    if ($in_stock) {
+                        $product->in_stock = $in_stock;
+                    }
                     $product->manage_stock = '1';
-                    $product->serialnumber = $rs[0];
-                    $product->sku = $rs[1];
+                    if ($rs[0] != '')
+                        $product->serialnumber = $rs[0];
+                    if ($rs[1] != '')
+                        $product->sku = $rs[1];
                     $product->is_active = '1';
 //                    $slug = slugify($rs[1]);
 //                    $product->slug = $slug;
                     $product->save();
-
-                    $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
-                    $producttrans->name = $rs[2];
-                    $producttrans->description = $rs[2];
-                    $producttrans->locale = 'ar';
-                    $producttrans->save();
+                    if( $rs[2 != '') {
+                        $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
+                        $producttrans->name = $rs[2];
+                        $producttrans->description = $rs[2];
+                        $producttrans->locale = 'ar';
+                        $producttrans->save();
+                    }
                 }
                 if ($rs[8] != '') {
                     $exist_brand = \Modules\Brand\Entities\BrandTranslation::where('locale', 'ar')->where('name', $rs[8])->first();
