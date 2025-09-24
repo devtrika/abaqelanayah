@@ -14,17 +14,5 @@
         @endif
     </li>
     @endforeach
-    <?php
-    $categories->with('translations')->get();
 
-    $categoriesArray = $categories->map(function ($category) {
-                return [
-            'id' => $category->id,
-            'slug' => $category->slug,
-            'name' => optional($category->translate('ar'))->name, // ترجمة بالعربي
-            'name_en' => optional($category->translate('en'))->name, // ترجمة بالإنجليزي
-                ];
-            })->toArray();
-            dd($categoriesArray);
-    ?>
 </ul>
