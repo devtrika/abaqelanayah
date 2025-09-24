@@ -104,6 +104,12 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
+                array_push($products, (object) [
+//                            "ProductId" => null,
+                            "ItemName" => trans('tax::taxes.taxes'),
+                            "Quantity" => 1,
+                            "UnitPrice" => $order->taxes->amount()
+                ]);
                 $products = (object) [];
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
