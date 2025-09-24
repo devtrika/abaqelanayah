@@ -12,7 +12,7 @@
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
             <?php
-            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
+            $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->orderby('position')->get();
             ?>
             @foreach ($categoriems as $categorym)
             <div class="swiper-slide">
