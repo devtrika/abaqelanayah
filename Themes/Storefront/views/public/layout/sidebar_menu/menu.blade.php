@@ -30,96 +30,96 @@
     @endif
 </ul> -->
 <?php
-$lang = Config::get('app.locale');
-?>
+    $lang = Config::get('app.locale');
+    ?>
 <ul class="list-inline sidebar-menu">
     {{-- @if (is_multilingual())
     <li class="px-3">
-                <select class="form-control custom-select" onchange="location = this.value">
+        <select class="form-control custom-select" onchange="location = this.value">
             @foreach (supported_locales() as $locale => $language)
-            <option value="{{ localized_url($locale) }}" {{ locale() != $locale ? 'selected' : ''                 }}>
-                    {{ $language['name']               }}
-        </opti                on>
-        @endfore                ach
-    </sele            ct>
-    </            li>
-    @endif --            }}
+            <option value="{{ localized_url($locale) }}" {{ locale() != $locale ? 'selected' : '' }}>
+                    {{ $language['name'] }}
+        </option>
+        @endforeach
+    </select>
+    </li>
+    @endif --}}
 
-    @if (is_multilingual        ())
+    @if (is_multilingual())
     <li class=" multi-level">
 
-            @foreach (supported_locales() as $locale => $langua                ge)
+            @foreach (supported_locales() as $locale => $language)
         @if($locale != $lang)    <a  href="{{ localized_url($locale) }}">{{ $language['name'] }}</a>@endif
-            @endforeac  h
+            @endforeach
 
 
-<!--        <ul class="list-inlin                                        e">
-            @foreach (supported_locales() as $locale => $langua                                        ge)
-            <li><a   href="{{ localized_url($locale) }}">{{ $language['name'] }}</a></                                        li>
-            @endfore                                ach
-        </ul>            -->
-    </            li>
-    @endi        f
+<!--        <ul class="list-inline">
+            @foreach (supported_locales() as $locale => $language)
+            <li><a   href="{{ localized_url($locale) }}">{{ $language['name'] }}</a></li>
+            @endforeach
+        </ul>-->
+    </li>
+    @endif
 
 
-                                    <li class="menu-item"><a href="{{ route('home') }}" class="menu-item @if(Request::is('/')||Request::is($lang)||Request::is('home'))active @endif"> {{$lang=='en'  ? 'Home':'الرئيسية'}}</a></l        i>
+                                    <li class="menu-item"><a href="{{ route('home') }}" class="menu-item @if(Request::is('/')||Request::is($lang)||Request::is('home'))active @endif"> {{$lang=='en'  ? 'Home':'الرئيسية'}}</a></li>
 
-                                    <li class="dropdown multi-leve                l">
-                                        <a href="/products" class="menu-ite                        m">
-                                            {{$lang=='en'  ? 'Products':'المنتجات                    '}}
-                                        </   a>
+                                    <li class="dropdown multi-level">
+                                        <a href="/products" class="menu-item">
+                                            {{$lang=='en'  ? 'Products':'المنتجات'}}
+                                        </a>
 
                                         <ul class="list-inline">
-                <?php $categories = Modules\Category\Entities\Category::where('is_active', '1')->whereNull('parent_id')->get() ?>
+                                            <?php $categories = Modules\Category\Entities\Category::where('is_active', '1')->whereNull('parent_id')->get() ?>
 
-                <li><a href="/products">{{ $lang=='en' ? 'All Products' : 'جميع المنتجات' }}</a></li>
+                                            <li><a href="/products">{{ $lang=='en' ? 'All Products' : 'جميع المنتجات' }}</a></li>
 
-                @foreach ($categories as $category)
-                <li><a href="{{ route('categories.products.index', ['category' => $category->slug]) }}">{{ $category->name }}</a></li>
-                @endforeach
-            </ul>
-    </li>
+                                            @foreach ($categories as $category)
+                                            <li><a href="{{ route('categories.products.index', ['category' => $category->slug]) }}">{{ $category->name }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    </li>
 
-    <li class="menu-item"><a href="{{ route('compare.index') }}" class="menu-item @if(Request::is($lang.'/compare')||Request::is($lang.'/compare/*'))active @endif">{{ trans('storefront::layout.compare') }} (<span v-text="compareListCount"></span>)</a></li>
+                                    <li class="menu-item"><a href="{{ route('compare.index') }}" class="menu-item @if(Request::is($lang.'/compare')||Request::is($lang.'/compare/*'))active @endif">{{ trans('storefront::layout.compare') }} (<span v-text="compareListCount"></span>)</a></li>
 
-    <?php $pages = Modules\Page\Entities\Page::where('is_up', '1')->get(); ?>
-    @foreach($pages as $page)
-    <li class="menu-item"><a href="/{{$page['slug']}}" class="menu-item">{{$page->translate($lang)['name']}}</a></li>
-    @endforeach
-    <li class="menu-item"><a href="{{ route('contact.create') }}" class="menu-item  @if(Request::is($lang.'/contact')||Request::is($lang.'/contact/*'))active @endif">{{ trans('storefront::contact.contact') }} </a></li>
+                                    <?php $pages = Modules\Page\Entities\Page::where('is_up', '1')->get(); ?>
+                                    @foreach($pages as $page)
+                                    <li class="menu-item"><a href="/{{$page['slug']}}" class="menu-item">{{$page->translate($lang)['name']}}</a></li>
+                                    @endforeach
+                                    <li class="menu-item"><a href="{{ route('contact.create') }}" class="menu-item  @if(Request::is($lang.'/contact')||Request::is($lang.'/contact/*'))active @endif">{{ trans('storefront::contact.contact') }} </a></li>
 
-    @auth
-    {{-- <li class="menu-item">
+                                @auth
+                                {{-- <li class="menu-item">
                             <a href="{{ route('account.dashboard.index') }}" class="menu-item d-flex align-items-center border-left">
-    <span class="las la-user h4 m-0 mr-1"></span>
-    <span>
-        {{ trans('storefront::layout.account') }}
-    </span>
-</a>
-</li> --}}
+<span class="las la-user h4 m-0 mr-1"></span>
+                                                <span>
+                                                    {{ trans('storefront::layout.account') }}
+                                                </span>
+                                            </a>
+                                        </li> --}}
 
-<li class="dropdown multi-level">
-    <a href="#" class="menu-item">
-        <span class="menu-item-icon">
-            <i class="las la-user h4 m-0"></i>
-        </span>
-        {{ trans('storefront::layout.account') }}
-    </a>
+                                        <li class="dropdown multi-level">
+                                            <a href="#" class="menu-item">
+                                                <span class="menu-item-icon">
+                                                    <i class="las la-user h4 m-0"></i>
+                                                </span>
+                                                {{ trans('storefront::layout.account') }}
+                                            </a>
 
-    <ul class="list-inline">
-        <li><a href="{{ route('account.dashboard.index') }}">{{ trans('storefront::account.pages.my_profile') }}</a></li>
-        <li><a href="{{ route('account.orders.index') }}">{{ trans('storefront::account.pages.my_orders') }}</a></li>
-        <li><a href="{{ route('account.wishlist.index') }}">{{ trans('storefront::account.pages.my_wishlist') }} (<span v-text="wishlistCount"></span>)</a></li>
-        <li><a href="{{ route('logout') }}">{{ trans('storefront::account.pages.logout') }}</a></li>
-    </ul>
-</li>
+                                            <ul class="list-inline">
+                                                <li><a href="{{ route('account.dashboard.index') }}">{{ trans('storefront::account.pages.my_profile') }}</a></li>
+                                                <li><a href="{{ route('account.orders.index') }}">{{ trans('storefront::account.pages.my_orders') }}</a></li>
+                                                <li><a href="{{ route('account.wishlist.index') }}">{{ trans('storefront::account.pages.my_wishlist') }} (<span v-text="wishlistCount"></span>)</a></li>
+                                                <li><a href="{{ route('logout') }}">{{ trans('storefront::account.pages.logout') }}</a></li>
+                                            </ul>
+                                        </li>
 
-@else
-<li class="menu-item">
-    <a href="{{ route('login') }}" class="menu-item d-flex align-items-center">
-        <span class="las la-user h4 m-0 mr-1"></span>
-        <span>{{ trans('storefront::layout.login') }}</span>
-    </a>
-</li>
-@endauth
+                                        @else
+                                        <li class="menu-item">
+                                            <a href="{{ route('login') }}" class="menu-item d-flex align-items-center">
+                                                <span class="las la-user h4 m-0 mr-1"></span>
+                                                <span>{{ trans('storefront::layout.login') }}</span>
+                                            </a>
+                                        </li>
+                                        @endauth
 </ul>
