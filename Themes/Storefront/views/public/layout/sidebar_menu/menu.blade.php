@@ -63,15 +63,7 @@
 
 
                                     <li class="menu-item"><a href="{{ route('home') }}" class="menu-item @if(Request::is('/')||Request::is($lang)||Request::is('home'))active @endif"> {{$lang=='en'  ? 'Home':'الرئيسية'}}</a></li>
-<li class="more-categories">
-            <a href="{{ route('categories.index') }}" class="menu-item">
-                <span class="menu-item-icon">
-                    <i class="las la-plus-square"></i>
-                </span>
 
-                {{ trans('storefront::layout.all_categories') }}
-            </a>
-        </li>
                                     <li class="dropdown multi-level">
                                         <a href="/products" class="menu-item">
                                             {{$lang=='en'  ? 'Products':'المنتجات'}}
