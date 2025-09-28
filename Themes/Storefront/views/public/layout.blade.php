@@ -13,11 +13,7 @@
             @endif
         </title>
         <!-- Google Tag Manager -->
-        <script>(function(w, d, s, l, i){w[l] = w[l] || []; w[l].push({'gtm.start':
-                    new Date().getTime(), event:'gtm.js'}); var f = d.getElementsByTagName(s)[0],
-                    j = d.createElement(s), dl = l != 'dataLayer'?'&l=' + l:''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-            })(window, document, 'script', 'dataLayer', 'GTM-KL5LWDM');</script>
+       
         <!-- End Google Tag Manager -->
         @stack('meta')
 
@@ -108,18 +104,7 @@
         --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
         --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};"
         >
-
-
-        <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL5LWDM"
-                          height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-        <!-- End Google Tag Manager (noscript) -->
-        {{-- <div class="alert top-alert alert-dismissible fade show position-static m-0 px-3 py-2 text-light text-center border-0 rounded-0" role="alert">
-        <a href="#" class="text-light col">COVID-19 UPDATES <small><i class="las la-angle-right rotate-180"></i></small></a>
-            <a type="button" class="ml-auto" data-dismiss="alert">
-            <i class="las la-times-circle h4 m-0"></i>
-            </a>
-        </div> --}}
+      
 
             <div class="wrapper d-flex flex-column justify-content-between" id="app">
                 <!--@include('public.layout.top_nav')--> 
