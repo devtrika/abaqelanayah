@@ -94,6 +94,9 @@
     .featured-category-name{
         font-size: 12px !important;
     }
+    .swiper-slide p{
+           font-size: 12px !important;  
+    }
     </style>
     </head>
 
