@@ -7,7 +7,11 @@
 
 @includeUnless(is_null($slider), 'public.home.sections.slider')
 
-
+<style>
+    .featured-category-name{
+        font-size: 12px;
+    }
+    </style>
 <div class="categories-section">
     <div class="swiper categories-slider">
         <div class="swiper-wrapper">
