@@ -126,10 +126,7 @@
 
         props: ['product', 'wishListView', 'is_bundle'],
         created() {
-            console.log('is Bundle', this.is_bundle)
-            console.log("test..........");
-            console.log(this.product);
-            console.log(this.wishListView);
+            
         },
     };
 </script>
