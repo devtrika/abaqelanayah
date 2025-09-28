@@ -92,7 +92,7 @@
 
 <style>
     .featured-category-name{
-        font-size: 12px;
+        font-size: 12px !important;
     }
     </style>
     </head>
