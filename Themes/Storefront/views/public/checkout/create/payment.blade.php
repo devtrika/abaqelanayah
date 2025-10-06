@@ -12,10 +12,10 @@
                                value="knet"  id="knet"  checked="checked"  >
                         <label for="knet">  
                             @if($lang != 'en')
-                          (Apple Pay)  الدفع عن طريق بطاقة الائتمان
+                         الدفع عن طريق بطاقة الائتمان وابل باي
                             @else
                            
-                        Pay by credit card (Apple Pay)
+                        Pay by credit card Or Apple Pay
 
                         @endif
                         </label>
