@@ -12,16 +12,16 @@
                                value="knet"  id="knet"  checked="checked"  >
                         <label for="knet">  
                             @if($lang != 'en')
-                            الدفع عن طريق بطاقة الائتمان
+                          (Apple Pay)  الدفع عن طريق بطاقة الائتمان
                             @else
                            
-                        Pay by credit card
+                        Pay by credit card (Apple Pay)
 
                         @endif
                         </label>
                     </div>
 
-                    <p>(KNET,VISA/MASTER,Sadad,Benefit,Debit Cards UAE,Qatar Debit Cards)</p>
+                    <p>(Apple Pay ,VISA/MASTER,Sadad,Benefit,Debit Cards UAE,Qatar Debit Cards)</p>
                @endif
 <!--               <div class="form-group radio">
                         <input type="radio" 
