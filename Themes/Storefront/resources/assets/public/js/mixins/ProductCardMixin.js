@@ -44,11 +44,11 @@ export default {
 
     methods: {
         syncWishlist() {
-            if(this.isAuthUser) {
+//            if(this.isAuthUser) {
                 store.syncWishlist(this.product.id);
-            } else {
-                $("#sign-in-alert-modal").modal("show");
-            }
+//            } else {
+//                $("#sign-in-alert-modal").modal("show");
+//            }
         },
 
         syncCompareList() {
@@ -56,7 +56,7 @@ export default {
         },
 
         addToCart() {
-            if(this.isAuthUser) {
+//            if(this.isAuthUser) {
                 this.addingToCart = true;
 
                 $.ajax({
@@ -73,9 +73,9 @@ export default {
                 }).always(() => {
                     this.addingToCart = false;
                 });
-            } else {
-                $("#sign-in-alert-modal").modal("show");
-            }
+//            } else {
+//                $("#sign-in-alert-modal").modal("show");
+//            }
         },
     },
 };

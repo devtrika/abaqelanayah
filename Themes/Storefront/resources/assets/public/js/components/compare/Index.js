@@ -82,15 +82,16 @@ export default {
         },
 
         syncWishlist(product) {
-            if(this.isAuthUser) {
+            
+//            if(this.isAuthUser) {
                 store.syncWishlist(product.id);
-            } else {
-                $("#sign-in-alert-modal").modal("show");
-            }
+//            } else {
+//                $("#sign-in-alert-modal").modal("show");
+//            }
         },
 
         addToCart(product) {
-            if(this.isAuthUser) {
+//            if(this.isAuthUser) {
                 if (product.options_count !== 0) {
                     return window.location.href = this.productUrl(product);
                 }
@@ -105,9 +106,9 @@ export default {
                 }).catch((xhr) => {
                     this.$notify(xhr.responseJSON.message);
                 });
-            } else {
-                $("#sign-in-alert-modal").modal("show");
-            }
+//            } else {
+//                $("#sign-in-alert-modal").modal("show");
+//            }
         },
 
         fetchRelatedProducts() {

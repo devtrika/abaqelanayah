@@ -112,14 +112,15 @@ $(document).ready(function () {
     }
 
     $(".buy-bundle-btn").on("click", function() {
-        isAuthUser ? AddToCart($(this).data("id")) : $("#sign-in-alert-modal").modal("show");
+        AddToCart($(this).data("id"))
+//        isAuthUser ? AddToCart($(this).data("id")) : $("#sign-in-alert-modal").modal("show");
     });
 
     $(".know-more-link").on("click", function(e) {
-        if(!isAuthUser) {
-            e.preventDefault();
-            $("#sign-in-alert-modal").modal("show");
-        }
+//        if(!isAuthUser) {
+//            e.preventDefault();
+//            $("#sign-in-alert-modal").modal("show");
+//        }
     });
 
     /*------------------------------------

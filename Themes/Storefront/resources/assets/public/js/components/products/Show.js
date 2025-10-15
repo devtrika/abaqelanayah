@@ -212,7 +212,7 @@ export default {
         },
 
         addToCart() {
-            if(this.isAuthUser) {
+//            if(this.isAuthUser) {
                 this.addingToCart = true;
 
                 $.ajax({
@@ -231,9 +231,9 @@ export default {
                 }).always(() => {
                     this.addingToCart = false;
                 });
-            } else {
-                $("#sign-in-alert-modal").modal("show");
-            }
+//            } else {
+//                $("#sign-in-alert-modal").modal("show");
+//            }
         },
     },
 };
