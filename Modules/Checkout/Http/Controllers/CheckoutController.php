@@ -126,9 +126,9 @@ class CheckoutController extends Controller {
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
                 $phone = $request->customer_phone ?? '12345678';
-                $products = (object) [];
+
                 $post_string = json_encode([
-                    "InvoiceValue" => $order->total->amount(),
+                    "InvoiceValue" =>  round($order->total->amount(), 4),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
