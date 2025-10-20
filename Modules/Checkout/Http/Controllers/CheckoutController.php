@@ -126,7 +126,7 @@ class CheckoutController extends Controller {
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
                 $phone = $request->customer_phone ?? '12345678';
-
+return response()->json([$order->total->amount(),$products]);
                 $post_string = json_encode([
                     "InvoiceValue" => $order->total->amount(),
                     "CustomerName" => $name,
@@ -160,7 +160,9 @@ class CheckoutController extends Controller {
                 $json = json_decode($response, true);
 
                 curl_close($curl);
-                return response()->json($json);
+                return response()->json([
+                            'redirectUrl' => $json['Data']['InvoiceURL'],
+                ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
 
