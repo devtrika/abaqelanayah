@@ -118,6 +118,7 @@ class CheckoutController extends Controller {
                                 "Quantity" => 1,
                                 "UnitPrice" => $totalTax
                     ]);
+                     $total = $total + $totalTax;
                 }
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
