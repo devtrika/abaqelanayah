@@ -112,7 +112,7 @@ $(document).ready(function () {
     }
 
     $(".buy-bundle-btn").on("click", function() {
-        AddToCart($(this).data("id"))
+        AddToCart($(this).data("id"));
 //        isAuthUser ? AddToCart($(this).data("id")) : $("#sign-in-alert-modal").modal("show");
     });
 
