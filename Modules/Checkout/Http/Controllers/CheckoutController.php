@@ -120,7 +120,7 @@ class CheckoutController extends Controller {
 //                            "ProductId" => null,
                                 "ItemName" => 'سعر الاوردر',
                                 "Quantity" => 1,
-                                "UnitPrice" => $order->total->amount()
+                                "UnitPrice" => round($order->total->amount(), 2)
                     ]);
            
                 $username = setting('knet_user');
@@ -137,7 +137,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" =>  $order->total->amount(),
+                    "InvoiceValue" =>  round($order->total->amount(), 2),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
