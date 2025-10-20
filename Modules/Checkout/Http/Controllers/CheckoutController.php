@@ -83,46 +83,36 @@ class CheckoutController extends Controller {
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
-//                foreach ($orderprds as $prd) {
-//                    array_push($products, (object) [
-////                                "ProductId" => null,
-//                                "ItemName" => $prd->product->name,
-//                                "Quantity" => $prd->qty,
-//                                "UnitPrice" => $prd->unit_price->amount()
-//                    ]);
-//                }
-//
-//                array_push($products, (object) [
-////                            "ProductId" => null,
-//                            "ItemName" => $order->shipping_method,
-//                            "Quantity" => 1,
-//                            "UnitPrice" => $order->shipping_cost->amount()
-//                ]);
-//                array_push($products, (object) [
-////                            "ProductId" => null,
-//                            "ItemName" => trans('coupon::coupons.coupon'),
-//                            "Quantity" => 1,
-//                            "UnitPrice" => '-' . $order->discount->amount()
-//                ]);
-//                if (count($order->taxes) > 0) {
-//                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
-//
-//                    array_push($products, (object) [
-////                            "ProductId" => null,
-//                                "ItemName" => trans('tax::taxes.taxes'),
-//                                "Quantity" => 1,
-//                                "UnitPrice" => $totalTax
-//                    ]);
-//                }
-               
+                foreach ($orderprds as $prd) {
+                    array_push($products, (object) [
+                                "ItemName" => $prd->product->name,
+                                "Quantity" => $prd->qty,
+                                "UnitPrice" => round($prd->unit_price->amount(), 2)
+                    ]);
+                }
+
+                array_push($products, (object) [
+                            "ItemName" => $order->shipping_method,
+                            "Quantity" => 1,
+                            "UnitPrice" => round($order->shipping_cost->amount(), 2)
+                ]);
+
+                array_push($products, (object) [
+                            "ItemName" => trans('coupon::coupons.coupon'),
+                            "Quantity" => 1,
+                            "UnitPrice" => round(-1 * $order->discount->amount(), 2) // سالب بصيغة رقم
+                ]);
+
+                if (count($order->taxes) > 0) {
+                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
 
                     array_push($products, (object) [
-//                            "ProductId" => null,
-                                "ItemName" => 'سعر الاوردر',
+                                "ItemName" => trans('tax::taxes.taxes'),
                                 "Quantity" => 1,
-                                "UnitPrice" => round($order->total->amount(), 2)
+                                "UnitPrice" => round($totalTax, 2)
                     ]);
-           
+                }
+
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
 
@@ -137,7 +127,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" =>  round($order->total->amount(), 2),
+                    "InvoiceValue" => round($order->total->amount(), 2),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
@@ -170,7 +160,7 @@ class CheckoutController extends Controller {
 
                 curl_close($curl);
                 return response()->json([
-                            $products,$order->total->amount(),$json
+                            $products, $order->total->amount(), $json
                 ]);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'],
