@@ -83,6 +83,7 @@ class CheckoutController extends Controller {
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
+                $total = 0;
                 foreach ($orderprds as $prd) {
                     array_push($products, (object) [
 //                                "ProductId" => null,
@@ -90,6 +91,7 @@ class CheckoutController extends Controller {
                                 "Quantity" => $prd->qty,
                                 "UnitPrice" => $prd->unit_price->amount()
                     ]);
+                    $total = $total + $prd->unit_price->amount();
                 }
 
                 array_push($products, (object) [
@@ -98,12 +100,15 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => $order->shipping_cost->amount()
                 ]);
+                $total = $total + $order->shipping_cost->amount();
                 array_push($products, (object) [
 //                            "ProductId" => null,
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
                             "UnitPrice" => '-' . $order->discount->amount()
                 ]);
+                $total = $total - $order->discount->amount();
+                
                 if (count($order->taxes) > 0) {
                     $totalTax = $order->taxes[0]->order_tax->amount->amount();
 
@@ -126,9 +131,9 @@ class CheckoutController extends Controller {
 
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
                 $phone = $request->customer_phone ?? '12345678';
-return response()->json([$order->total->amount(),$products]);
+
                 $post_string = json_encode([
-                    "InvoiceValue" => $order->total->amount(),
+                    "InvoiceValue" => $total,
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
