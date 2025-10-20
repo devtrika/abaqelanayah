@@ -30,17 +30,6 @@
 
         <div class="col-md-9">
             <div class="form-group floating-input mt-3">
-                  @if(Auth::check())
-                  <input
-                    type="text"
-                    name="customer_phone"
-                    v-model="form.customer_phone"
-                    id="phone"
-                    class="form-control"
-                    maxlength="10"
-                    value="{{Auth::user()->phone}}"
-                    >
-                  @else
                 <input
                     type="text"
                     name="customer_phone"
@@ -49,7 +38,6 @@
                     class="form-control"
                     maxlength="10"
                     >
-                @endif
 
                 @if(Auth::check())
                 <input type="hidden" name="" ref="phone" value="{{Auth::user()->phone}}">
