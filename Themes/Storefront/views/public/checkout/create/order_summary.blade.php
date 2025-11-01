@@ -10,7 +10,7 @@
                         <span class="d-block">Qty: <span class="product-quantity" v-text="cartItem.qty"></span></span>
                     </label>
 
-                    <span class="price-amount" v-html="cartItem.unitPrice.inCurrentCurrency.formatted"></span>
+                    <span class="price-amount" v-html="discountedPrice(cartItem.unitPrice.inCurrentCurrency.formatted)"></span>
                 </li>
             </ul>
         </div>
