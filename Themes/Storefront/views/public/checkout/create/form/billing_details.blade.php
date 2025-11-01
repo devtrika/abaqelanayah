@@ -120,7 +120,7 @@
             </div>
         </div>
 
-        <div class="col-md-9">
+<!--        <div class="col-md-9">
             <div class="form-group floating-input">
                 <input
                     type="text"
@@ -143,7 +143,7 @@
                     >
                 </span>
             </div>
-        </div>
+        </div>-->
 
     </div>
 </div>

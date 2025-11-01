@@ -32,7 +32,7 @@ class StoreOrderRequest extends Request {
             'billing.first_name' => 'required',
             'billing.last_name' => 'required',
             'billing.address_1' => 'required',
-            'billing.floor' => 'required',
+//            'billing.floor' => 'required',
 //            'billing.zip' => 'required',
 //            'billing.region' => 'required',
 //            /////////////////////////////////////
@@ -58,7 +58,7 @@ class StoreOrderRequest extends Request {
 //            'shipping.street' => 'required_if:ship_to_a_different_address,1',
 //            'shipping.avenue' => 'required_if:ship_to_a_different_address,1',
 //            'shipping.building' => 'required_if:ship_to_a_different_address,1',
-            'shipping.floor' => 'required_if:ship_to_a_different_address,1',
+//            'shipping.floor' => 'required_if:ship_to_a_different_address,1',
 //            'shipping.flat' => 'required_if:ship_to_a_different_address,1',
             ///////////////////////////////////////
 //            'shipping.zip' => 'required_if:ship_to_a_different_address,1',
