@@ -9,8 +9,11 @@
                         <a :href="productUrl(cartItem.product)" class="product-name" v-text="cartItem.product.name"></a>
                         <span class="d-block">Qty: <span class="product-quantity" v-text="cartItem.qty"></span></span>
                     </label>
+ <span class="price-amount" >
+                          {{ (cartItem.unitPrice.inCurrentCurrency.amount * 0.85).toFixed(2) }}
 
-                    <span class="price-amount" v-html="cartItem.unitPrice.inCurrentCurrency.formatted"></span>
+                    </span>
+                    <!--<span class="price-amount" v-html="cartItem.unitPrice.inCurrentCurrency.formatted"></span>-->
                 </li>
             </ul>
         </div>
