@@ -18,15 +18,12 @@
 
                 <li v-for="tax in cart.taxes">
                     <label v-text="tax.name"></label>
- <span class="price-amount" >
-                          {{ (cartItem.unitPrice.inCurrentCurrency.amount * 0.85).toFixed(2) }}
 
-                    </span>
-<!--                    <span
+                    <span
                         class="price-amount"
                         v-html="tax.amount.inCurrentCurrency.formatted"
                     >
-                    </span>-->
+                    </span>
                 </li>
 
                 <li v-if="hasCoupon" v-cloak>
