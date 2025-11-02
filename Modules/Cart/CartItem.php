@@ -31,8 +31,7 @@ class CartItem implements JsonSerializable {
     }
 
     public function optionsPrice() {
-        return Money::inDefaultCurrency(20);
-        return Money::inDefaultCurrency($this->calculateOptionsPrice()*0.85);
+        return Money::inDefaultCurrency($this->calculateOptionsPrice());
     }
 
     public function calculateOptionsPrice() {
