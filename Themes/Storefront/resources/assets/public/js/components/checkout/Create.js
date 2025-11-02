@@ -222,7 +222,7 @@ export default {
 //            this.form.billing.street = this.$refs.street.value;
 //            this.form.billing.avenue = this.$refs.avenue.value;
 //            this.form.billing.building = this.$refs.building.value;
-            this.form.billing.floor = this.$refs.floor.value;
+     //       this.form.billing.floor = this.$refs.floor.value;
 //            this.form.billing.flat = this.$refs.flat.value;
             //////////////////////////
 
@@ -461,7 +461,7 @@ export default {
 //                            street: this.form.billing.street,
 //                            avenue: this.form.billing.avenue,
 //                            building: this.form.billing.building,
-                            floor: this.form.billing.floor
+                       //     floor: this.form.billing.floor
 //                            flat: this.form.billing.flat,
 
                         },
