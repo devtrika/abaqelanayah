@@ -26,6 +26,8 @@ class CartItem implements JsonSerializable {
         return $this->product->selling_price->add($this->optionsPrice());
     }
 
+
+
     public function total() {
         return $this->unitPrice()->multiply($this->qty);
     }
@@ -44,10 +46,10 @@ class CartItem implements JsonSerializable {
         return $values->sum(function ($value) {
 
                     if ($value->price_type === 'fixed') {
-                        return $value->price->amount();
+                        return $value->price->amount() * 0.85;
                     }
 
-                    return ($value->price / 100) * $this->product->special_price->amount();
+                    return ($value->price* 0.85 / 100) * $this->product->special_price->amount()* 0.85;
                 });
     }
 
