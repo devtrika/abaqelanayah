@@ -26,8 +26,6 @@ class CartItem implements JsonSerializable {
         return $this->product->selling_price->add($this->optionsPrice());
     }
 
-
-
     public function total() {
         return $this->unitPrice()->multiply($this->qty);
     }
