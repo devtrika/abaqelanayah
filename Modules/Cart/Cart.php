@@ -250,9 +250,9 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
     }
 
     public function taxes() {
-//        if (!$this->hasTax()) {
-//            return new Collection;
-//        }
+        if (!$this->hasTax()) {
+            return new Collection;
+        }
 
         $taxConditions = $this->getConditionsByType('tax');
         $taxRates = TaxRate::whereIn('id', $this->getTaxRateIds($taxConditions))->get();
