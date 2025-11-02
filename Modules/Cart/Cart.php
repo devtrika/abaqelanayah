@@ -343,7 +343,7 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
             'coupon' => $this->coupon(),
             'taxes' => $this->taxes(),
             'total' => $this->total(),
-            'istax'=>$this->getConditionsByType('tax')->isNotEmpty()
+            'istax'=>$this->getConditionsByType('tax')
         ];
     }
 
