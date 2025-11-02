@@ -11,7 +11,7 @@
                     </label>
 
                     <span class="price-amount" v-html="cartItem.unitPrice.inCurrentCurrency.formatted"></span>
-                      <span class="price-amount" v-html="cartItem.unitPrice.amount"></span>
+                      <span class="price-amount" v-html="cartItem.unitPrice.amount * 0.85"></span>
                 </li>
             </ul>
         </div>
