@@ -288,10 +288,7 @@ export default {
                 this.$set(this.form.billing, 'state', '');
             });
         },
-  discountedPrice(originalPrice) {
-      // خصم 15%
-      return originalPrice * 0.85;
-    },
+
         changeShippingCountry(country) {
             this.$set(this.form.shipping, 'country', country);
 
