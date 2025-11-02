@@ -73,7 +73,7 @@ class CartItem implements JsonSerializable {
             'qty' => $this->qty,
             'product' => $this->product->clean(),
             'options' => $this->options->keyBy('position'),
-            'unitPrice' => $this->unitPrice(),
+            'unitPrice' => $this->unitPrice()  * 0.85,
             'total' => $this->total(),
         ];
     }
