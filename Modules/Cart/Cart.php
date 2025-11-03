@@ -322,7 +322,7 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
     }
 
     public function gettaxvalue() {
-        return Money::inDefaultCurrency($this->subTotal() . amount() - $this->subTotalwithout() . amount());
+        return Money::inDefaultCurrency($this->subTotal()->amount() - $this->subTotalwithout()->amount());
     }
 
     private function optionsPrice() {
