@@ -6,11 +6,8 @@
             <span
                 class="price-amount2"
                 >
-                <?php 
-                $total = $order->sub_total->amount() * .85;
-                dd($total,$order);
-                ?>
-                {{ $total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                
+                {{ $subtotalwithout.inCurrentCurrency.formatted }}
 
             </span>
         </li>
