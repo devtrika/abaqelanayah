@@ -8,6 +8,7 @@
                 >
                 <?php 
                 $total = $order->sub_total->amount() * .85;
+                dd($total,$order);
                 ?>
                 {{ $total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
