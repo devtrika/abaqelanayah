@@ -492,6 +492,40 @@
                                                     float: right;"
                                         >
                                             <tbody>
+                                                      <?php
+
+                                    use Modules\Support\Money;
+
+$subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
+                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+                                    ?>
+                                                <tr>
+                                                    <td style="font-family: 'Open Sans', sans-serif;
+                                                        font-size: 17px;
+                                                        font-weight: 400;
+                                                        padding: 5px 0;"
+                                                        >المبلغ بدون ضريبة القيمة المضافة</td>
+                                                    <td style="font-family: 'Open Sans', sans-serif;
+                                                        font-size: 17px;
+                                                        font-weight: 400;
+                                                        padding: 5px 0;
+                                                        float: left;"
+                                                        >
+                                                        {{ $subtotalwithout->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-family: 'Open Sans', sans-serif;
+                                                        font-size: 17px;
+                                                        font-weight: 400;
+                                                        padding: 5px 0;"
+                                                        >ضريبة القيمة المضافة</td>
+
+                                                    <td >
+                                                        {{ $taxvalue->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+
+                                                    </td>
+                                                </tr>
                                                 <tr>
                                                     <td style="font-family: 'Open Sans', sans-serif;
                                                             font-size: 17px;
@@ -554,7 +588,7 @@
                                                     </tr>
                                                 @endif
 
-                                                @foreach ($order->taxes as $tax)
+<!--                                                @foreach ($order->taxes as $tax)
                                                     <tr>
                                                         <td style="font-family: 'Open Sans', sans-serif;
                                                                 font-size: 17px;
@@ -573,7 +607,7 @@
                                                             {{ $tax->order_tax->amount->convert($order->currency, $order->currency_rate)->format($order->currency) }}
                                                         </td>
                                                     </tr>
-                                                @endforeach
+                                                @endforeach-->
 
                                                 <tr style="border-top: 1px solid #e9e9e9;">
                                                     <td style="font-family: 'Open Sans', sans-serif;
