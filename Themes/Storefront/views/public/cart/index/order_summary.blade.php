@@ -16,7 +16,7 @@
                     </span>
                 </li>
 
-                <li v-for="tax in cart.taxes">
+<!--                <li v-for="tax in cart.taxes">
                     <label v-text="tax.name"></label>
 
                     <span
@@ -24,7 +24,7 @@
                         v-html="tax.amount.inCurrentCurrency.formatted"
                     >
                     </span>
-                </li>
+                </li>-->
 
                 <li v-if="hasCoupon" v-cloak>
                     <label>
