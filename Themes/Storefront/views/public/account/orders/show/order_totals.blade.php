@@ -7,7 +7,7 @@
                 class="price-amount2"
                 >
                 <?php 
-                $total = $order->sub_total * .85;
+                $total = $order->sub_total->amount() * .85;
                 ?>
                 {{ $total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
