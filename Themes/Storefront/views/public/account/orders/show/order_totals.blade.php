@@ -7,7 +7,7 @@
                 class="price-amount2"
                 >
                 
-                {{ $subtotalwithout.inCurrentCurrency.formatted }}
+                {{ $subtotalwithout->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
             </span>
         </li>
