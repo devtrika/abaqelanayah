@@ -17,8 +17,6 @@
                     <br>
                     @endif
 
-                    {{$order->billing_floor}}
-                    <br>
                     {{ $order->billing_country_name }}
                 </span>
             </div>
@@ -39,8 +37,6 @@
                     <br>
                     @endif
 
-                    {{$order->shipping_floor}}
-                    <br>
                     {{ $order->shipping_country_name }}
                 </span>
             </div>

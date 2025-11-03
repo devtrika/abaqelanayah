@@ -86,16 +86,7 @@
                                     <span>{{ $order->shipping_full_name }}</span>
                                     <span>{{ $order->shipping_address_1 }}</span>
                                     <span>{{ $order->shipping_address_2 }}</span>
-                                    <span> 
-                                        {{ \Modules\Page\Entities\City::where('id',$order->shipping_city)->first()['name'] }},
-                                        {{  \Modules\Page\Entities\Region::where('id',$order->shipping_region)->first()['name']}},
-                                        {{$order->shipping_block}},
-                                        {{$order->shipping_street}},
-                                        {{$order->shipping_avenue}},
-                                        {{$order->shipping_building}},
-                                        {{$order->shipping_floor}},
-                                        {{$order->shipping_flat}}
-                                    </span>
+                                 
                                     <span>{{ $order->shipping_country_name }}</span>
                                 </div>
                             </div>
@@ -107,14 +98,7 @@
                                     <span>{{ $order->billing_full_name }}</span>
                                     <span>{{ $order->billing_address_1 }}</span>
                                     <span>{{ $order->billing_address_2 }}</span>
-                                    <span> {{ \Modules\Page\Entities\City::where('id',$order->billing_city)->first()['name'] }},
-                                        {{  \Modules\Page\Entities\Region::where('id',$order->billing_region)->first()['name']}},
-                                        {{$order->billing_block}},
-                                        {{$order->billing_street}},
-                                        {{$order->billing_avenue}},
-                                        {{$order->billing_building}},
-                                        {{$order->billing_floor}},
-                                        {{$order->billing_flat}}</span>
+                                   
                                     <span>{{ $order->billing_country_name }}</span>
                                 </div>
                             </div>
