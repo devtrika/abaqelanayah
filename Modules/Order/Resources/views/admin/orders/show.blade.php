@@ -11,7 +11,13 @@
 <div class="order-wrapper">
     @include('order::admin.orders.partials.order_and_account_information')
     @include('order::admin.orders.partials.address_information')
-    <?php $status = \Modules\Brand\Entities\Status::where('prod_id', $order['id'])->orderby('id', 'DESC')->get(); ?>
+    <?php 
+    use Modules\Support\Money;
+
+    $status = \Modules\Brand\Entities\Status::where('prod_id', $order['id'])->orderby('id', 'DESC')->get();
+     $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
+        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+    ?>
     @if(count($status)>0)
     <table class="table">
         <thead>
