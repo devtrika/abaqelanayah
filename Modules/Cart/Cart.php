@@ -315,7 +315,7 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
         return Money::inDefaultCurrency($this->getSubTotal())
                         ->add($this->optionsPrice());
     }
- public function subTotals() {
+ public function subTotalwithout() {
         return Money::inDefaultCurrency($this->getSubTotal()*.85)
                         ->add($this->optionsPrice()*.85);
     }
@@ -341,7 +341,7 @@ class Cart extends DarryldecodeCart implements JsonSerializable {
             'items' => $this->items(),
             'quantity' => $this->quantity(),
             'availableShippingMethods' => $this->availableShippingMethods(),
-            'subTotal' => $this->subTotal(),
+            'subTotalwithout' => $this->subTotalwithout(),
             'subTotal' => $this->subTotal(),
             'shippingCost' => $this->shippingMethod(),
             'coupon' => $this->coupon(),
