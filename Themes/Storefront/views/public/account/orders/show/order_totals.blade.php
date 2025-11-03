@@ -6,7 +6,10 @@
             <span
                 class="price-amount2"
                 >
-                {{ $order->sub_total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                <?php 
+                $total = $order->sub_total * .85;
+                ?>
+                {{ $total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
             </span>
         </li>
