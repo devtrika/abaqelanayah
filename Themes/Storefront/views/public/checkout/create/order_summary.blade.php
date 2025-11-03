@@ -22,7 +22,7 @@
 
                     <span
                         class="price-amount"
-                        v-html="cart.subTotalwithout.inCurrentCurrency.formatted"
+                        v-html="cart.subTotal.inCurrentCurrency.formatted"
                     >
                     </span>
                 </li>
