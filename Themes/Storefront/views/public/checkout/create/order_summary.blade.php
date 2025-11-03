@@ -17,13 +17,13 @@
 
         <div class="order-summary-middle pt-3" :class="{ loading: loadingOrderSummary }">
             <ul class="list-inline order-summary-list">
-                 <li>
+                <li>
                     <label>المبلغ بدون ضريبة القيمة المضافة</label>
 
                     <span
                         class="price-amount2"
                         v-html="cart.subTotalwithout.inCurrentCurrency.formatted"
-                    >
+                        >
                     </span>
                 </li>
                 <li>
@@ -31,8 +31,8 @@
 
                     <span
                         class="price-amount3"
-                        v-html="cart.subTotal.amount - cart.subTotalwithout.amount"
-                    >
+                        v-html="cart.gettaxvalue.inCurrentCurrency.formatted"
+                        >
                     </span>
                 </li>
                 <li>
@@ -41,7 +41,7 @@
                     <span
                         class="price-amount"
                         v-html="cart.subTotal.inCurrentCurrency.formatted"
-                    >
+                        >
                     </span>
                 </li>
 
@@ -51,7 +51,7 @@
                     <span
                         class="price-amount"
                         v-html="tax.amount.inCurrentCurrency.formatted"
-                    >
+                        >
                     </span>
                 </li>
 
@@ -70,7 +70,7 @@
                     <span
                         class="price-amount"
                         v-html="'-' + cart.coupon.value.inCurrentCurrency.formatted"
-                    >
+                        >
                     </span>
                 </li>
             </ul>
@@ -87,14 +87,14 @@
                             :value="shippingMethod.name"
                             :id="shippingMethod.name"
                             @change="updateShippingMethod(shippingMethod)"
-                        >
+                            >
 
                         <label :for="shippingMethod.name" v-text="shippingMethod.label"></label>
 
                         <span
                             class="price-amount"
                             v-html="shippingMethod.cost.inCurrentCurrency.formatted"
-                        >
+                            >
                         </span>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
                 :disabled="! form.terms_and_conditions || ! hasShippingMethod"
                 v-else
                 v-cloak
-            >
+                >
                 {{ trans('storefront::checkout.place_order') }}
             </button>
         </div>
