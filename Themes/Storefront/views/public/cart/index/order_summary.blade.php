@@ -15,7 +15,7 @@
                     >
                     </span>
                 </li>
-
+nnnnnnn
                 <li v-for="tax in cart.taxes">
                     <label v-text="tax.name"></label>
 
