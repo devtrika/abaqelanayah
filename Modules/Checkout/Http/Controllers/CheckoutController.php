@@ -103,15 +103,15 @@ class CheckoutController extends Controller {
                             "UnitPrice" => round(-1 * $order->discount->amount(), 2) // سالب بصيغة رقم
                 ]);
 
-                if (count($order->taxes) > 0) {
-                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
-
-                    array_push($products, (object) [
-                                "ItemName" => trans('tax::taxes.taxes'),
-                                "Quantity" => 1,
-                                "UnitPrice" => round($totalTax, 2)
-                    ]);
-                }
+//                if (count($order->taxes) > 0) {
+//                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
+//
+//                    array_push($products, (object) [
+//                                "ItemName" => trans('tax::taxes.taxes'),
+//                                "Quantity" => 1,
+//                                "UnitPrice" => round($totalTax, 2)
+//                    ]);
+//                }
 
                 $username = setting('knet_user');
                 $password = setting('knet_pass');
