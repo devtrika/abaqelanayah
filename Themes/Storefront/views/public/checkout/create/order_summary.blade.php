@@ -21,8 +21,17 @@
                     <label>المبلغ بدون ضريبة القيمة المضافة</label>
 
                     <span
-                        class="price-amount"
+                        class="price-amount2"
                         v-html="cart.subTotalwithout.inCurrentCurrency.formatted"
+                    >
+                    </span>
+                </li>
+                <li>
+                    <label>ضريبة القيمة المضافة</label>
+
+                    <span
+                        class="price-amount3"
+                        v-html="cart.subTotal.amount - cart.subTotalwithout.amount"
                     >
                     </span>
                 </li>
