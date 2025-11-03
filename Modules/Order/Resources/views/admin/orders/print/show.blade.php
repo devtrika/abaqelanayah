@@ -87,14 +87,14 @@
                                     <span>{{ $order->shipping_address_1 }}</span>
                                     <span>{{ $order->shipping_address_2 }}</span>
                                     <span> 
-                                      {{ \Modules\Page\Entities\City::where('id',$order->shipping_city)->first()['name'] }},
-                    {{  \Modules\Page\Entities\Region::where('id',$order->shipping_region)->first()['name']}},
-                    {{$order->shipping_block}},
-                    {{$order->shipping_street}},
-                    {{$order->shipping_avenue}},
-                    {{$order->shipping_building}},
-                    {{$order->shipping_floor}},
-                    {{$order->shipping_flat}}
+                                        {{ \Modules\Page\Entities\City::where('id',$order->shipping_city)->first()['name'] }},
+                                        {{  \Modules\Page\Entities\Region::where('id',$order->shipping_region)->first()['name']}},
+                                        {{$order->shipping_block}},
+                                        {{$order->shipping_street}},
+                                        {{$order->shipping_avenue}},
+                                        {{$order->shipping_building}},
+                                        {{$order->shipping_floor}},
+                                        {{$order->shipping_flat}}
                                     </span>
                                     <span>{{ $order->shipping_country_name }}</span>
                                 </div>
@@ -108,13 +108,13 @@
                                     <span>{{ $order->billing_address_1 }}</span>
                                     <span>{{ $order->billing_address_2 }}</span>
                                     <span> {{ \Modules\Page\Entities\City::where('id',$order->billing_city)->first()['name'] }},
-                    {{  \Modules\Page\Entities\Region::where('id',$order->billing_region)->first()['name']}},
-                    {{$order->billing_block}},
-                    {{$order->billing_street}},
-                    {{$order->billing_avenue}},
-                    {{$order->billing_building}},
-                    {{$order->billing_floor}},
-                    {{$order->billing_flat}}</span>
+                                        {{  \Modules\Page\Entities\Region::where('id',$order->billing_region)->first()['name']}},
+                                        {{$order->billing_block}},
+                                        {{$order->billing_street}},
+                                        {{$order->billing_avenue}},
+                                        {{$order->billing_building}},
+                                        {{$order->billing_floor}},
+                                        {{$order->billing_flat}}</span>
                                     <span>{{ $order->billing_country_name }}</span>
                                 </div>
                             </div>
@@ -135,41 +135,41 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($order->products as $product)
-                                            <tr>
-                                                <td>
-                                                    <span>{{ $product->name }}</span>
+                                        <tr>
+                                            <td>
+                                                <span>{{ $product->name }}</span>
 
-                                                    @if ($product->hasAnyOption())
-                                                        <div class="option">
-                                                            @foreach ($product->options as $option)
-                                                                <span>
-                                                                    {{ $option->name }}:
+                                                @if ($product->hasAnyOption())
+                                                <div class="option">
+                                                    @foreach ($product->options as $option)
+                                                    <span>
+                                                        {{ $option->name }}:
 
-                                                                    <span>
-                                                                        @if ($option->option->isFieldType())
-                                                                            {{ $option->value }}
-                                                                        @else
-                                                                            {{ $option->values->implode('label', ', ') }}
-                                                                        @endif
-                                                                    </span>
-                                                                </span>
-                                                            @endforeach
-                                                        </div>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    <label class="visible-xs">{{ trans('order::print.unit_price') }}:</label>
-                                                    <span>{{ $product->unit_price->convert($order->currency, $order->currency_rate)->convert($order->currency, $order->currency_rate)->format($order->currency) }}</span>
-                                                </td>
-                                                <td>
-                                                    <label class="visible-xs">{{ trans('order::print.quantity') }}:</label>
-                                                    <span>{{ $product->qty }}</span>
-                                                </td>
-                                                <td>
-                                                    <label class="visible-xs">{{ trans('order::print.line_total') }}:</label>
-                                                    <span>{{ $product->line_total->convert($order->currency, $order->currency_rate)->format($order->currency) }}</span>
-                                                </td>
-                                            </tr>
+                                                        <span>
+                                                            @if ($option->option->isFieldType())
+                                                            {{ $option->value }}
+                                                            @else
+                                                            {{ $option->values->implode('label', ', ') }}
+                                                            @endif
+                                                        </span>
+                                                    </span>
+                                                    @endforeach
+                                                </div>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <label class="visible-xs">{{ trans('order::print.unit_price') }}:</label>
+                                                <span>{{ $product->unit_price->convert($order->currency, $order->currency_rate)->convert($order->currency, $order->currency_rate)->format($order->currency) }}</span>
+                                            </td>
+                                            <td>
+                                                <label class="visible-xs">{{ trans('order::print.quantity') }}:</label>
+                                                <span>{{ $product->qty }}</span>
+                                            </td>
+                                            <td>
+                                                <label class="visible-xs">{{ trans('order::print.line_total') }}:</label>
+                                                <span>{{ $product->line_total->convert($order->currency, $order->currency_rate)->format($order->currency) }}</span>
+                                            </td>
+                                        </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
@@ -179,30 +179,51 @@
                         <div class="total pull-right">
                             <table class="table">
                                 <tbody>
+                                    <?php
+
+                                    use Modules\Support\Money;
+
+$subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
+                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+                                    ?>
+                                    <tr>
+                                        <td>المبلغ بدون ضريبة القيمة المضافة</td>
+                                        <td>
+                                            {{ $subtotalwithout->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ضريبة القيمة المضافة</td>
+
+                                        <td >
+                                            {{ $taxvalue->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+
+                                        </td>
+                                    </tr>
                                     <tr>
                                         <td>{{ trans('order::print.subtotal') }}</td>
                                         <td>{{ $order->sub_total->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
                                     </tr>
 
                                     @if ($order->hasShippingMethod())
-                                        <tr>
-                                            <td>{{ $order->shipping_method }}</td>
-                                            <td>{{ $order->shipping_cost->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>{{ $order->shipping_method }}</td>
+                                        <td>{{ $order->shipping_cost->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
+                                    </tr>
                                     @endif
 
                                     @if ($order->hasCoupon())
-                                        <tr>
-                                            <td>{{ trans('order::orders.coupon') }} (<span class="coupon-code">{{ $order->coupon->code }}</span>)</td>
-                                            <td>&#8211;{{ $order->discount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>{{ trans('order::orders.coupon') }} (<span class="coupon-code">{{ $order->coupon->code }}</span>)</td>
+                                        <td>&#8211;{{ $order->discount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
+                                    </tr>
                                     @endif
 
                                     @foreach ($order->taxes as $tax)
-                                        <tr>
-                                            <td>{{ $tax->name }}</td>
-                                            <td class="text-right">{{ $tax->order_tax->amount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>{{ $tax->name }}</td>
+                                        <td class="text-right">{{ $tax->order_tax->amount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
+                                    </tr>
                                     @endforeach
 
                                     <tr>
