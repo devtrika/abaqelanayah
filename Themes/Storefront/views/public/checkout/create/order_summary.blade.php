@@ -17,6 +17,15 @@
 
         <div class="order-summary-middle pt-3" :class="{ loading: loadingOrderSummary }">
             <ul class="list-inline order-summary-list">
+                 <li>
+                    <label>المبلغ بدون ضريبة القيمة المضافة</label>
+
+                    <span
+                        class="price-amount"
+                        v-html="cart.subTotalwithout.inCurrentCurrency.formatted"
+                    >
+                    </span>
+                </li>
                 <li>
                     <label>{{ trans('storefront::cart.subtotal') }}</label>
 
