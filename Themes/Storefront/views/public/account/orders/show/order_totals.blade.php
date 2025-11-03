@@ -17,7 +17,7 @@
             <span
                 class="price-amount3"
                 >
-                {{ $order->sub_total->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                {{ $taxvalue->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
             </span>
         </li>
