@@ -153,14 +153,15 @@ class CheckoutController extends Controller {
                     "Authorization: Bearer $access_token",
                     "Content-Type: application/json"
                 ]);
- return response()->json([
-                            'redirectUrl' =>1
-                ]);
+
                 $response = curl_exec($curl);
 
                 $json = json_decode($response, true);
 
                 curl_close($curl);
+                 return response()->json([
+                            'redirectUrl' =>2
+                ]);
                // $json['Data']['InvoiceURL']
                 return response()->json([
                             'redirectUrl' =>$response
