@@ -159,9 +159,9 @@ class CheckoutController extends Controller {
                 $json = json_decode($response, true);
 
                 curl_close($curl);
-                
+               // $json['Data']['InvoiceURL']
                 return response()->json([
-                            'redirectUrl' => $json['Data']['InvoiceURL'],
+                            'redirectUrl' =>$json
                 ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
