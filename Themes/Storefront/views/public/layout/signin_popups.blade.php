@@ -21,7 +21,7 @@
     </div>
 </div>
 <!-- end sign-in-alert Modal -->
-@if(@auth()->check()
+@if(!auth()->check()
 <!-- signin Modal -->
 <div class="modal fade" id="signin-modal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -92,7 +92,7 @@
 </div>
 <!-- end signin Modal -->
 @endif
-@if(@auth()->check()
+@if(!auth()->check()
 <!-- visitor-signin Modal -->
 <div class="modal fade" id="visitor-signin-modal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
