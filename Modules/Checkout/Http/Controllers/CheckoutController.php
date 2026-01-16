@@ -85,14 +85,14 @@ class CheckoutController extends Controller {
                 $products = [];
                 foreach ($orderprds as $prd) {
                     array_push($products, (object) [
-                                "ItemName" => $prd->product->name,
-                                "Quantity" => $prd->qty,
+                                "ItemName" => $prd->product->name ?? '',
+                                "Quantity" => $prd->qty ?? '',
                                 "UnitPrice" => round($prd->unit_price->amount(), 2)
                     ]);
                 }
 
                 array_push($products, (object) [
-                            "ItemName" => $order->shipping_method,
+                            "ItemName" => $order->shipping_method ?? '',
                             "Quantity" => 1,
                             "UnitPrice" => round($order->shipping_cost->amount(), 2)
                 ]);
@@ -159,12 +159,12 @@ class CheckoutController extends Controller {
                 $json = json_decode($response, true);
 
                 curl_close($curl);
-                 return response()->json([
-                            'redirectUrl' =>$json
-                ]);
-               // $json['Data']['InvoiceURL']
                 return response()->json([
-                            'redirectUrl' =>$response
+                            'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
+                ]);
+                // $json['Data']['InvoiceURL']
+                return response()->json([
+                            'redirectUrl' => $response
                 ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
