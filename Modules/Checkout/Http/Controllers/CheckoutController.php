@@ -142,7 +142,6 @@ class CheckoutController extends Controller {
                     "Language" => "ar",
                     "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
-
                 $curl = curl_init();
 //                https://apitest.myfatoorah.com/v2/SendPayment
                 curl_setopt($curl, CURLOPT_URL, "https://api-sa.myfatoorah.com/v2/SendPayment");
@@ -159,6 +158,9 @@ class CheckoutController extends Controller {
                 $json = json_decode($response, true);
 
                 curl_close($curl);
+                return response()->json([
+                            'redirectUrl' => $post_string
+                ]);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
                 ]);
