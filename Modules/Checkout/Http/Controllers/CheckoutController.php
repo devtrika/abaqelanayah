@@ -126,7 +126,7 @@ class CheckoutController extends Controller {
                 $name = $order->customer_first_name . ' ' . $order->customer_last_name;
                 $phone = $request->customer_phone ?? '12345678';
 
-                $post_string = [
+                $post_string = json_encode([
                     "InvoiceValue" => round($order->total->amount(), 2),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
@@ -141,9 +141,6 @@ class CheckoutController extends Controller {
                     "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
                     "Language" => "ar",
                     "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
-                ];
-                return response()->json([
-                            'redirectUrl' => $post_string
                 ]);
                 $curl = curl_init();
 //                https://apitest.myfatoorah.com/v2/SendPayment
@@ -157,13 +154,14 @@ class CheckoutController extends Controller {
                 ]);
 
                 $response = curl_exec($curl);
-
+                return response()->json([
+                            $response]);
                 $json = json_decode($response, true);
 
                 curl_close($curl);
-                return response()->json([
-                            'redirectUrl' => $post_string
-                ]);
+//                return response()->json([
+//                            'redirectUrl' => $post_string
+//                ]);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
                 ]);
