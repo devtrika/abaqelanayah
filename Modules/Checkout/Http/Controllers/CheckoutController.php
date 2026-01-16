@@ -131,7 +131,7 @@ class CheckoutController extends Controller {
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
-                    "CustomerMobile" => "531904509",
+                    "CustomerMobile" => $phone,
                     "CustomerEmail" => $request->customer_email,
                     "CustomerReference" => (string) $t,
                     "DisplayCurrencyIso" => "SAR",
@@ -152,26 +152,14 @@ class CheckoutController extends Controller {
                     "Authorization: Bearer $access_token",
                     "Content-Type: application/json"
                 ]);
-
                 $response = curl_exec($curl);
-                return response()->json([
-                            $response]);
                 $json = json_decode($response, true);
-
                 curl_close($curl);
-//                return response()->json([
-//                            'redirectUrl' => $post_string
-//                ]);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
                 ]);
-                // $json['Data']['InvoiceURL']
-                return response()->json([
-                            'redirectUrl' => $response
-                ]);
             } catch (Exception $e) {
                 $orderService->delete($order);
-
                 return response()->json([
                             'message' => $e->getMessage(),
                                 ], 403);
