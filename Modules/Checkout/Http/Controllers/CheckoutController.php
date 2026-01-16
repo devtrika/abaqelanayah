@@ -131,7 +131,7 @@ class CheckoutController extends Controller {
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
-                    "CustomerMobile" => $phone,
+                    "CustomerMobile" => "531904509",
                     "CustomerEmail" => $request->customer_email,
                     "CustomerReference" => (string) $t,
                     "DisplayCurrencyIso" => "SAR",
