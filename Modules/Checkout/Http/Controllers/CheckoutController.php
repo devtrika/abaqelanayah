@@ -83,7 +83,11 @@ class CheckoutController extends Controller {
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
+                $totalItemsValue = 0;
+
                 foreach ($orderprds as $prd) {
+                    $totalItemsValue += $prd->unit_price->amount() * $prd->qty;
+
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
@@ -96,13 +100,14 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => $order->shipping_cost->amount()
                 ]);
+                $totalItemsValue += $order->shipping_cost->amount();
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" =>  $order->discount->amount() // سالب بصيغة رقم
+                            "UnitPrice" => $order->discount->amount() // سالب بصيغة رقم
                 ]);
-
+                $totalItemsValue -= $order->discount->amount(); // لو الخصم قيمته سالبة، اطرح
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
 //
@@ -127,20 +132,20 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-//                    "InvoiceValue" => $order->total->amount(),
-//                    "CustomerName" => $name,
-//                    "NotificationOption" => "LNK",
-//                    "CustomerMobileCountryCode" => "966",
-//                    "CustomerMobile" => $phone,
-//                    "CustomerEmail" => $request->customer_email,
-//                    "CustomerReference" => (string) $t,
-//                    "DisplayCurrencyIso" => "SAR",
-//                    "CurrencyIso" => "SAR",
-//                    "InvoiceItems" => $products,
-//                    "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
-//                    "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
-//                    "Language" => "ar",
-//                    "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
+                    "InvoiceValue" => $totalItemsValue,
+                    "CustomerName" => $name,
+                    "NotificationOption" => "LNK",
+                    "CustomerMobileCountryCode" => "966",
+                    "CustomerMobile" => $phone,
+                    "CustomerEmail" => $request->customer_email,
+                    "CustomerReference" => (string) $t,
+                    "DisplayCurrencyIso" => "SAR",
+                    "CurrencyIso" => "SAR",
+                    "InvoiceItems" => $products,
+                    "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
+                    "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
+                    "Language" => "ar",
+                    "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
                 $curl = curl_init();
 //                https://apitest.myfatoorah.com/v2/SendPayment
@@ -154,7 +159,7 @@ class CheckoutController extends Controller {
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json,$order->total->amount(),$products);
+                dd($json, $order->total->amount(), $products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
