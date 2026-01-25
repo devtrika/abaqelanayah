@@ -163,7 +163,7 @@ class CheckoutController extends Controller {
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json, (int) $order->total->amount(), $totalItemsValue, $totalItemsValue, $products);
+                dd($json, $this->formatAmount($order->total->amount()), $totalItemsValue, $totalItemsValue, $products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
