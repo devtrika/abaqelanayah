@@ -127,20 +127,20 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => $order->total->amount(),
-                    "CustomerName" => $name,
-                    "NotificationOption" => "LNK",
-                    "CustomerMobileCountryCode" => "966",
-                    "CustomerMobile" => $phone,
-                    "CustomerEmail" => $request->customer_email,
-                    "CustomerReference" => (string) $t,
-                    "DisplayCurrencyIso" => "SAR",
-                    "CurrencyIso" => "SAR",
-                    "InvoiceItems" => $products,
-                    "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
-                    "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
-                    "Language" => "ar",
-                    "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
+//                    "InvoiceValue" => $order->total->amount(),
+//                    "CustomerName" => $name,
+//                    "NotificationOption" => "LNK",
+//                    "CustomerMobileCountryCode" => "966",
+//                    "CustomerMobile" => $phone,
+//                    "CustomerEmail" => $request->customer_email,
+//                    "CustomerReference" => (string) $t,
+//                    "DisplayCurrencyIso" => "SAR",
+//                    "CurrencyIso" => "SAR",
+//                    "InvoiceItems" => $products,
+//                    "CallBackUrl" => url('knetsuc') . '?order_id=' . $order->id,
+//                    "ErrorUrl" => url('knetfail') . '?order_id=' . $order->id,
+//                    "Language" => "ar",
+//                    "ExpiryDate" => date('Y-m-d\TH:i:s.000\Z', strtotime('+1 day'))
                 ]);
                 $curl = curl_init();
 //                https://apitest.myfatoorah.com/v2/SendPayment
