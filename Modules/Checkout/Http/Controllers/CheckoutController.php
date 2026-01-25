@@ -78,31 +78,37 @@ class CheckoutController extends Controller {
         $order->print = uniqid();
         $order->save();
         if ($request->payment_method == 'knet') {
+            $totalItemsValue = 0;
+$invoiceValue=0;
             $order->deleted_at = '2020-08-17 04:42:47';
             $order->save();
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
-
+                
                 foreach ($orderprds as $prd) {
+                        $totalItemsValue += $prd->unit_price->amount() * $prd->qty;
+
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
-                                "UnitPrice" => (int)round($prd->unit_price->amount() * 100)
+                                "UnitPrice" => $prd->unit_price->amount()
                     ]);
                 }
 
                 array_push($products, (object) [
                             "ItemName" => $order->shipping_method ?? '',
                             "Quantity" => 1,
-                            "UnitPrice" => (int)round($order->shipping_cost->amount() * 100)
+                            "UnitPrice" => $order->shipping_cost->amount()
                 ]);
+$totalItemsValue += $order->shipping_cost->amount();
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" => (int)round($order->discount->amount() * 100) // سالب بصيغة رقم
+                            "UnitPrice" =>  $order->discount->amount() // سالب بصيغة رقم
                 ]);
+$invoiceValue = $totalItemsValue - $order->discount->amount(); // خصم موجب
 
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
@@ -128,7 +134,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => (int) round($order->total->amount() / 100),
+                    "InvoiceValue" => (int)$order->total->amount()*100,
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
@@ -155,7 +161,7 @@ class CheckoutController extends Controller {
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json, (int) round($order->total->amount() / 100), $products);
+                dd($json,(int)$order->total->amount(),$totalItemsValue,$totalItemsValue,$products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
