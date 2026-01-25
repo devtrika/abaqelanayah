@@ -69,8 +69,9 @@ class CheckoutController extends Controller {
      * @return \Illuminate\Http\Response
      */
     function formatAmount($amount) {
-    return round($amount, 2); // تقريبا لاقرب سنت
-}
+        return round($amount, 2); // تقريبا لاقرب سنت
+    }
+
     public function store(StoreOrderRequest $request, CustomerService $customerService, OrderService $orderService) {
         if (auth()->guest() && $request->create_an_account) {
             $customerService->register($request)->login();
@@ -95,7 +96,7 @@ class CheckoutController extends Controller {
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
-                                "UnitPrice" => $prd->unit_price->amount()/15%
+                                "UnitPrice" => $prd->unit_price->amount()
                     ]);
                 }
 
@@ -163,7 +164,7 @@ class CheckoutController extends Controller {
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json, $this->formatAmount($order->total->amount()), $totalItemsValue, $totalItemsValue, $products);
+//                dd($json, $this->formatAmount($order->total->amount()), $totalItemsValue, $totalItemsValue, $products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
