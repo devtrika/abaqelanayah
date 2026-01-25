@@ -68,6 +68,9 @@ class CheckoutController extends Controller {
      * @param \Modules\Checkout\Services\OrderService $orderService
      * @return \Illuminate\Http\Response
      */
+    function formatAmount($amount) {
+    return round($amount, 2); // تقريبا لاقرب سنت
+}
     public function store(StoreOrderRequest $request, CustomerService $customerService, OrderService $orderService) {
         if (auth()->guest() && $request->create_an_account) {
             $customerService->register($request)->login();
@@ -87,7 +90,7 @@ class CheckoutController extends Controller {
                 $products = [];
 
                 foreach ($orderprds as $prd) {
-                    $totalItemsValue += formatAmount($prd->unit_price->amount() * $prd->qty);
+                    $totalItemsValue += $this->formatAmount($prd->unit_price->amount() * $prd->qty);
 
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
@@ -101,14 +104,14 @@ class CheckoutController extends Controller {
                             "Quantity" => 1,
                             "UnitPrice" => $order->shipping_cost->amount()
                 ]);
-                $totalItemsValue += formatAmount($order->shipping_cost->amount());
+                $totalItemsValue += $this->formatAmount($order->shipping_cost->amount());
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
                             "UnitPrice" => $order->discount->amount() // سالب بصيغة رقم
                 ]);
-                $invoiceValue = formatAmount($totalItemsValue - $order->discount->amount()); // خصم موجب
+                $invoiceValue = $this->formatAmount($totalItemsValue - $order->discount->amount()); // خصم موجب
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
 //
@@ -133,7 +136,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => formatAmount($order->total->amount()),
+                    "InvoiceValue" => $this->formatAmount($order->total->amount()),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
