@@ -95,7 +95,7 @@ class CheckoutController extends Controller {
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
-                                "UnitPrice" => $prd->unit_price->amount()
+                                "UnitPrice" => $prd->unit_price->amount()/15%
                     ]);
                 }
 
