@@ -91,7 +91,9 @@ class CheckoutController extends Controller {
                 $products = [];
 
                 foreach ($orderprds as $prd) {
-                    $totalItemsValue += $this->formatAmount($prd->unit_price->amount() * $prd->qty);
+                    $unitPrice = round($prd->unit_price->amount(), 2); // قرب السعر
+
+                    $totalItemsValue += $unitPrice * $prd->qty;
 
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
@@ -99,20 +101,24 @@ class CheckoutController extends Controller {
                                 "UnitPrice" => $prd->unit_price->amount()
                     ]);
                 }
+                $shippingCost = round($order->shipping_cost->amount(), 2);
 
                 array_push($products, (object) [
                             "ItemName" => $order->shipping_method ?? '',
                             "Quantity" => 1,
-                            "UnitPrice" => $order->shipping_cost->amount()
+                            "UnitPrice" => $shippingCost
                 ]);
-                $totalItemsValue += $this->formatAmount($order->shipping_cost->amount());
+                $totalItemsValue += $shippingCost;
+                $discount = round($order->discount->amount(), 2);
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" => $order->discount->amount() // سالب بصيغة رقم
+                            "UnitPrice" => $discount // سالب بصيغة رقم
                 ]);
-                $invoiceValue = $this->formatAmount($totalItemsValue - $order->discount->amount()); // خصم موجب
+                $totalItemsValue -= $discount;
+                $invoiceValue = round($totalItemsValue, 2);
+
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
 //
