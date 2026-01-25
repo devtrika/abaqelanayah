@@ -69,7 +69,7 @@ class CheckoutController extends Controller {
      * @return \Illuminate\Http\Response
      */
     function formatAmount($amount) {
-        return number_format($amount, 2, '.', ''); // تقريبا لاقرب سنت
+        return number_format($amount, 3, '.', ''); // تقريبا لاقرب سنت
     }
 
     public function store(StoreOrderRequest $request, CustomerService $customerService, OrderService $orderService) {
