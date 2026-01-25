@@ -79,15 +79,15 @@ class CheckoutController extends Controller {
         $order->save();
         if ($request->payment_method == 'knet') {
             $totalItemsValue = 0;
-$invoiceValue=0;
+            $invoiceValue = 0;
             $order->deleted_at = '2020-08-17 04:42:47';
             $order->save();
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
-                
+
                 foreach ($orderprds as $prd) {
-                        $totalItemsValue += $prd->unit_price->amount() * $prd->qty;
+                    $totalItemsValue += formatAmount($prd->unit_price->amount() * $prd->qty);
 
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
@@ -101,15 +101,14 @@ $invoiceValue=0;
                             "Quantity" => 1,
                             "UnitPrice" => $order->shipping_cost->amount()
                 ]);
-$totalItemsValue += $order->shipping_cost->amount();
+                $totalItemsValue += formatAmount($order->shipping_cost->amount());
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" =>  $order->discount->amount() // سالب بصيغة رقم
+                            "UnitPrice" => $order->discount->amount() // سالب بصيغة رقم
                 ]);
-$invoiceValue = $totalItemsValue - $order->discount->amount(); // خصم موجب
-
+                $invoiceValue = formatAmount($totalItemsValue - $order->discount->amount()); // خصم موجب
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
 //
@@ -134,7 +133,7 @@ $invoiceValue = $totalItemsValue - $order->discount->amount(); // خصم موج�
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => (int)$order->total->amount()*100,
+                    "InvoiceValue" => (int) $order->total->amount() * 100,
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
@@ -161,7 +160,7 @@ $invoiceValue = $totalItemsValue - $order->discount->amount(); // خصم موج�
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json,(int)$order->total->amount(),$totalItemsValue,$totalItemsValue,$products);
+                dd($json, (int) $order->total->amount(), $totalItemsValue, $totalItemsValue, $products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
