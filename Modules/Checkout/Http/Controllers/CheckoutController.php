@@ -87,20 +87,20 @@ class CheckoutController extends Controller {
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
-                                "UnitPrice" => round($prd->unit_price->amount(), 2)
+                                "UnitPrice" => $prd->unit_price->amount()
                     ]);
                 }
 
                 array_push($products, (object) [
                             "ItemName" => $order->shipping_method ?? '',
                             "Quantity" => 1,
-                            "UnitPrice" => round($order->shipping_cost->amount(), 2)
+                            "UnitPrice" => $order->shipping_cost->amount()
                 ]);
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" => round(-1 * $order->discount->amount(), 2) // سالب بصيغة رقم
+                            "UnitPrice" =>  $order->discount->amount() // سالب بصيغة رقم
                 ]);
 
 //                if (count($order->taxes) > 0) {
