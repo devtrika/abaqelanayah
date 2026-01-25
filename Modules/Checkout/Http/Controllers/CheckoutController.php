@@ -83,25 +83,25 @@ class CheckoutController extends Controller {
             try {
                 $orderprds = \Modules\Order\Entities\OrderProduct::where('order_id', $order->id)->get();
                 $products = [];
-                
+
                 foreach ($orderprds as $prd) {
                     array_push($products, (object) [
                                 "ItemName" => $prd->product->name ?? '',
                                 "Quantity" => $prd->qty ?? '',
-                                "UnitPrice" => $prd->unit_price->amount()
+                                "UnitPrice" => (int)round($prd->unit_price->amount() * 100)
                     ]);
                 }
 
                 array_push($products, (object) [
                             "ItemName" => $order->shipping_method ?? '',
                             "Quantity" => 1,
-                            "UnitPrice" => $order->shipping_cost->amount()
+                            "UnitPrice" => (int)round($order->shipping_cost->amount() * 100)
                 ]);
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
                             "Quantity" => 1,
-                            "UnitPrice" =>  $order->discount->amount() // سالب بصيغة رقم
+                            "UnitPrice" => (int)round($order->discount->amount() * 100) // سالب بصيغة رقم
                 ]);
 
 //                if (count($order->taxes) > 0) {
@@ -128,7 +128,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => (int)$order->total->amount(),
+                    "InvoiceValue" => (int) round($order->total->amount() / 100),
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
@@ -155,7 +155,7 @@ class CheckoutController extends Controller {
                 ]);
                 $response = curl_exec($curl);
                 $json = json_decode($response, true);
-                dd($json,(int)$order->total->amount(),$products);
+                dd($json, (int) round($order->total->amount() / 100), $products);
                 curl_close($curl);
                 return response()->json([
                             'redirectUrl' => $json['Data']['InvoiceURL'] ?? $json
