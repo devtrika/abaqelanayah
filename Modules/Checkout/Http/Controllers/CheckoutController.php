@@ -137,7 +137,7 @@ class CheckoutController extends Controller {
                 $phone = $request->customer_phone ?? '12345678';
 
                 $post_string = json_encode([
-                    "InvoiceValue" => $this->formatAmount($order->total->amount()),
+                    "InvoiceValue" => $invoiceValue,
                     "CustomerName" => $name,
                     "NotificationOption" => "LNK",
                     "CustomerMobileCountryCode" => "966",
