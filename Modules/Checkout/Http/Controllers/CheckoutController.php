@@ -69,7 +69,7 @@ class CheckoutController extends Controller {
      * @return \Illuminate\Http\Response
      */
     function formatAmount($amount) {
-        return round($amount, 2); // تقريبا لاقرب سنت
+        return number_format($amount, 2, '.', ''); // تقريبا لاقرب سنت
     }
 
     public function store(StoreOrderRequest $request, CustomerService $customerService, OrderService $orderService) {
@@ -91,7 +91,7 @@ class CheckoutController extends Controller {
                 $products = [];
 
                 foreach ($orderprds as $prd) {
-                    $unitPrice = round($prd->unit_price->amount(), 2); // قرب السعر
+                    $unitPrice = $this->formatAmount($prd->unit_price->amount()); // قرب السعر
 
                     $totalItemsValue += $unitPrice * $prd->qty;
 
@@ -101,7 +101,7 @@ class CheckoutController extends Controller {
                                 "UnitPrice" => $unitPrice
                     ]);
                 }
-                $shippingCost = round($order->shipping_cost->amount(), 2);
+                $shippingCost = $this->formatAmount($order->shipping_cost->amount());
 
                 array_push($products, (object) [
                             "ItemName" => $order->shipping_method ?? '',
@@ -109,7 +109,7 @@ class CheckoutController extends Controller {
                             "UnitPrice" => $shippingCost
                 ]);
                 $totalItemsValue += $shippingCost;
-                $discount = round($order->discount->amount(), 2);
+                $discount = $this->formatAmount($order->discount->amount());
 
                 array_push($products, (object) [
                             "ItemName" => trans('coupon::coupons.coupon'),
@@ -117,7 +117,7 @@ class CheckoutController extends Controller {
                             "UnitPrice" => $discount // سالب بصيغة رقم
                 ]);
                 $totalItemsValue -= $discount;
-                $invoiceValue = round($totalItemsValue, 2);
+                $invoiceValue = $this->formatAmount($totalItemsValue);
 
 //                if (count($order->taxes) > 0) {
 //                    $totalTax = $order->taxes[0]->order_tax->amount->amount();
@@ -125,7 +125,7 @@ class CheckoutController extends Controller {
 //                    array_push($products, (object) [
 //                                "ItemName" => trans('tax::taxes.taxes'),
 //                                "Quantity" => 1,
-//                                "UnitPrice" => round($totalTax, 2)
+//                                "UnitPrice" => $this->formatAmount($totalTax)
 //                    ]);
 //                }
 
