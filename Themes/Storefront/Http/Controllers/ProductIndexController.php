@@ -24,7 +24,7 @@ class ProductIndexController {
             return Category::findOrNew(setting("{$settingPrefix}_category_id"))
                             ->products()
                             ->forCard()
-                            ->take(20)
+                            ->take(10)
                             ->get();
         }
 
