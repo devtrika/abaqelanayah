@@ -180,7 +180,7 @@ $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
                                         <td>ضريبة القيمة المضافة</td>
 
                                         <td >
-                                            {{ Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15))}}
+                                            {{ Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15))->format($order->currency)}}
 
                                         </td>
                                     </tr>
