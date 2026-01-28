@@ -168,7 +168,7 @@
                                     use Modules\Support\Money;
 
 $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
-                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
                                     ?>
                                     <tr>
                                         <td>المبلغ بدون ضريبة القيمة المضافة</td>
@@ -180,7 +180,7 @@ $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
                                         <td>ضريبة القيمة المضافة</td>
 
                                         <td >
-                                            {{ $taxvalue->convert($order->currency, $order->currency_rate)->format($order->currency) }}
+                                            {{ Money::inDefaultCurrency($order->sub_total->amount() - $subtotalwithout)}}
 
                                         </td>
                                     </tr>

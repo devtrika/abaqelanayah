@@ -41,8 +41,8 @@ class AccountOrderController {
                 with(['products', 'coupon', 'taxes'])
                 ->where('print', $id)
                 ->firstOrFail();
-        $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
-        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+        $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
+        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - $subtotalwithout);
         return view('public.account.orders.mybill', compact('order', 'subtotalwithout', 'taxvalue'));
     }
 }

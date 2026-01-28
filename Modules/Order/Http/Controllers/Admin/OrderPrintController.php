@@ -15,8 +15,8 @@ class OrderPrintController {
      */
     public function show(Order $order) {
         $order->load('products', 'coupon', 'taxes');
-        $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
-        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() * .15);
+        $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
+        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - $subtotalwithout);
         return view('order::admin.orders.print.show', compact('order', 'subtotalwithout', 'taxvalue'));
     }
 }
