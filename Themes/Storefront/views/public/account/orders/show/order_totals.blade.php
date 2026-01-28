@@ -6,7 +6,13 @@
             <span
                 class="price-amount2"
                 >
-                
+                 <?php
+
+    use Modules\Support\Money;
+
+    $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
+    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15) );
+    ?>
                 {{ $subtotalwithout->convert($order->currency, $order->currency_rate)->format($order->currency) }}
 
             </span>
