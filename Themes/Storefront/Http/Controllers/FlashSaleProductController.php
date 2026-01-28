@@ -95,6 +95,9 @@ class FlashSaleProductController {
                         if ($rs[3] != '') {
                             $product->special_price = $rs[3];
                             $product->selling_price = $rs[3];
+                        } else {
+                            $product->special_price = $product->price;
+                            $product->selling_price = $product->price;
                         }
                     }
                     if ($qty) {
