@@ -17,7 +17,7 @@
 
 $status = \Modules\Brand\Entities\Status::where('prod_id', $order['id'])->orderby('id', 'DESC')->get();
     $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
-    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - $subtotalwithout);
+    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15) );
     ?>
     @if(count($status)>0)
     <table class="table">

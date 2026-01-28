@@ -42,7 +42,7 @@ class AccountOrderController {
                 ->where('print', $id)
                 ->firstOrFail();
         $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
-        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - $subtotalwithout);
+        $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15));
         return view('public.account.orders.mybill', compact('order', 'subtotalwithout', 'taxvalue'));
     }
 }

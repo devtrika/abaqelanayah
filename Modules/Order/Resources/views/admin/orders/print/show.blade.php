@@ -86,7 +86,7 @@
                                     <span>{{ $order->shipping_full_name }}</span>
                                     <span>{{ $order->shipping_address_1 }}</span>
                                     <span>{{ $order->shipping_address_2 }}</span>
-                                 
+
                                     <span>{{ $order->shipping_country_name }}</span>
                                 </div>
                             </div>
@@ -98,7 +98,7 @@
                                     <span>{{ $order->billing_full_name }}</span>
                                     <span>{{ $order->billing_address_1 }}</span>
                                     <span>{{ $order->billing_address_2 }}</span>
-                                   
+
                                     <span>{{ $order->billing_country_name }}</span>
                                 </div>
                             </div>
@@ -167,8 +167,8 @@
 
                                     use Modules\Support\Money;
 
-$subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
-                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
+$subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() / 1.15);
+                                    $taxvalue = Money::inDefaultCurrency($order->sub_total->amount() - ($order->sub_total->amount() / 1.15));
                                     ?>
                                     <tr>
                                         <td>المبلغ بدون ضريبة القيمة المضافة</td>
@@ -203,12 +203,12 @@ $subtotalwithout = Money::inDefaultCurrency($order->sub_total->amount() * .85);
                                     </tr>
                                     @endif
 
-<!--                                    @foreach ($order->taxes as $tax)
-                                    <tr>
-                                        <td>{{ $tax->name }}</td>
-                                        <td class="text-right">{{ $tax->order_tax->amount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
-                                    </tr>
-                                    @endforeach-->
+                                    <!--                                    @foreach ($order->taxes as $tax)
+                                                                        <tr>
+                                                                            <td>{{ $tax->name }}</td>
+                                                                            <td class="text-right">{{ $tax->order_tax->amount->convert($order->currency, $order->currency_rate)->format($order->currency) }}</td>
+                                                                        </tr>
+                                                                        @endforeach-->
 
                                     <tr>
                                         <td>{{ trans('order::print.total') }}</td>
