@@ -215,17 +215,17 @@ class FlashSaleProductController {
     }
 
     public function saveproductinmorethancategory($product, $category) {
-        $this->savecategoryforproduct($product->id, $category);
+        $this->savecategoryforproduct($product, $category);
         $parent = \Modules\Category\Entities\Category::where('id', $category)->first();
         if ($parent) {
             if ($parent->parent_id) {
-                $this->savecategoryforproduct($product->id, $parent->parent_id);
+                $this->savecategoryforproduct($product, $parent->parent_id);
                 $moreparent = \Modules\Category\Entities\Category::where('id', $parent->parent_id)->first();
                 if ($moreparent && $moreparent->parent_id) {
-                    $this->savecategoryforproduct($product->id, $moreparent->parent_id);
+                    $this->savecategoryforproduct($product, $moreparent->parent_id);
                     $moremoreparent = \Modules\Category\Entities\Category::where('id', $moreparent->parent_id)->first();
                     if ($moremoreparent && $moremoreparent->parent_id) {
-                        $this->savecategoryforproduct($product->id, $moremoreparent->parent_id);
+                        $this->savecategoryforproduct($product, $moremoreparent->parent_id);
                     }
                 }
             }
