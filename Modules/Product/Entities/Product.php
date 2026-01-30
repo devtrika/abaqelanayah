@@ -555,7 +555,7 @@ class Product extends Model {
      * @return array
      */
     public function toSearchableArray() {
-        dd(1);
+       
         // MySQL Full-Text search handles indexing automatically.
         if (config('scout.driver') === 'mysql') {
             return [];
