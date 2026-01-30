@@ -70,7 +70,7 @@ class FlashSaleProductController {
                     if ($rs[1] != '')
                         $product->sku = $rs[1];
                     $product->is_active = '1';
-                    $slug = slugify($rs[2]);
+                    $slug = 'product-' . mt_rand(100000, 999999);
                     $product->slug = $slug;
                     $product->save();
                     //for new products Translations
@@ -106,8 +106,8 @@ class FlashSaleProductController {
                     if ($rs[1] != '')
                         $product->sku = $rs[1];
                     $product->is_active = '1';
-//                    $slug = slugify($rs[1]);
-//                    $product->slug = $slug;
+                    $slug = 'product-' . mt_rand(100000, 999999);
+                    $product->slug = $slug;
                     $product->save();
                     if ($rs[2] != '') {
                         $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
@@ -123,7 +123,7 @@ class FlashSaleProductController {
 
                         $main = new \Modules\Brand\Entities\Brand();
                         $main->is_active = 1;
-                        $slug = slugify($rs[8]);
+                        $slug = 'brand-' . mt_rand(100000, 999999);
                         $main->slug = $slug;
                         $main->save();
 
@@ -140,41 +140,45 @@ class FlashSaleProductController {
                         $product->save();
                     }
                 }
-                if ($rs[6] != '') {
-                    // check if Main category exist
-                    $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
-                    // Add new Main Category if not exist
-                    if (!$exist_main_category) {
-                        $main = new \Modules\Category\Entities\Category();
-//                    $main->parent_id = 0;
-                        $main->is_searchable = 1;
-                        $main->is_active = 1;
-                        $maxPosition = \Modules\Category\Entities\Category::max('position');
-                        $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                        $main->position = $newPosition;
-                        $slug = slugify($rs[6]);
-                        $main->slug = $slug;
-                        $main->save();
-
-                        $exist_main_category = $main->id;
-
-                        //save in translations 
-                        $main = new \Modules\Category\Entities\CategoryTranslation();
-                        $main->category_id = $exist_main_category;
-                        $main->locale = 'ar';
-                        $main->name = $rs[6];
-                        $main->save();
-                    } else {
-                        $exist_main_category = $exist_main_category->category_id;
+                if ($rs[6] == 'all') {
+                    $allctaegories = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->get();
+                    foreach ($allctaegories as $category) {
+                        $this->savecategoryforproduct($product->id, $category->id);
                     }
-                    if ($exist_main_category && $rs[6] != '') {
-                        DB::table('product_categories')->insert([
-                            'product_id' => $product->id,
-                            'category_id' => $exist_main_category
-                        ]);
+                } else {
+                    if ($rs[6] != '') {
+                        // check if Main category exist
+                        $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
+                        // Add new Main Category if not exist
+                        if (!$exist_main_category) {
+                            $main = new \Modules\Category\Entities\Category();
+//                    $main->parent_id = 0;
+                            $main->is_searchable = 1;
+                            $main->is_active = 1;
+                            $maxPosition = \Modules\Category\Entities\Category::max('position');
+                            $newPosition = $maxPosition ? $maxPosition + 1 : 0;
+                            $main->position = $newPosition;
+                            $slug = 'categories-' . mt_rand(100000, 999999);
+                            $main->slug = $slug;
+                            $main->save();
+
+                            $exist_main_category = $main->id;
+
+                            //save in translations 
+                            $main = new \Modules\Category\Entities\CategoryTranslation();
+                            $main->category_id = $exist_main_category;
+                            $main->locale = 'ar';
+                            $main->name = $rs[6];
+                            $main->save();
+                        } else {
+                            $exist_main_category = $exist_main_category->category_id;
+                        }
+                        if ($exist_main_category && $rs[6] != '') {
+                            $this->saveproductinmorethancategory($product->id, $exist_main_category);
+                        }
                     }
                 }
-                if ($rs[7] != '') {
+                if ($rs[7] != '' && $rs[7] != 'FALSE') {
                     // check if Sub category exist
                     $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
                     // Add new Sub Category if not exist
@@ -186,7 +190,7 @@ class FlashSaleProductController {
                         $maxPosition = \Modules\Category\Entities\Category::max('position');
                         $newPosition = $maxPosition ? $maxPosition + 1 : 0;
                         $sub->position = $newPosition;
-                        $slug = slugify($rs[7]);
+                        $slug = 'categories-' . mt_rand(100000, 999999);
                         $sub->slug = $slug;
                         $sub->save();
                         $exist_sub_category = $sub->id;
@@ -201,16 +205,40 @@ class FlashSaleProductController {
                         $exist_sub_category = $exist_sub_category->category_id;
                     }
                     if ($exist_sub_category && $rs[7] != '') {
-                        DB::table('product_categories')->insert([
-                            'product_id' => $product->id,
-                            'category_id' => $exist_sub_category
-                        ]);
+                        $this->saveproductinmorethancategory($product->id, $exist_sub_category);
                     }
                 }
             }
         }
         session()->put('success', trans('admin::messages.resource_saved'));
         return back()->withSuccess(trans('admin::messages.resource_saved'));
+    }
+
+    public function saveproductinmorethancategory($product, $category) {
+        $this->savecategoryforproduct($product->id, $category);
+        $parent = \Modules\Category\Entities\Category::where('id', $category)->first();
+        if ($parent) {
+            if ($parent->parent_id) {
+                $this->savecategoryforproduct($product->id, $parent->parent_id);
+                $moreparent = \Modules\Category\Entities\Category::where('id', $parent->parent_id)->first();
+                if ($moreparent && $moreparent->parent_id) {
+                    $this->savecategoryforproduct($product->id, $moreparent->parent_id);
+                    $moremoreparent = \Modules\Category\Entities\Category::where('id', $moreparent->parent_id)->first();
+                    if ($moremoreparent && $moremoreparent->parent_id) {
+                        $this->savecategoryforproduct($product->id, $moremoreparent->parent_id);
+                    }
+                }
+            }
+        }
+        return 1;
+    }
+
+    public function savecategoryforproduct($product, $category) {
+        DB::table('product_categories')->insert([
+            'product_id' => $product,
+            'category_id' => $category
+        ]);
+        return 1;
     }
 
     public function submitcreditcode($id, $name) {
