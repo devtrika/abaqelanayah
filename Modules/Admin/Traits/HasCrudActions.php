@@ -25,7 +25,6 @@ trait HasCrudActions {
         }
 
         if ($request->has('table')) {
-             dd(1);
             return $this->getModel()->table($request);
         }
 
