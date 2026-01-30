@@ -61,12 +61,9 @@ class FlashSaleProductController {
                             $product->selling_price = $rs[3];
                         }
                     }
-                    if ($qty) {
-                        $product->qty = $qty;
-                    }
-                    if ($in_stock) {
-                        $product->in_stock = $in_stock;
-                    }
+                    $product->qty = $qty;
+                    $product->in_stock = $in_stock;
+
                     $product->manage_stock = '1';
                     if ($rs[0] != '')
                         $product->serialnumber = $rs[0];
@@ -101,12 +98,8 @@ class FlashSaleProductController {
                             $product->selling_price = $product->price;
                         }
                     }
-                    if ($qty) {
-                        $product->qty = $qty;
-                    }
-                    if ($in_stock) {
-                        $product->in_stock = $in_stock;
-                    }
+                    $product->qty = $qty;
+                    $product->in_stock = $in_stock;
                     $product->manage_stock = '1';
                     if ($rs[0] != '')
                         $product->serialnumber = $rs[0];
