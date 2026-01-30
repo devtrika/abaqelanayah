@@ -16,7 +16,7 @@ class ProductFilter {
 
     public function apply($query) {
         $query = $query->forCard();
- dd(1);
+
         foreach ($this->filters() as $name => $value) {
             if (!is_null($value) && $value) {
                 $this->queryStringFilter->{$name}($query, $value);
@@ -27,6 +27,7 @@ class ProductFilter {
     }
 
     private function filters() {
+         dd(1);
         return array_filter($this->request->query(), function ($filter) {
             return $this->filterExists($filter);
         }, ARRAY_FILTER_USE_KEY);
