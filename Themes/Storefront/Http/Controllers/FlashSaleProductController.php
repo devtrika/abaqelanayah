@@ -38,8 +38,8 @@ class FlashSaleProductController {
             Excel::import($import, $request['importproducts']);
 
             foreach ($import->rows->skip(1) as $rs) {
-                $in_stock = null;
-                $qty = null;
+                $in_stock = '0';
+                $qty = 0;
                 if ($rs[5] !== '') {
                     $qty = max(0, (int) $rs[5]);
                     $in_stock = $qty > 0 ? '1' : '0';
