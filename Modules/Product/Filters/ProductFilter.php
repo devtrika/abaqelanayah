@@ -27,7 +27,6 @@ class ProductFilter {
     }
 
     private function filters() {
-         dd(1);
         return array_filter($this->request->query(), function ($filter) {
             return $this->filterExists($filter);
         }, ARRAY_FILTER_USE_KEY);
