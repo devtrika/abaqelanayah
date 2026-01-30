@@ -138,7 +138,7 @@ class FlashSaleProductController {
                         $product->save();
                     }
                 }
-                if ($rs[6] == 'all') {
+                if ($rs[6] == 'All' || $rs[6] == 'all') {
                     $allctaegories = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->get();
                     foreach ($allctaegories as $category) {
                         $this->savecategoryforproduct($product->id, $category->id);
