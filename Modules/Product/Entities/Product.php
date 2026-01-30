@@ -577,6 +577,6 @@ class Product extends Model {
     }
 
     public function searchColumns() {
-        return ['name'];
+        return ['name','serialnumber','sku'];
     }
 }
