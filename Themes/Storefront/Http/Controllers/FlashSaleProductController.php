@@ -40,10 +40,11 @@ class FlashSaleProductController {
             foreach ($import->rows->skip(1) as $rs) {
                 $in_stock = null;
                 $qty = null;
-                if ($rs[5] != '') {
-                    $qty = $rs[5];
-                    $in_stock = $rs[5] == 0 ? '0' : '1';
+                if ($rs[5] !== '') {
+                    $qty = max(0, (int) $rs[5]);
+                    $in_stock = $qty > 0 ? '1' : '0';
                 }
+
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
                     //for new products
