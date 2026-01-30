@@ -70,8 +70,8 @@ class FlashSaleProductController {
                     if ($rs[1] != '')
                         $product->sku = $rs[1];
                     $product->is_active = '1';
-                    $slug = 'product-' . mt_rand(100000, 999999);
-                    $product->slug = $slug;
+                    $product->slug = 'product-' . $this->returnslug();
+
                     $product->save();
 //for new products Translations
                     if ($rs[2] != '') {
@@ -106,8 +106,7 @@ class FlashSaleProductController {
                     if ($rs[1] != '')
                         $product->sku = $rs[1];
                     $product->is_active = '1';
-                    $slug = 'product-' . mt_rand(100000, 999999);
-                    $product->slug = $slug;
+                    $product->slug = 'product-' . $this->returnslug();
                     $product->save();
                     if ($rs[2] != '') {
                         $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
@@ -123,8 +122,7 @@ class FlashSaleProductController {
 
                         $main = new \Modules\Brand\Entities\Brand();
                         $main->is_active = 1;
-                        $slug = 'brand-' . mt_rand(100000, 999999);
-                        $main->slug = $slug;
+                        $main->slug = 'brand-' . $this->returnslug();
                         $main->save();
 
                         $product->brand_id = $main->id;
@@ -158,8 +156,7 @@ class FlashSaleProductController {
                             $maxPosition = \Modules\Category\Entities\Category::max('position');
                             $newPosition = $maxPosition ? $maxPosition + 1 : 0;
                             $main->position = $newPosition;
-                            $slug = 'categories-' . mt_rand(100000, 999999);
-                            $main->slug = $slug;
+                            $main->slug = 'categories-' . $this->returnslug();
                             $main->save();
 
                             $exist_main_category = $main->id;
@@ -190,8 +187,7 @@ class FlashSaleProductController {
                         $maxPosition = \Modules\Category\Entities\Category::max('position');
                         $newPosition = $maxPosition ? $maxPosition + 1 : 0;
                         $sub->position = $newPosition;
-                        $slug = 'categories-' . mt_rand(100000, 999999);
-                        $sub->slug = $slug;
+                        $sub->slug = 'categories-' . $this->returnslug();
                         $sub->save();
                         $exist_sub_category = $sub->id;
 
@@ -212,6 +208,14 @@ class FlashSaleProductController {
         }
         session()->put('success', trans('admin::messages.resource_saved'));
         return back()->withSuccess(trans('admin::messages.resource_saved'));
+    }
+
+    public function returnslug() {
+        $number = '';
+        for ($i = 0; $i < 25; $i++) {
+            $number .= mt_rand(0, 9);
+        }
+        return $number;
     }
 
     public function saveproductinmorethancategory($product, $category) {
