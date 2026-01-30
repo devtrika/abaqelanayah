@@ -47,7 +47,7 @@ class FlashSaleProductController {
 
                 $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
                 if (!$product) {
-                    //for new products
+//for new products
                     $product = new \Modules\Product\Entities\Product();
                     if ($rs[3] != '') {
                         $product->price = $rs[3];
@@ -73,7 +73,7 @@ class FlashSaleProductController {
                     $slug = 'product-' . mt_rand(100000, 999999);
                     $product->slug = $slug;
                     $product->save();
-                    //for new products Translations
+//for new products Translations
                     if ($rs[2] != '') {
                         $producttrans = new \Modules\Product\Entities\ProductTranslation();
                         $producttrans->product_id = $product->id;
@@ -147,9 +147,9 @@ class FlashSaleProductController {
                     }
                 } else {
                     if ($rs[6] != '') {
-                        // check if Main category exist
+// check if Main category exist
                         $exist_main_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
-                        // Add new Main Category if not exist
+// Add new Main Category if not exist
                         if (!$exist_main_category) {
                             $main = new \Modules\Category\Entities\Category();
 //                    $main->parent_id = 0;
@@ -164,7 +164,7 @@ class FlashSaleProductController {
 
                             $exist_main_category = $main->id;
 
-                            //save in translations 
+//save in translations 
                             $main = new \Modules\Category\Entities\CategoryTranslation();
                             $main->category_id = $exist_main_category;
                             $main->locale = 'ar';
@@ -179,9 +179,9 @@ class FlashSaleProductController {
                     }
                 }
                 if ($rs[7] != '' && $rs[7] != 'FALSE') {
-                    // check if Sub category exist
+// check if Sub category exist
                     $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
-                    // Add new Sub Category if not exist
+// Add new Sub Category if not exist
                     if (!$exist_sub_category && $rs[7] != '') {
                         $sub = new \Modules\Category\Entities\Category();
                         $sub->parent_id = $exist_main_category;
@@ -195,7 +195,7 @@ class FlashSaleProductController {
                         $sub->save();
                         $exist_sub_category = $sub->id;
 
-                        //save in translations 
+//save in translations 
                         $sub = new \Modules\Category\Entities\CategoryTranslation();
                         $sub->category_id = $exist_sub_category;
                         $sub->locale = 'ar';
@@ -234,11 +234,17 @@ class FlashSaleProductController {
     }
 
     public function savecategoryforproduct($product, $category) {
-        DB::table('product_categories')->insert([
-            'product_id' => $product,
-            'category_id' => $category
-        ]);
-        return 1;
+        $exists = DB::table('product_categories')
+                ->where('product_id', $product)
+                ->where('category_id', $category)
+                ->exists();
+
+        if (!$exists) {
+            DB::table('product_categories')->insert([
+                'product_id' => $product,
+                'category_id' => $category
+            ]);
+        }return 1;
     }
 
     public function submitcreditcode($id, $name) {
@@ -251,7 +257,7 @@ class FlashSaleProductController {
             return response()->json([
                         'status' => 2,
                         'message' => trans('user::auth.visitorloginerror')
-                            //$lang ? 'رقم الCredit Number غير صحيح' : 'Credit card Number Is Not Valid',
+//$lang ? 'رقم الCredit Number غير صحيح' : 'Credit card Number Is Not Valid',
             ]);
         Cookie::queue('partnershipcode', null, -1);
         Cookie::queue('brand_id', null, -1);
