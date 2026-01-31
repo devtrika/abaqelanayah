@@ -13,7 +13,7 @@
             @endif
         </title>
         <!-- Google Tag Manager -->
-
+       
         <!-- End Google Tag Manager -->
         @stack('meta')
 
@@ -38,8 +38,8 @@
                     rtl: {{ is_rtl() ? 'true' : 'false' }},
                     storeName: '{{ setting("store_name") }}',
                     storeLogo: '{{ $logo }}',
-                    loggedIn: {{ auth() - > check() ? 'true' : 'false' }},
-                    isAuthUser: {{ auth() - > check()  ? 'true' : 'false' }},
+                    loggedIn: {{ auth()->check() ? 'true' : 'false' }},
+                    isAuthUser: {{ auth()->check()  ? 'true' : 'false' }},
                     csrfToken: '{{ csrf_token() }}',
                     stripePublishableKey: '{{ setting("stripe_publishable_key") }}',
                     razorpayKeyId: '{{ setting("razorpay_key_id") }}',
@@ -86,14 +86,14 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
         <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 
-        <style>
-            .featured-category-name{
-                font-size: 12px !important;
-            }
-            .swiper-slide p{
-                font-size: 12px !important;
-            }
-        </style>
+<style>
+    .featured-category-name{
+        font-size: 12px !important;
+    }
+    .swiper-slide p{
+           font-size: 12px !important;  
+    }
+    </style>
     </head>
 
     <body
@@ -104,59 +104,59 @@
         --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
         --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};"
         >
+      
 
+            <div class="wrapper d-flex flex-column justify-content-between" id="app">
+                <!--@include('public.layout.top_nav')--> 
+                @include('public.layout.header')
+                <!--@include('public.layout.navigation')--> 
+                @include('public.layout.breadcrumb')
 
-        <div class="wrapper d-flex flex-column justify-content-between" id="app">
-            <!--@include('public.layout.top_nav')--> 
-            @include('public.layout.header')
-            <!--@include('public.layout.navigation')--> 
-            @include('public.layout.breadcrumb')
+                @yield('content')
 
-            @yield('content')
+                @include('public.home.sections.subscribe')
+                @include('public.layout.footer')
 
-            @include('public.home.sections.subscribe')
-            @include('public.layout.footer')
+                <div class="overlay"></div>
 
-            <div class="overlay"></div>
+                @include('public.layout.sidebar_menu')
+                @include('public.layout.sidebar_cart')
+                @include('public.layout.alert')
+                @include('public.layout.newsletter_popup')
+                @include('public.layout.cookie_bar')
+            </div>
 
-            @include('public.layout.sidebar_menu')
-            @include('public.layout.sidebar_cart')
-            @include('public.layout.alert')
-            @include('public.layout.newsletter_popup')
-            @include('public.layout.cookie_bar')
-        </div>
+            @include('public.layout.signin_popups')
 
-        @include('public.layout.signin_popups')
-
-        <!-- Modal -->
-        <div class="modal fade" id="payment-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Payment Details</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <div class="modal-body px-2">
-                        <iframe src="/nbk" title="Payment Iframe" id="payment-iframe" style="border:none;overflow:hidden;width:100%;min-height:370px;"></iframe>
-                    </div>
+            <!-- Modal -->
+            <div class="modal fade" id="payment-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Payment Details</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body px-2">
+                    <iframe src="/nbk" title="Payment Iframe" id="payment-iframe" style="border:none;overflow:hidden;width:100%;min-height:370px;"></iframe>
                 </div>
             </div>
         </div>
+    </div>
 
-        @stack('pre-scripts')
+    @stack('pre-scripts')
 
         <!-- <script src="{{ v(Theme::url('public/js/app.js')) }}"></script> -->
 
-        <!-- custom js -->
-        <script src="/custom-theme/js/main.js"></script>
+    <!-- custom js -->
+    <script src="/custom-theme/js/main.js"></script>
 
-        @stack('scripts')
+    @stack('scripts')
 
-        {!! setting('custom_footer_assets') !!}
-    </body>
-    <script>
+    {!! setting('custom_footer_assets') !!}
+</body>
+<script>
             document.addEventListener('DOMContentLoaded', function () {
             new Swiper('.categories-slider', {
             slidesPerView: 3.5,
@@ -197,82 +197,110 @@
                     },
             });
             });
+            
+</script>
+<style>
+    
+    .categories-section {
+        position: relative; /* مهم جداً */
+        margin-top: 30px; /* مسافة من فوق */
+        padding: 0;
+    }
 
-    </script>
-    <style>
+    .categories-slider {
+        margin-top: 0;
+    }
 
-        .categories-section {
-            position: relative; /* مهم جداً */
-            margin-top: 30px; /* مسافة من فوق */
-            padding: 0;
-        }
+    .categories-slider .swiper-wrapper {
+        gap: 6px; /* أقل مسافة بين الصور */
+        padding: 0;
+        margin: 0;
+    }
 
-        .categories-slider {
-            margin-top: 0;
-        }
+    .swiper-slide {
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 
-        .categories-slider .swiper-wrapper {
-            gap: 6px; /* أقل مسافة بين الصور */
-            padding: 0;
-            margin: 0;
-        }
+    .category-img-wrapper {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #ddd;
+        margin: 0;
+    }
 
-        .swiper-slide {
-            background: transparent;
-            box-shadow: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .category-img-wrapper {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid #ddd;
-            margin: 0;
-        }
-
-        .category-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
+    .category-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
             background-color: #fcf594;
-        }
+    }
 
-        /* Category name */
-        .swiper-slide p {
-            margin: 4px 0 0 0;
-            font-size: 13px;
-            text-align: center;
-            color: black;
-            max-width: 80px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+    /* Category name */
+    .swiper-slide p {
+        margin: 4px 0 0 0;
+        font-size: 13px;
+        text-align: center;
+        color: black;
+        max-width: 80px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
 
-        .swiper-button-next::after,
-        .swiper-button-prev::after {
-            font-size: 13px;
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 13px;
+    }
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 30px;
+        height: 30px;
+        background-color: black;
+        color:#ffdd04;
+        border-radius: 50%;
+        top: 50%; /* حطهم في النص */
+        transform: translateY(-50%); /* علشان يتظبطوا تمام */
+        z-index: 10;
+    }
+
+    .swiper-button-next {
+        right: 5px;
+    }
+
+    .swiper-button-prev {
+        left: 5px;
+    }
+    /* موبايل */
+    @media (max-width: 768px) {
+        .category-img-wrapper {
+            width: 70px;
+            height: 70px;
         }
         .swiper-button-next,
         .swiper-button-prev {
-            width: 30px;
-            height: 30px;
-            background-color: black;
-            color:#ffdd04;
-            border-radius: 50%;
-            top: 50%; /* حطهم في النص */
-            transform: translateY(-50%); /* علشان يتظبطوا تمام */
-            z-index: 10;
+            display: none !important;
+        }
+        .swiper-slide p {
+            font-size: 12px;
+            max-width: 60px;
         }
 
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 20px;
+            height: 20px;
+            color:#ffdd04;
+        }
         .swiper-button-next {
             right: 5px;
         }
@@ -280,68 +308,40 @@
         .swiper-button-prev {
             left: 5px;
         }
-        /* موبايل */
-        @media (max-width: 768px) {
-            .category-img-wrapper {
-                width: 70px;
-                height: 70px;
-            }
-            .swiper-button-next,
-            .swiper-button-prev {
-                display: none !important;
-            }
-            .swiper-slide p {
-                font-size: 12px;
-                max-width: 60px;
-            }
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 12px;
+        }
+    }
+    .home-slider .slick-arrow.slick-next:before{
+        color:black
+    }
+    .home-slider .slick-arrow.slick-prev:before{
+        color:black
+    }
+    .swiper-wrapper {
+        justify-content: center;
+    }
+@media (max-width: 768px) {
+    .swiper-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        justify-items: center;
+    }
 
-            .swiper-button-next,
-            .swiper-button-prev {
-                width: 20px;
-                height: 20px;
-                color:#ffdd04;
-            }
-            .swiper-button-next {
-                right: 5px;
-            }
+    .swiper-slide {
+        width: 100% !important;
+        height: auto;
+        flex: none !important;
+        padding: 0;
+        margin: 0;
+    }
 
-            .swiper-button-prev {
-                left: 5px;
-            }
-            .swiper-button-next::after,
-            .swiper-button-prev::after {
-                font-size: 12px;
-            }
-        }
-        .home-slider .slick-arrow.slick-next:before{
-            color:black
-        }
-        .home-slider .slick-arrow.slick-prev:before{
-            color:black
-        }
-        .swiper-wrapper {
-            justify-content: center;
-        }
-        @media (max-width: 768px) {
-            .swiper-wrapper {
-                display: grid !important;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-                justify-items: center;
-            }
-
-            .swiper-slide {
-                width: 100% !important;
-                height: auto;
-                flex: none !important;
-                padding: 0;
-                margin: 0;
-            }
-
-            .swiper-button-next,
-            .swiper-button-prev {
-                display: none !important;
-            }
-        }
-    </style>
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
+    }
+}
+</style>
 </html>
