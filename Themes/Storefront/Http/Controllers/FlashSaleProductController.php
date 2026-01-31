@@ -175,7 +175,7 @@ class FlashSaleProductController {
                         }
                     }
                 }
-                if ($rs[7] != '' && $rs[7] != 'FALSE') {
+                if ($rs[7] != '' && $rs[7] != 'FALSE' && $rs[7] != 'false') {
 // check if Sub category exist
                     $exist_sub_category = \Modules\Category\Entities\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
 // Add new Sub Category if not exist
@@ -212,7 +212,7 @@ class FlashSaleProductController {
 
     public function returnslug() {
         $number = '';
-        for ($i = 0; $i < 25; $i++) {
+        for ($i = 0; $i < 20; $i++) {
             $number .= mt_rand(0, 9);
         }
         return $number;
