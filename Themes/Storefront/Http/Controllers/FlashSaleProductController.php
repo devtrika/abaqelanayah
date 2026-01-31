@@ -106,7 +106,7 @@ class FlashSaleProductController {
                     if ($rs[1] != '')
                         $product->sku = $rs[1];
                     $product->is_active = '1';
-                    $product->slug = 'product-' . $this->returnslug();
+                   // $product->slug = 'product-' . $this->returnslug();
                     try {
                         $product->save();
                     } catch (\Throwable $e) {
