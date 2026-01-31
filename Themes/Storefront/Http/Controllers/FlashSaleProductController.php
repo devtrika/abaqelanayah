@@ -107,7 +107,11 @@ class FlashSaleProductController {
                         $product->sku = $rs[1];
                     $product->is_active = '1';
                     $product->slug = 'product-' . $this->returnslug();
-                    $product->save();
+                    try {
+                        $product->save();
+                    } catch (\Throwable $e) {
+                        dd($e->getMessage());
+                    }
                     if ($rs[2] != '') {
                         $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
                         $producttrans->name = $rs[2];
