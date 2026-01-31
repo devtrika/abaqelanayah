@@ -110,7 +110,7 @@ class FlashSaleProductController {
                     try {
                         $product->save();
                     } catch (\Throwable $e) {
-                        dd($e->getMessage());
+                        dd($product, $rs,$e->getMessage());
                     }
                     if ($rs[2] != '') {
                         $producttrans = \Modules\Product\Entities\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
