@@ -45,13 +45,13 @@
                 </div>
 
                 <div class="product-search-right" v-cloak>
-                    <div class="d-none d-lg-block categories-banner" v-if="brandBanner">
+<!--                    <div class="d-none d-lg-block categories-banner" v-if="brandBanner">
                         <img :src="brandBanner" alt="Brand banner">
-                    </div>
+                    </div>-->
 
-                    <div class="d-none d-lg-block categories-banner"  v-else-if="categoryBanner">
+<!--                    <div class="d-none d-lg-block categories-banner"  v-else-if="categoryBanner">
                         <img :src="categoryBanner" alt="Category banner">
-                    </div>
+                    </div>-->
 
                     <div class="search-result">
                         <div class="search-box d-flex align-items-center justify-content-between mb-3">
