@@ -59,8 +59,6 @@ class SuggestionController
                 'products.in_stock',
                 'products.manage_stock',
                 'products.qty',
-                'products.serialnumber',
-                'products.sku',
             ])
             ->with(['files', 'categories' => function ($query) {
                 $query->limit(5);
