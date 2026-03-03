@@ -1,58 +1,64 @@
 <div class="payment-method" v-cloak>
     <h4 class="title">{{ trans('storefront::checkout.payment_method') }}</h4>
     <input type="hidden" id="secret_orderid" >
- <?php $lang = App::getLocale(); ?>
+    <?php $lang = App::getLocale(); ?>
     <div class="payment-method-form">
         <div class="form-group">
-                @if(setting('knet_enabled'))
-                    <div class="form-group radio">
-                        <input type="radio" 
-                                name="form.payment_method"
-                    v-model="form.payment_method"
-                               value="knet"  id="knet"  checked="checked"  >
-                        <label for="knet">  
-                            <img src="{{ asset('payments.webp') }}" alt="Payments" height="80px">
+            @if(setting('knet_enabled'))
+            <div class="form-group radio">
+                <input type="radio" 
+                       name="form.payment_method"
+                       v-model="form.payment_method"
+                       value="knet"  id="knet"  checked="checked"  >
+                <label for="knet">  
+                    @if($lang != 'en')
+                    الدفع عن طريق بطاقة الائتمان وابل باي
+                    @else
 
-                        </label>
-                    </div>
+                    Pay by credit card Or Apple Pay
 
-                    <p>(Apple Pay ,VISA/MASTER,Sadad,Benefit,Debit Cards UAE,Qatar Debit Cards)</p>
-               @endif
-<!--               <div class="form-group radio">
-                        <input type="radio" 
-                                name="form.payment_method"
-                    v-model="form.payment_method"
-                               value="nbk"  id="nbk"  checked="checked"  >
-                        <label for="nbk">  
-                           @if($lang != 'en')
-                            البنك الكويتي الوطني
-                            @else
-                           
-                        NBK BANK
+                    @endif
+                </label>
+            </div>
 
-                        @endif
-                        </label>
-                    </div>-->
-               <div class="form-radio"  id="formpayment"  v-for="(gateway, name) in gateways">
-          
+            <img src="{{ asset('payments.webp') }}" alt="Payments" height="80px">
+
+            @endif
+            <!--               <div class="form-group radio">
+                                    <input type="radio" 
+                                            name="form.payment_method"
+                                v-model="form.payment_method"
+                                           value="nbk"  id="nbk"  checked="checked"  >
+                                    <label for="nbk">  
+                                       @if($lang != 'en')
+                                        البنك الكويتي الوطني
+                                        @else
+                                       
+                                    NBK BANK
             
+                                    @endif
+                                    </label>
+                                </div>-->
+            <div class="form-radio"  id="formpayment"  v-for="(gateway, name) in gateways">
+
+
                 <input 
                     type="radio"
                     name="form.payment_method"
                     v-model="form.payment_method"
                     :value="name"
                     :id="name"
-                    
-                >
+
+                    >
 
                 <label :for="name" v-text="gateway.label"></label>
                 <span class="helper-text" v-text="gateway.description"></span></div>
-                
-          @if(!setting('knet_enabled'))
+
+            @if(!setting('knet_enabled'))
             <span class="error-message" v-if="hasNoPaymentMethod">
                 {{ trans('storefront::checkout.no_payment_method') }}
             </span>
-           @endif
+            @endif
         </div>
     </div>
 </div>
