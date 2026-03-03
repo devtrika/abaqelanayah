@@ -162,21 +162,24 @@ class Product extends Model {
                         });
     }
 
-    public function scopeForCard($query) {
-        $query->withName()
-                ->withBaseImage()
-                ->withPrice()
-                ->withCount('options')
-                ->with('reviews')
-                ->addSelect([
-                    'products.id',
-                    'products.slug',
-                    'products.in_stock',
-                    'products.manage_stock',
-                    'products.qty',
-                    'products.new_from',
-                    'products.new_to',
-        ]) ->orderByRaw("
+public function scopeForCard($query)
+{
+    $query->withName()
+        ->withBaseImage()
+        ->withPrice()
+        ->withCount('options')
+        ->with('reviews')
+        ->addSelect([
+            'products.id',
+            'products.slug',
+            'products.in_stock',
+            'products.manage_stock',
+            'products.qty',
+            'products.new_from',
+            'products.new_to',
+            'products.created_at', // مهم لو مش موجود
+        ])
+        ->orderByRaw("
             CASE 
                 WHEN products.in_stock = 1 
                      AND (products.manage_stock = 0 
@@ -184,8 +187,9 @@ class Product extends Model {
                 THEN 0
                 ELSE 1
             END ASC
-        ");
-    }
+        ")
+        ->orderBy('products.created_at', 'desc'); // الأحدث أولاً
+}
 
     public function scopeWithPrice($query) {
 
