@@ -98,6 +98,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .swiper-slide p{
            font-size: 12px !important;  
     }
+    .btn-primary {
+    background: #ffdc03 !important;
+}
+.btn-primary {
+    font-weight: 500;
+    color: #000000 !important;
+   
+}
     </style>
     </head>
 
