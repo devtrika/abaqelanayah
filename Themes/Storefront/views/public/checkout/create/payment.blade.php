@@ -11,13 +11,8 @@
                     v-model="form.payment_method"
                                value="knet"  id="knet"  checked="checked"  >
                         <label for="knet">  
-                            @if($lang != 'en')
-                         الدفع عن طريق بطاقة الائتمان وابل باي
-                            @else
-                           
-                        Pay by credit card Or Apple Pay
+                            <img src="{{ asset('payments.webp') }}" alt="Payments" height="80px">
 
-                        @endif
                         </label>
                     </div>
 
