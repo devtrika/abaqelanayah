@@ -176,7 +176,15 @@ class Product extends Model {
                     'products.qty',
                     'products.new_from',
                     'products.new_to',
-        ]);
+        ]) ->orderByRaw("
+            CASE 
+                WHEN products.in_stock = 1 
+                     AND (products.manage_stock = 0 
+                          OR (products.manage_stock = 1 AND products.qty > 0))
+                THEN 0
+                ELSE 1
+            END ASC
+        ");
     }
 
     public function scopeWithPrice($query) {
