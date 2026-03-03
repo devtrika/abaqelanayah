@@ -106,6 +106,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color: #000000 !important;
    
 }
+.step-tabs .step-tab.active{
+    color: #000000 !important;
+    background: #ffdc03 !important;
+}
     </style>
     </head>
 
