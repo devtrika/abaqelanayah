@@ -124,9 +124,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       
 
             <div class="wrapper d-flex flex-column justify-content-between" id="app">
-                <!--@include('public.layout.top_nav')--> 
+              
                 @include('public.layout.header')
-                <!--@include('public.layout.navigation')--> 
+             
                 @include('public.layout.breadcrumb')
 
                 @yield('content')
