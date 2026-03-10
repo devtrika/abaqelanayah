@@ -32,27 +32,7 @@
     </div>
 </div>
 
-<!--<section class="featured-categories-wrap">
-    <div class="container"><div class="featured-categories-header">
-            <ul class="tabs featured-categories-tabs">
-<?php
-//              $categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->whereNull('parent_id')->get();
-$categoriems = Modules\Category\Entities\Category::with('files')->where('is_active', '1')->get();
-?>   
-                @foreach ($categoriems as $categorym)
-                <li class="tab-item active"><div class="featured-category-image">
-                        <img src="{{ $categorym->logo->path }}" alt="{{ $categorym->name }}" />
-                    </div>
-                    <span class="featured-category-name">
-                        <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
-                            {{ $categorym->name }}
-                        </a>
-                    </span>
-                </li>
-                @endforeach
-            </ul></div> </div> <div></div><div>
 
-    </div><div></div><div></div><div></div><div></div></section>-->
 
 
 @if (setting('storefront_features_section_enabled'))
@@ -67,9 +47,7 @@ $categoriems = Modules\Category\Entities\Category::with('files')->where('is_acti
 <banner-three-column-full-width :data="{{ json_encode($threeColumnFullWidthBanners) }}"></banner-three-column-full-width>
 @endif
 
-<!--@if (setting('storefront_product_tabs_1_section_enabled'))
-<product-tabs-one :data="{{ json_encode($productTabsOne) }}"></product-tabs-one>
-@endif-->
+
 
 @if (setting('storefront_top_brands_section_enabled') && $topBrands->isNotEmpty())
 <top-brands :top-brands="{{ json_encode($topBrands) }}"></top-brands>
