@@ -37,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
 
         <!-- custom style -->
-        <link rel="stylesheet" href="/custom-theme/css/main.min.css">
+        <link rel="stylesheet" href="/custom-theme/css/main.css">
         @stack('styles')
 
         {!! setting('custom_header_assets') !!}
