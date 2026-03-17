@@ -131,13 +131,23 @@ class Product extends Model {
             if (!empty(request()->all())) {
                 $product->saveRelations(request()->all());
             }
-
+            if (empty($product->slug) && !empty($product->name)) {
+                $product->slug = $this->returnslug();
+            }
             $product->withoutEvents(function () use ($product) {
                 $product->update(['selling_price' => $product->getSellingPrice()]);
             });
         });
 
         static::addActiveGlobalScope();
+    }
+
+    public function returnslug() {
+        $number = '';
+        for ($i = 0; $i < 20; $i++) {
+            $number .= mt_rand(0, 9);
+        }
+        return $number;
     }
 
     public static function newArrivals($limit) {
@@ -162,24 +172,23 @@ class Product extends Model {
                         });
     }
 
-public function scopeForCard($query)
-{
-    $query->withName()
-        ->withBaseImage()
-        ->withPrice()
-        ->withCount('options')
-        ->with('reviews')
-        ->addSelect([
-            'products.id',
-            'products.slug',
-            'products.in_stock',
-            'products.manage_stock',
-            'products.qty',
-            'products.new_from',
-            'products.new_to',
-            'products.created_at', // مهم لو مش موجود
-        ])
-        ->orderByRaw("
+    public function scopeForCard($query) {
+        $query->withName()
+                ->withBaseImage()
+                ->withPrice()
+                ->withCount('options')
+                ->with('reviews')
+                ->addSelect([
+                    'products.id',
+                    'products.slug',
+                    'products.in_stock',
+                    'products.manage_stock',
+                    'products.qty',
+                    'products.new_from',
+                    'products.new_to',
+                    'products.created_at', // مهم لو مش موجود
+                ])
+                ->orderByRaw("
             CASE 
                 WHEN products.in_stock = 1 
                      AND (products.manage_stock = 0 
@@ -188,8 +197,8 @@ public function scopeForCard($query)
                 ELSE 1
             END ASC
         ")
-        ->orderBy('products.created_at', 'desc'); // الأحدث أولاً
-}
+                ->orderBy('products.created_at', 'desc'); // الأحدث أولاً
+    }
 
     public function scopeWithPrice($query) {
 
@@ -539,7 +548,7 @@ public function scopeForCard($query)
                 ->withName()
                 ->withBaseImage()
                 ->withPrice()
-                ->addSelect(['id', 'is_active', 'is_bundle', 'inmain', 'created_at','sku', 'model', 'serialnumber'])
+                ->addSelect(['id', 'is_active', 'is_bundle', 'inmain', 'created_at', 'sku', 'model', 'serialnumber'])
                 ->when($request->has('except'), function ($query) use ($request) {
             $query->whereNotIn('id', explode(',', $request->except));
         });
@@ -567,7 +576,7 @@ public function scopeForCard($query)
      * @return array
      */
     public function toSearchableArray() {
-       
+
         // MySQL Full-Text search handles indexing automatically.
         if (config('scout.driver') === 'mysql') {
             return [];
