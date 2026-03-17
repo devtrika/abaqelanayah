@@ -37,7 +37,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
 
         <!-- custom style -->
-        <link rel="stylesheet" href="/custom-theme/css/main.css">
+         <link rel="preload" href="/custom-theme/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/custom-theme/css/main.css"></noscript>
         @stack('styles')
 
         {!! setting('custom_header_assets') !!}
@@ -146,11 +147,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 @include('public.layout.newsletter_popup')
                 @include('public.layout.cookie_bar')
             </div>
-
-            @include('public.layout.signin_popups')
-
             <!-- Modal -->
-            <div class="modal fade" id="payment-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<!--            <div class="modal fade" id="payment-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-lg">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -164,7 +162,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </div>
             </div>
         </div>
-    </div>
+    </div>-->
 
     @stack('pre-scripts')
 
