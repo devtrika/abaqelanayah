@@ -1,6 +1,7 @@
 <ul class="list-inline browse-categories">
 
     @foreach ($categories as $category)
+    @if($category)
     <li :class="{ active: queryParams.category === '{{ $category->slug }}' }">
         <a
             href="{{ route('categories.products.index', ['category' => $category->slug]) }}"
@@ -13,6 +14,7 @@
         @include('public.products.index.browse_sub_categories', ['subCategories' => $category->items])
         @endif
     </li>
+    @endif
     @endforeach
 
 </ul>
