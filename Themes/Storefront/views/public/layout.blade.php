@@ -93,7 +93,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         @routes
 
-        <link rel="stylesheet" href="/swiper.css" />
+              <link rel="preload" href="/swiper.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/swiper.css"></noscript>
         <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js" defer></script>
 
 <style>
