@@ -148,6 +148,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 @include('public.layout.newsletter_popup')
                 @include('public.layout.cookie_bar')
             </div>
+
+            <!--@include('public.layout.signin_popups')-->
+
             <!-- Modal -->
 <!--            <div class="modal fade" id="payment-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-lg">
