@@ -18,16 +18,6 @@ class Category extends Model {
         HasMedia,
         NestableTrait;
 
-    protected static function booted() {
-        static::addActiveGlobalScope();
-
-        static::saving(function ($category) {
-            if (empty($category->slug) && !empty($category->name)) {
-                $category->slug = $this->returnslug();
-            }
-        });
-    }
-
     public function returnslug() {
         $number = '';
         for ($i = 0; $i < 20; $i++) {
@@ -88,6 +78,11 @@ class Category extends Model {
      */
     protected static function booted() {
         static::addActiveGlobalScope();
+        static::saving(function ($category) {
+            if (empty($category->slug) && !empty($category->name)) {
+                $category->slug = $this->returnslug();
+            }
+        });
     }
 
     public static function findBySlug($slug) {
