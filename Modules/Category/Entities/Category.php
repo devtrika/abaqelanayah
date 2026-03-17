@@ -11,9 +11,30 @@ use Modules\Product\Entities\Product;
 use Modules\Support\Eloquent\Sluggable;
 use Modules\Support\Eloquent\Translatable;
 
-class Category extends Model
-{
-    use Translatable, Sluggable, HasMedia, NestableTrait;
+class Category extends Model {
+
+    use Translatable,
+        Sluggable,
+        HasMedia,
+        NestableTrait;
+
+    protected static function booted() {
+        static::addActiveGlobalScope();
+
+        static::saving(function ($category) {
+            if (empty($category->slug) && !empty($category->name)) {
+                $category->slug = $this->returnslug();
+            }
+        });
+    }
+
+    public function returnslug() {
+        $number = '';
+        for ($i = 0; $i < 20; $i++) {
+            $number .= mt_rand(0, 9);
+        }
+        return $number;
+    }
 
     /**
      * The relations to eager load on every query.
@@ -65,80 +86,69 @@ class Category extends Model
      *
      * @return void
      */
-    protected static function booted()
-    {
+    protected static function booted() {
         static::addActiveGlobalScope();
     }
 
-    public static function findBySlug($slug)
-    {
+    public static function findBySlug($slug) {
         return static::with('files')->where('slug', $slug)->firstOrNew([]);
     }
 
-    public function isRoot()
-    {
+    public function isRoot() {
         return $this->exists && is_null($this->parent_id);
     }
 
-    public function url()
-    {
+    public function url() {
         return route('categories.products.index', ['category' => $this->slug]);
     }
 
-    public static function tree()
-    {
+    public static function tree() {
         return Cache::tags('categories')
-            ->rememberForever(md5('categories.tree:' . locale()), function () {
-                return static::with('files')
-                    ->orderByRaw('-position DESC')
-                    ->get()
-                    ->nest();
-            });
+                        ->rememberForever(md5('categories.tree:' . locale()), function () {
+                            return static::with('files')
+                            ->orderByRaw('-position DESC')
+                            ->get()
+                            ->nest();
+                        });
     }
 
-    public static function treeList()
-    {
+    public static function treeList() {
         return Cache::tags('categories')->rememberForever(md5('categories.tree_list:' . locale()), function () {
-            return static::orderByRaw('-position DESC')
-                ->get()
-                ->nest()
-                ->setIndent('¦–– ')
-                ->listsFlattened('name');
-        });
+                    return static::orderByRaw('-position DESC')
+                            ->get()
+                            ->nest()
+                            ->setIndent('¦–– ')
+                            ->listsFlattened('name');
+                });
     }
 
-    public static function searchable()
-    {
+    public static function searchable() {
         return Cache::tags('categories')
-            ->rememberForever(md5('categories.searchable:' . locale()), function () {
-                return static::where('is_searchable', true)
-                    ->get()
-                    ->map(function ($category) {
-                        return [
+                        ->rememberForever(md5('categories.searchable:' . locale()), function () {
+                            return static::where('is_searchable', true)
+                            ->get()
+                            ->map(function ($category) {
+                                return [
                             'slug' => $category->slug,
                             'name' => $category->name,
-                        ];
-                    });
-            });
+                                ];
+                            });
+                        });
     }
 
-    public function products()
-    {
+    public function products() {
         return $this->belongsToMany(Product::class, 'product_categories');
     }
 
-    public function getLogoAttribute()
-    {
+    public function getLogoAttribute() {
         return $this->files->where('pivot.zone', 'logo')->first() ?: new File;
     }
 
-    public function getBannerAttribute()
-    {
+    public function getBannerAttribute() {
         return $this->files->where('pivot.zone', 'banner')->first() ?: new File;
     }
 
-    public function toArray()
-    {
+    public function toArray() {
         $attributes = parent::toArray();
 
         if ($this->relationLoaded('files')) {
