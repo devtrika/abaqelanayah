@@ -5,7 +5,7 @@
         {{ Form::text('storefront_instagram_link', trans('storefront::attributes.storefront_instagram_link'), $errors, $settings) }}
         {{ Form::text('storefront_youtube_link', trans('storefront::attributes.storefront_youtube_link'), $errors, $settings) }}
 
-        {{ Form::text('storefront_tiktok_link', 'tiktok'), $errors, $settings) }}
+        {{ Form::text('storefront_tiktok_link', 'tiktok', $errors, $settings) }}
         {{ Form::text('storefront_snapchat_link','snapchat', $errors, $settings) }}
     </div>
 </div>
