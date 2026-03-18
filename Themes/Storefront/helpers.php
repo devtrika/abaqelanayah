@@ -133,7 +133,7 @@ if (!function_exists('social_links')) {
                     'lab la-twitter' => setting('storefront_twitter_link'),
                     'lab la-instagram' => setting('storefront_instagram_link'),
                     'lab la-youtube' => setting('storefront_youtube_link'),
-                    'lab la-music' => setting('storefront_tiktok_link'),
+                    'fab fa-tiktok' => setting('storefront_tiktok_link'),
                     'lab la-snapchat' => setting('storefront_snapchat_link'),
                 ])->reject(function ($link) {
                     return is_null($link);
