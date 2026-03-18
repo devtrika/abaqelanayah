@@ -175,15 +175,7 @@
                                                                 <i class="la-heart" :class="inWishlist ? 'las' : 'lar'"></i>
                                                                 <!-- {{ trans('storefront::product.wishlist') }} -->
                                                             </button>
-                                                            <button
-                                                                class="btn btn-compare px-2"
-                                                                :class="{ 'added': inCompareList }"
-                                                                @click="syncCompareList"
-                                                                type="button"
-                                                                >
-                                                                <i class="las la-random"></i>
-                                                                {{ trans('storefront::product.compare') }}
-                                                            </button>
+                                                           
 
                                                         </div>
 
