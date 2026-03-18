@@ -62,14 +62,7 @@
                         {{ $trans('storefront::product_card.wishlist') }}
                     </button>
 
-                    <button
-                        class="btn btn-compare"
-                        :class="{ 'added': inCompareList }"
-                        @click="syncCompareList"
-                    >
-                        <i class="las la-random"></i>
-                        {{ $trans('storefront::product_card.compare') }}
-                    </button>
+                  
                 </div>
             </div>
         </div>

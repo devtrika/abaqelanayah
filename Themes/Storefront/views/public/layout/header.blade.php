@@ -38,8 +38,6 @@
 
                             </li>
 
-                            <li class="nav-item"><a href="{{ route('compare.index') }}" class="nav-link p-2 menu-item @if(Request::is($lang.'/compare')||Request::is($lang.'/compare/*'))active @endif">{{ trans('storefront::layout.compare') }} (<span v-text="compareListCount"></span>)</a></li>
-
                             <?php $pages = Modules\Page\Entities\Page::where('is_up', '1')->get(); ?>
                             @foreach($pages as $page)
                             <li class="nav-item"><a href="/{{$page['slug']}}" class="nav-link p-2 menu-item">{{$page->translate($lang)['name']}}</a></li>
