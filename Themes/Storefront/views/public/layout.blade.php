@@ -42,8 +42,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         @stack('styles')
 
         {!! setting('custom_header_assets') !!}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-        <script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">    
+<script>
             window.FleetCart = {
             baseUrl: '{{ config("app.url") }}',
                     rtl: {{ is_rtl() ? 'true' : 'false' }},
