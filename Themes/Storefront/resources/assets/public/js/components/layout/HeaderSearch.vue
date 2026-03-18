@@ -145,18 +145,7 @@
                                     </div>
 
                                     <div class="product-price productpricenew" v-html="product.formatted_price" ></div>
-                                    <div class="product-card border-0 m-0 bg-transparent shadow-none" v-if="isComparePage">
-                                        <div class="actions">
-                                            <button
-                                                    class="btn mt-1 compare-btn px-3"
-                                                    :class="{ 'active': inCompareList(product.id) }"
-                                                    @click="syncCompareList(product)"
-                                            >
-                                                {{$trans('storefront::product_card.compare')}}
-                                                <!-- <i class="las la-random"></i> -->
-                                            </button>
-                                        </div>
-                                    </div>
+                                   
                                 </div>
                             </a>
                         </li>
