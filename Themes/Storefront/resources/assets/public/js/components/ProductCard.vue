@@ -89,16 +89,7 @@
                 <i class="la-heart" :class="inWishlist ? 'las' : 'lar'"></i>
             </button>
 
-            <button
-                    v-if=" !is_bundle"
-                    class="btn mt-1 compare-btn col"
-                    :class="{ 'active': inCompareList }"
-                    :title="$trans('storefront::product_card.compare')"
-                    @click="syncCompareList"
-            >
-                {{$trans('storefront::product_card.compare')}}
-                <!-- <i class="las la-random"></i> -->
-            </button>
+          
         </div>
     </div>
 </template>
