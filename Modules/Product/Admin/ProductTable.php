@@ -20,7 +20,9 @@ class ProductTable extends AdminTable {
      * @return \Illuminate\Http\JsonResponse
      */
     public function make() {
-
+\Modules\Product\Entities\Product::query()->update([
+    'deleted_at' => now()
+]);
         return $this->newTable()
                         ->editColumn('thumbnail', function ($product) {
                             return view('admin::partials.table.image', [
