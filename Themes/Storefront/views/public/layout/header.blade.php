@@ -1,4 +1,4 @@
-<header class="header-wrap" style="background-color: #ffdd04;">
+<header class="header-wrap" >
     <?php
     $lang = Config::get('app.locale');
     ?>
@@ -28,12 +28,10 @@
                     <nav class="navbar navbar-expand-sm pr-0 py-0 d-none d-lg-block">
                         <ul class="navbar-nav mega-menu horizontal-megamenu h-100 align-items-center">
                             <li class="nav-item"><a href="{{ route('home') }}" class="nav-link p-2 menu-item @if(Request::is('/')||Request::is($lang)||Request::is('home'))active @endif"> {{$lang=='en'  ? 'Home':'الرئيسية'}}</a></li>
-
-                            {{-- <li class="nav-item"><a href="/products" class="nav-link p-2 menu-item @if(Request::is($lang.'/products')||Request::is($lang.'/products/*'))active @endif ">{{$lang=='en'  ? 'Products':'المنتجات'}}</a></li> --}}
                             <li class="nav-item dropdown">
                                 <a href="/products" class="nav-link p-2 menu-item d-flex align-items-center dropdown-toggle" >
                                     <span>{{$lang=='en'  ? 'Products':'المنتجات'}}</span>
-                            </a>
+                                </a>
 
 
                             </li>
@@ -57,48 +55,48 @@
                             @auth
                             {{-- <li class="nav-item">
                             <a href="{{ route('account.dashboard.index') }}" class="nav-link p-2 menu-item d-flex align-items-center border-left">
-<span class="las la-user h4 m-0 mr-1"></span>
-<span>
-{{ trans('storefront::layout.account') }}
-</span> 
-</a>
-</li> --}}
+                            <span class="las la-user h4 m-0 mr-1"></span>
+                            <span>
+                                {{ trans('storefront::layout.account') }}
+                            </span> 
+                            </a>
+                            </li> --}}
 
-<li class="nav-item dropdown">
-<a href="{{ route('account.dashboard.index') }}" class="nav-link p-2 menu-item d-flex align-items-center border-left dropdown-toggle">
-<span class="las la-user h4 m-0 mr-1"></span>
-<span>{{ trans('storefront::layout.account') }}
-{{-- <small><i class="las la-angle-down"></i></small> --}}
-                                                </span>
-                                            </a>
-   <div class="dropdown-menu">
-                                                <a class="dropdown-item" href="{{ route('account.dashboard.index') }}">{{ trans('storefront::account.pages.my_profile') }}</a>
-                                                <a class="dropdown-item" href="{{ route('account.orders.index') }}">{{ trans('storefront::account.pages.my_orders') }}</a>
-<a class="dropdown-item" href="{{ route('account.wishlist.index') }}">{{ trans('storefront::account.pages.my_wishlist') }} (<span v-text="wishlistCount"></span>)</a>
-<a class="dropdown-item" href="{{ route('logout') }}">{{ trans('storefront::account.pages.logout') }}</a>
-</div>
-</li>
+                            <li class="nav-item dropdown">
+                                <a href="{{ route('account.dashboard.index') }}" class="nav-link p-2 menu-item d-flex align-items-center border-left dropdown-toggle">
+                                    <span class="las la-user h4 m-0 mr-1"></span>
+                                    <span>{{ trans('storefront::layout.account') }}
+                                        {{-- <small><i class="las la-angle-down"></i></small> --}}
+                                    </span>
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="{{ route('account.dashboard.index') }}">{{ trans('storefront::account.pages.my_profile') }}</a>
+                                    <a class="dropdown-item" href="{{ route('account.orders.index') }}">{{ trans('storefront::account.pages.my_orders') }}</a>
+                                    <a class="dropdown-item" href="{{ route('account.wishlist.index') }}">{{ trans('storefront::account.pages.my_wishlist') }} (<span v-text="wishlistCount"></span>)</a>
+                                    <a class="dropdown-item" href="{{ route('logout') }}">{{ trans('storefront::account.pages.logout') }}</a>
+                                </div>
+                            </li>
 
-@else
-<li class="nav-item">
-<a href="{{ route('login') }}" class="nav-link p-2 menu-item d-flex align-items-center border-left">
-<span class="las la-user h4 m-0 mr-1"></span>
-<span>{{ trans('storefront::layout.login') }}</span> 
-</a>
-</li>
-@endauth
+                            @else
+                            <li class="nav-item">
+                                <a href="{{ route('login') }}" class="nav-link p-2 menu-item d-flex align-items-center border-left">
+                                    <span class="las la-user h4 m-0 mr-1"></span>
+                                    <span>{{ trans('storefront::layout.login') }}</span> 
+                                </a>
+                            </li>
+                            @endauth
 
                         </ul>
                     </nav>
 
-<!--                                         <a href="{{ route('account.wishlist.index') }}" class="header-wishlist">
-                                            <div class="icon-wrap">
-                                                <i class="lar la-heart"></i>
-                                                <div class="count" v-text="wishlistCount"></div>
-                                            </div>
+                    <a href="{{ route('account.wishlist.index') }}" class="header-wishlist">
+                        <div class="icon-wrap">
+                            <i class="lar la-heart"></i>
+                            <div class="count" v-text="wishlistCount"></div>
+                        </div>
 
-                                            <span>{{ trans('storefront::layout.favorites') }}</span>
-                                        </a> -->
+                        <span>{{ trans('storefront::layout.favorites') }}</span>
+                    </a> 
 
                     <div class="header-icon">
                         <header-search
