@@ -45,7 +45,7 @@ class FlashSaleProductController {
                     $in_stock = $qty > 0 ? '1' : '0';
                 }
 
-                $product = \Modules\Product\Entities\Product::where('serialnumber', $rs[0])->first();
+                $product = \Modules\Product\Entities\Product::withTrashed()->where('serialnumber', $rs[0])->first();
                 if (!$product) {
 //for new products
                     $product = new \Modules\Product\Entities\Product();
@@ -83,6 +83,7 @@ class FlashSaleProductController {
                         $producttrans->save();
                     }
                 } else {
+                    $product->deleted_at = null;
                     if ($rs[3] != '') {
                         $product->price = $rs[3];
                     }
