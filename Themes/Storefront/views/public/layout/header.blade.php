@@ -1,4 +1,4 @@
-<header class="header-wrap" >
+<header class="header-wrap" style="background-color: #ffdd04;" >
     <?php
     $lang = Config::get('app.locale');
     ?>
