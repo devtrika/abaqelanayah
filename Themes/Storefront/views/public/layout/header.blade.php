@@ -89,14 +89,14 @@
                         </ul>
                     </nav>
 
-<!--                    <a href="{{ route('account.wishlist.index') }}" class="header-wishlist">
+                    <a href="{{ route('account.wishlist.index') }}" class="header-wishlist">
                         <div class="icon-wrap">
                             <i class="lar la-heart"></i>
                             <div class="count" v-text="wishlistCount"></div>
                         </div>
 
                         <span>{{ trans('storefront::layout.favorites') }}</span>
-                    </a> -->
+                    </a> 
 
                     <div class="header-icon">
                         <header-search
