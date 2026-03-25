@@ -201,45 +201,4 @@ $lang = Config::get('app.locale');
     border-color: #F22613 !important;
 }
     </style>
-    <script>
-function submitCreditCode(txt){
-    var valid = 1;
-    document.getElementById('spnmsgfail').innerHTML='';
-    $( "#partnershipcode" ).css( "border", "1px solid red" );
-    $( "#card_code" ).css( "border", "1px solid red" );
-    var partnershipcode = document.getElementById("partnershipcode").value
-    if(partnershipcode){
-        $( "#partnershipcode" ).css( "border", "" );
-        valid++;
-    }
-    var card_code = document.getElementById("card_code").value
-
-    if(card_code && card_code.length >4){
-        $( "#card_code" ).css( "border", "" );
-        if(valid)
-        valid ++;
-    }
-    if(valid == 1)
-    return false;
-if(txt)
-return true;
-
-
-$.ajax({
-        url: "/submitcreditcode/"+partnershipcode+'/'+card_code,
-        type: 'GET',
-        success:function(res){
-           if(res['status'] == '1')
-           location.href='/';
-           else
-           document.getElementById('spnmsgfail').innerHTML=  res['message'];
-          
-        },
-    error: function() { 
-         console.log(data);
-    }
-       });
-
-    
-}
-</script>
+  
