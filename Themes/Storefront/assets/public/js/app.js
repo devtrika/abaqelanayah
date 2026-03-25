@@ -4148,7 +4148,6 @@ $(function () {
       var scrollTop = _window.scrollTop();
 
       if (scrollTop > headerWrapOffsetTop) {
-//        headerWrap.css('padding-top', "".concat(headerWrapInnerHeight, "px"));
         headerWrapInner.addClass('sticky');
         setTimeout(function () {
           headerWrapInner.addClass('show');
@@ -4156,7 +4155,6 @@ $(function () {
         return;
       }
 
-//      headerWrap.css('padding-top', 0);
       headerWrapInner.removeClass('sticky show');
     }
 
