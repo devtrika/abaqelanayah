@@ -4165,7 +4165,7 @@ $(function () {
   /*      menu dropdown arrow
   /*----------------------------------------*/
 $(document).ready(function () {
-
+debugger
     var _window = $(window);
 
     var headerWrap = $('.header-wrap'),
