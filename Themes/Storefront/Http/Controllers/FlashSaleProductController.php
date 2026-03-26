@@ -32,6 +32,11 @@ class FlashSaleProductController {
     }
 
     public function importbulkproducts(\Illuminate\Http\Request $request) {
+        
+        $category = \Modules\Category\Entities\Category::find(139);
+$products = $category->products;
+dd($products);
+        dd(1);
         if (isset($request['importproducts']) && $request['importproducts']) {
             $import = new \FleetCart\Imports\BrandUserImport();
             ini_set('max_execution_time', 3000);
