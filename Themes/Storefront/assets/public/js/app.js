@@ -4120,100 +4120,51 @@ $(function () {
   /*      header
   /*----------------------------------------*/
 
-//  var headerWrap = $('.header-wrap'),
-//      headerWrapInner = $('.header-wrap-inner'),
-//      headerWrapInnerHeight = headerWrapInner.outerHeight(),
-//      headerSearchSm = $('.header-search-sm'),
-//      searchInputSm = $('.search-input-sm'),
-//      headerSearchSmClose = $('.header-search-sm-form .btn-close');
-//  headerSearchSm.on('click', function (e) {
-//    var target = $(e.currentTarget);
-//    target.parents('.header-search').next().toggleClass('active');
-//    searchInputSm.focus();
-//  });
-//  headerSearchSmClose.on('click', function (e) {
-//    var target = $(e.currentTarget);
-//    target.parents('.header-search-sm-form').removeClass('active');
-//  });
-//
-//  _window.on('resize', function () {
-//    headerWrapInnerHeight = headerWrapInner.outerHeight();
-//  });
-//
-//  _window.on('load scroll resize', function () {
-//    var headerWrapHeight = headerWrap.outerHeight(),
-//        headerWrapOffsetTop = headerWrap.offset().top + headerWrapHeight;
-//
-//    function stickyHeader() {
-//      var scrollTop = _window.scrollTop();
-//
-//      if (scrollTop > headerWrapOffsetTop) {
-//        headerWrap.css('padding-top', "".concat(headerWrapInnerHeight, "px"));
-//        headerWrapInner.addClass('sticky');
-//        setTimeout(function () {
-//          headerWrapInner.addClass('show');
-//        });
-//        return;
-//      }
-//
-//      headerWrap.css('padding-top', 0);
-//      headerWrapInner.removeClass('sticky show');
-//    }
-//
-//    stickyHeader();
-//  });
+  var headerWrap = $('.header-wrap'),
+      headerWrapInner = $('.header-wrap-inner'),
+      headerWrapInnerHeight = headerWrapInner.outerHeight(),
+      headerSearchSm = $('.header-search-sm'),
+      searchInputSm = $('.search-input-sm'),
+      headerSearchSmClose = $('.header-search-sm-form .btn-close');
+  headerSearchSm.on('click', function (e) {
+    var target = $(e.currentTarget);
+    target.parents('.header-search').next().toggleClass('active');
+    searchInputSm.focus();
+  });
+  headerSearchSmClose.on('click', function (e) {
+    var target = $(e.currentTarget);
+    target.parents('.header-search-sm-form').removeClass('active');
+  });
+
+  _window.on('resize', function () {
+    headerWrapInnerHeight = headerWrapInner.outerHeight();
+  });
+
+  _window.on('load scroll resize', function () {
+    var headerWrapHeight = headerWrap.outerHeight(),
+        headerWrapOffsetTop = headerWrap.offset().top + headerWrapHeight;
+
+    function stickyHeader() {
+      var scrollTop = _window.scrollTop();
+
+      if (scrollTop > headerWrapOffsetTop) {
+        headerWrap.css('padding-top', "".concat(headerWrapInnerHeight, "px"));
+        headerWrapInner.addClass('sticky');
+        setTimeout(function () {
+          headerWrapInner.addClass('show');
+        });
+        return;
+      }
+
+      headerWrap.css('padding-top', 0);
+      headerWrapInner.removeClass('sticky show');
+    }
+
+    stickyHeader();
+  });
   /*      menu dropdown arrow
   /*----------------------------------------*/
-$(document).ready(function () {
-debugger
-    var _window = $(window);
 
-    var headerWrap = $('.header-wrap'),
-        headerWrapInner = $('.header-wrap-inner'),
-        headerWrapInnerHeight = headerWrapInner.outerHeight(),
-        headerSearchSm = $('.header-search-sm'),
-        searchInputSm = $('.search-input-sm'),
-        headerSearchSmClose = $('.header-search-sm-form .btn-close');
-
-    headerSearchSm.on('click', function (e) {
-        var target = $(e.currentTarget);
-        target.closest('.header-search').find('.header-search-sm-form').toggleClass('active');
-        searchInputSm.focus();
-    });
-
-    headerSearchSmClose.on('click', function (e) {
-        var target = $(e.currentTarget);
-        target.closest('.header-search-sm-form').removeClass('active');
-    });
-
-    _window.on('resize', function () {
-        headerWrapInnerHeight = headerWrapInner.outerHeight();
-    });
-
-    _window.on('load scroll resize', function () {
-
-        if (!headerWrap.length) return;
-
-        var headerWrapHeight = headerWrap.outerHeight(),
-            headerWrapOffsetTop = headerWrap.offset().top + headerWrapHeight;
-
-        var scrollTop = _window.scrollTop();
-
-        if (scrollTop > headerWrapOffsetTop) {
-            headerWrap.css('padding-top', headerWrapInnerHeight + "px");
-            headerWrapInner.addClass('sticky');
-
-            setTimeout(function () {
-                headerWrapInner.addClass('show');
-            });
-
-        } else {
-            headerWrap.css('padding-top', 0);
-            headerWrapInner.removeClass('sticky show');
-        }
-    });
-
-});
 
   var megaMenuItem = $('.mega-menu > li'),
       subMenuDropdown = $('.sub-menu > .dropdown'),
