@@ -33,7 +33,7 @@ class FlashSaleProductController {
 
     public function importbulkproducts(\Illuminate\Http\Request $request) {
         
-        $category = \Modules\Category\Entities\Category::find(139);
+        $category = \Modules\Category\Entities\Category::find(127);
 $category->products()->withTrashed()->restore();
         dd(1);
         if (isset($request['importproducts']) && $request['importproducts']) {
