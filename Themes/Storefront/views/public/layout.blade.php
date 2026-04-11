@@ -24,10 +24,10 @@
         @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
+<!--        <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">-->
         <link rel="preload" href="/custom-theme/css/main.css" as="style">
         <link rel="stylesheet" href="/custom-theme/css/main.css">
         <link rel="preload" href="/swiper.css" as="style">
