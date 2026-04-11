@@ -41,8 +41,6 @@ body:not(.rtl) {
 
 // 2. RTL Style
 body.rtl {
-    /* ملاحظة: يفضل نقل الـ @import لملف الـ HTML كـ <link> لتحسين السرعة */
-    /*@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');*/
     
     font-family: 'Tajawal', sans-serif !important;
 
