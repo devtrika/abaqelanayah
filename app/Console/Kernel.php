@@ -15,7 +15,7 @@ class Kernel extends ConsoleKernel {
     protected $commands = [
         Commands\ScaffoldModuleCommand::class,
         Commands\ScaffoldEntityCommand::class,
-        Commande\OptimizeExistingImages::class
+        Commands\OptimizeExistingImages::class
     ];
 
     /**
