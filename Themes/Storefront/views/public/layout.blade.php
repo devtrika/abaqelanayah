@@ -20,13 +20,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-M593FDGV');</script>
 
         <!-- End Google Tag Manager -->
-        @stack('meta')
 
-<!--        <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>-->
 
-<!--<link href="https://fonts.googleapis.com/css2?family=Rubik:300,400,500&display=swap" rel="stylesheet">-->
         @if (is_rtl())
         <link rel="preload" href="{{ v(Theme::url('public/css/app.rtl.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}"></noscript>
