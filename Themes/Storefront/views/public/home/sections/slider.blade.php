@@ -14,7 +14,7 @@
                     >
                         @foreach ($slider->slides as $slide)
                             <div class="slide">
-                                <img src="{{ $slide->file->path }}" data-animation-in="zoomInImage" class="slider-image animated">
+                                <img src="{{ $slide->file->path }}" loading="lazy" data-animation-in="zoomInImage" class="slider-image animated">
 
                                 <div class="slide-content {{ $slide->isAlignedLeft() ? 'align-left' : 'align-right' }}">
                                     <div class="captions">
