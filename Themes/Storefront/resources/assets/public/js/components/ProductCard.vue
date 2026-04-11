@@ -53,4 +53,30 @@
         </div>
     </div>
 </template>
+<script>
+    import ProductRating from './ProductRating.vue';
+    import ProductCardMixin from '../mixins/ProductCardMixin';
 
+    export default {
+        data() {
+            return {
+                isAuthUser: window.FleetCart.isAuthUser
+            }
+        },
+        components: {ProductRating},
+
+        mixins: [
+            ProductCardMixin,
+        ],
+        methods: {
+            removeWishListItem() {
+                eventBus.$emit("removeProduct", this.product);
+            }
+        },
+
+        props: ['product', 'wishListView', 'is_bundle'],
+        created() {
+            
+        },
+    };
+</script>
