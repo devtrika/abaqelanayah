@@ -1,14 +1,18 @@
 @mixin directionStyle($left, $right) {
+    // تحديد متغيرات الـ Transform داخل الـ Mixin
+    $plus: if($left == left, '', '-');
+    $minus: if($left == left, '-', '');
+
     // floating-input 
     .floating-input {
         label:not(.error-feedback) {
             #{$left}: 0;
-            #{$right}: auto; // تأمين عشان الاتجاهين ميضربوش في بعض
+            #{$right}: auto; // تأمين الاتجاه العكسي
         }
     }
 
+    // تصحيح مكان سهم الـ select بناءً على الاتجاه
     .custom-select {
-        // ظبطت الـ Background position عشان يسمع الـ $right صح
         background-position: #{$right} 0.75rem center !important;
         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") !important;
         background-repeat: no-repeat !important;
@@ -30,18 +34,18 @@
     }
 }
 
-// LTR Style
+// 1. LTR Style
 body:not(.rtl) {
     @include directionStyle(left, right);
 }
 
-// RTL Style
+// 2. RTL Style
 body.rtl {
-    /* تنبيه: شلت الـ @import من هنا وحطيتها في ملف الـ Layout HTML 
-       عشان الـ Import جوه الـ CSS بيخسرك سكور في Performance جوجل (Render Blocking).
-    */
-    font-family: 'Tajawal', sans-serif;
+    /* ملاحظة: يفضل نقل الـ @import لملف الـ HTML كـ <link> لتحسين السرعة */
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
     
+    font-family: 'Tajawal', sans-serif !important;
+
     h1, h2, h3, h4, h5, h6, p, button, .btn, span:not(.las) {
         font-family: 'Tajawal', sans-serif !important;
     }
@@ -51,18 +55,20 @@ body.rtl {
         transform: rotate(180deg);
     }
 
-    // Product
+    // Product Pricing
     .bundle-section .bundle-price, 
     .product-card .product-price-clone, 
     .bundles-offer-section .bundle-card .bundle-price {
         font-weight: 600;
     }
 
-    // Flatpickr
-    .flatpickr-months .flatpickr-prev-month, 
-    .flatpickr-months .flatpickr-next-month {
-        transform: rotate(180deg);
-        top: 9px;
+    // Flatpickr Adjustments
+    .flatpickr-months {
+        .flatpickr-prev-month, 
+        .flatpickr-next-month {
+            transform: rotate(180deg);
+            top: 9px;
+        }
     }
 
     @include directionStyle(right, left);
