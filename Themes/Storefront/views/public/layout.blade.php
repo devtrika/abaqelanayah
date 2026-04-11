@@ -375,8 +375,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         display: none !important;
     }
 }
-img {
-    content-visibility: auto; /* بيخلي المتصفح ميرسمش الصور اللي مش باينة */
-}
+
 </style>
 </html>

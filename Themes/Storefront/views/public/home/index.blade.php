@@ -17,7 +17,7 @@
             <div class="swiper-slide">
                 <div class="category-img-wrapper">
                     <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">
-                        <img src="{{ $categorym->logo->path }}" width="250" height="250" loading="lazy" style="aspect-ratio: 1/1; object-fit: contain;" alt="{{ $categorym->name }}" />
+                        <img src="{{ $categorym->logo->path }}" loading="lazy" alt="{{ $categorym->name }}" />
                     </a>
                 </div>
                 <a href="{{ route('categories.products.index', ['category' => $categorym->slug]) }}">

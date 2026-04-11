@@ -19,7 +19,7 @@
                         <!-- <h3>{{ setting('store_name') }}</h3> -->
                         <img src="/custom-theme/images/logo.svg" alt="logo">
                         @else
-                        <img src="{{ $logo }}" width="250" height="250" loading="lazy" style="aspect-ratio: 1/1; object-fit: contain;" alt="logo">
+                        <img src="{{ $logo }}" loading="lazy" alt="logo">
                         @endif
                     </a>
                 </div>
