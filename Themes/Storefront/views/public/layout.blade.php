@@ -189,7 +189,7 @@
         height: 100%;
         object-fit: cover;
         border-radius: 50%;
-            background-color: #fcf594;
+            /*background-color: #fcf594;*/
     }
 
     /* Category name */
