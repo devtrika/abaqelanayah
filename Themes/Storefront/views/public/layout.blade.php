@@ -300,7 +300,7 @@
     height: auto !important;
     aspect-ratio: 1 / 1 !important; /* ده بيخلي المتصفح يحجز مربع 183x183 فوراً */
     object-fit: contain;
-    background-color: #f8f9fa; /* لون خلفية خفيف يظهر مكان الصورة وهي بتتحمل */
+/*    background-color: #f8f9fa;  لون خلفية خفيف يظهر مكان الصورة وهي بتتحمل */
     display: block;
 }
 
