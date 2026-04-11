@@ -375,37 +375,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         display: none !important;
     }
 }
-/* منع اهتزاز الصفحة وتوحيد شكل الصور */
-.product-card .product-image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1; /* بيخلي الصورة مربعة دايماً */
-    /*background: #f8f9fa;  خلفية خفيفة لحد ما الصورة تحمل */
-    overflow: hidden;
-}
 
-.product-card .product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; /* بيخلي الصورة تظهر كاملة بدون قص */
-    transition: transform 0.3s ease;
-}
-
-/* توحيد طول الكارد عشان الـ Alignment */
-.product-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: space-between;
-}
-
-.product-card .product-name h6 {
-    /* تحديد عدد السطور لاسم المنتج عشان الكاردات تبقى سوى واحد */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 3em; 
-}
 </style>
 </html>

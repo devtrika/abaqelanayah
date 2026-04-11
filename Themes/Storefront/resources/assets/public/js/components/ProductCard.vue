@@ -2,7 +2,7 @@
     <div class="product-card">
         <div class="product-card-top">
             <a :href="productUrl" class="product-image">
-                <img :src="baseImage" :class="{ 'image-placeholder': ! hasBaseImage }" alt="product image">
+                <img :src="baseImage" :class="{ 'image-placeholder': ! hasBaseImage }" loading="lazy" alt="product image">
             </a>
 
             <ul class="list-inline product-badge">
