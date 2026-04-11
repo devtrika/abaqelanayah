@@ -380,7 +380,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1; /* بيخلي الصورة مربعة دايماً */
-    background: #f8f9fa; /* خلفية خفيفة لحد ما الصورة تحمل */
+    /*background: #f8f9fa;  خلفية خفيفة لحد ما الصورة تحمل */
     overflow: hidden;
 }
 
