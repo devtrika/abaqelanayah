@@ -1,3 +1,18 @@
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/tajawal-v15-arabic-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/tajawal-v15-arabic-700.woff2') format('woff2');
+}
 @mixin directionStyle($left, $right) {
     // تحديد متغيرات الـ Transform داخل الـ Mixin
     $plus: if($left == left, '', '-');
