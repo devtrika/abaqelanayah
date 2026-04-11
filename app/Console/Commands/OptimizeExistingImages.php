@@ -3,9 +3,8 @@
 namespace FleetCart\Console\Commands;
 
 use Illuminate\Console\Command;
-use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\File;
-
+use Intervention\Image\ImageManagerStatic as Image;
 class OptimizeExistingImages extends Command
 {
     protected $signature = 'images:optimize';
