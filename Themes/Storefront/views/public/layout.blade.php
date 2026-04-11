@@ -16,10 +16,12 @@
         @stack('meta')
 
         @if (is_rtl())
-    <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}">
-@else
-    <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.css')) }}">
-@endif
+        <link rel="preload" href="{{ v(Theme::url('public/css/app.rtl.css')) }}"as="style" onload="this.onload=null;this.rel='stylesheet'">
+       <noscript> <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}"></noscript>
+        @else
+        <link rel="preload" href="{{ v(Theme::url('public/css/app.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+       <noscript> <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.css')) }}"></noscript>
+        @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
         <link rel="preconnect" href="https://fonts.googleapis.com">
