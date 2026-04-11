@@ -24,10 +24,10 @@
         @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
-<!--        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">-->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
         <link rel="preload" href="/custom-theme/css/main.css" as="style">
         <link rel="stylesheet" href="/custom-theme/css/main.css">
         <link rel="preload" href="/swiper.css" as="style">
@@ -86,13 +86,13 @@
         @stack('globals')
         @routes
 
-<!--        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV"></script>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'GTM-M593FDGV');
-</script>-->
+</script>
     </head>
 
     <body class="page-template {{ is_rtl() ? 'rtl' : 'ltr' }}"
@@ -101,10 +101,10 @@
           --color-primary-hover: #{{ $themeColor->darken(8) }};
           --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
           --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};">
-<!--<noscript>
+<noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M593FDGV"
     height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>-->
+</noscript>
         <div class="wrapper d-flex flex-column justify-content-between" id="app">
             @include('public.layout.header')
             @include('public.layout.breadcrumb')
