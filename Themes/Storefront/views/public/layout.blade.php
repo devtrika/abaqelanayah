@@ -294,6 +294,23 @@
     aspect-ratio: 1 / 1; /* بيحجز مكان مربع للصورة فوراً */
     /*background: #f7f7f7;  لون خفيف يظهر مكان الصورة وهي بتتحمل */
 }
+/* حجز مكان الصورة المربع قبل ما تتحمل */
+.product-card .product-image img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important; /* ده بيخلي المتصفح يحجز مربع 183x183 فوراً */
+    object-fit: contain;
+    background-color: #f8f9fa; /* لون خلفية خفيف يظهر مكان الصورة وهي بتتحمل */
+    display: block;
+}
 
+/* حل مشكلة تهنيج الـ Slick Slider */
+.slick-track {
+    display: flex !important;
+    align-items: stretch;
+}
+.slick-slide {
+    height: auto !important;
+}
 </style>
 </html>
