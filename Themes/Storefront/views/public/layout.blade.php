@@ -312,5 +312,14 @@
 .slick-slide {
     height: auto !important;
 }
+.slick-slide {
+    visibility: visible !important; /* اجبر السلايدات تكون معرفة للمتصفح */
+}
+.slick-cloned {
+    pointer-events: none; /* عشان السلايدات المكررة ماتعملش تشتيت */
+}img[loading="lazy"] {
+    display: block;
+    aspect-ratio: 1 / 1; 
+}
 </style>
 </html>
