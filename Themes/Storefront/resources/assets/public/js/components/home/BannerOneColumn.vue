@@ -6,7 +6,7 @@
                 class="banner"
                 :target="banner.open_in_new_window ? '_blank' : '_self'"
             >
-                <img :src="banner.image.path" alt="banner">
+                <img :src="banner.image.path" alt="banner" loading="lazy">
             </a>
         </div>
     </section>
