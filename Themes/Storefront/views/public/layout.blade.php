@@ -319,7 +319,7 @@
     pointer-events: none; /* عشان السلايدات المكررة ماتعملش تشتيت */
 }img[loading="lazy"] {
     display: block;
-    aspect-ratio: 1 / 1; 
+    /*aspect-ratio: 1 / 1;*/ 
 }
 </style>
 </html>
