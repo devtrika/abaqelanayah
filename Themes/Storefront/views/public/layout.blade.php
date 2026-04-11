@@ -288,6 +288,12 @@
         display: none !important;
     }
 }
+.product-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1; /* بيحجز مكان مربع للصورة فوراً */
+    /*background: #f7f7f7;  لون خفيف يظهر مكان الصورة وهي بتتحمل */
+}
 
 </style>
 </html>
