@@ -83,13 +83,13 @@
         @stack('globals')
         @routes
 
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV"></script>
+<!--        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'GTM-M593FDGV');
-</script>
+</script>-->
     </head>
 
     <body class="page-template {{ is_rtl() ? 'rtl' : 'ltr' }}"
@@ -98,10 +98,10 @@
           --color-primary-hover: #{{ $themeColor->darken(8) }};
           --color-primary-transparent: {{ color2rgba($themeColor, 0.8) }};
           --color-primary-transparent-lite: {{ color2rgba($themeColor, 0.3) }};">
-<noscript>
+<!--<noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M593FDGV"
     height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
+</noscript>-->
         <div class="wrapper d-flex flex-column justify-content-between" id="app">
             @include('public.layout.header')
             @include('public.layout.breadcrumb')
