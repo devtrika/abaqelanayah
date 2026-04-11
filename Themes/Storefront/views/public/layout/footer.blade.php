@@ -33,7 +33,9 @@
                             @if (social_links()->isNotEmpty())
                             <ul class="list-inline social-links mt-4">
                                 @foreach (social_links() as $icon => $socialLink)
-                                <li>
+                                <li style='display: inline-block;
+    width: 30px; /* القيمة التقريبية لحجم الأيقونة */
+    height: 30px;'>
                                     <a href="{{ $socialLink }}">
                                         <i class="{{ $icon }}"></i>
                                     </a>
