@@ -23,8 +23,11 @@
 
 <IfModule mod_headers.c>
     <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|js|css|swf|woff|woff2)$">
-        Header set Cache-Control "max-age=31536000, public, must-revalidate"
-        Header unset ETag
-        FileETag None
+        Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
 </IfModule>
