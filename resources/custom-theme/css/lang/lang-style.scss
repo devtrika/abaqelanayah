@@ -1,23 +1,20 @@
 @mixin directionStyle($left, $right) {
-    // .class-name {
-    //     margin-#{$left}: 10px;
-    //     padding-#{$right}: 15px;
-    //     #{$left}: 0;
-    //     #{$right}: 5px;
-    //     border-#{$left}: 1px solid #000;
-    //    transform: translateX(#{$plus}100%);
-    //    transform: translateX(${minus}100%);
-    // }
-
     // floating-input 
     .floating-input {
         label:not(.error-feedback) {
             #{$left}: 0;
+            #{$right}: auto; // تأمين عشان الاتجاهين ميضربوش في بعض
         }
     }
+
     .custom-select {
-        background:  url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat $right 0.75rem center/8px 10px !important;
+        // ظبطت الـ Background position عشان يسمع الـ $right صح
+        background-position: #{$right} 0.75rem center !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-size: 8px 10px !important;
     }
+
     // home-products
     .home-products {
         @include maxSmScreen {
@@ -33,31 +30,40 @@
     }
 }
 
-//ltr style
+// LTR Style
 body:not(.rtl) {
     @include directionStyle(left, right);
 }
 
-//rtl style
+// RTL Style
 body.rtl {
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    /* تنبيه: شلت الـ @import من هنا وحطيتها في ملف الـ Layout HTML 
+       عشان الـ Import جوه الـ CSS بيخسرك سكور في Performance جوجل (Render Blocking).
+    */
     font-family: 'Tajawal', sans-serif;
+    
     h1, h2, h3, h4, h5, h6, p, button, .btn, span:not(.las) {
-        font-family: 'Tajawal', sans-serif;
+        font-family: 'Tajawal', sans-serif !important;
     }
-    // helpers
+
+    // Helpers
     .rotate-180 {
         transform: rotate(180deg);
     }
-    //product
-    .bundle-section .bundle-price, .product-card .product-price-clone, .bundles-offer-section .bundle-card .bundle-price {
+
+    // Product
+    .bundle-section .bundle-price, 
+    .product-card .product-price-clone, 
+    .bundles-offer-section .bundle-card .bundle-price {
         font-weight: 600;
     }
-    // flatpicker
-    .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month {
+
+    // Flatpickr
+    .flatpickr-months .flatpickr-prev-month, 
+    .flatpickr-months .flatpickr-next-month {
         transform: rotate(180deg);
         top: 9px;
     }
-    @include directionStyle(right, left);
 
+    @include directionStyle(right, left);
 }
