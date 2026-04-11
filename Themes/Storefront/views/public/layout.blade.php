@@ -15,16 +15,16 @@
         
         @stack('meta')
 
-<!--        @if (is_rtl())
+        @if (is_rtl())
         <link rel="preload" href="{{ v(Theme::url('public/css/app.rtl.css')) }}"as="style" onload="this.onload=null;this.rel='stylesheet'">
        <noscript> <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.rtl.css')) }}"></noscript>
         @else
         <link rel="preload" href="{{ v(Theme::url('public/css/app.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
        <noscript> <link rel="stylesheet" href="{{ v(Theme::url('public/css/app.css')) }}"></noscript>
-        @endif-->
+        @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
