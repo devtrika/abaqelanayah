@@ -177,7 +177,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- <script src="{{ v(Theme::url('public/js/app.js')) }}"></script> -->
 
     <!-- custom js -->
-    <script src="/custom-theme/js/main.js"></script>
+    <script src="/custom-theme/js/main.js" defer></script>
 
     @stack('scripts')
 
