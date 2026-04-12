@@ -289,10 +289,10 @@
     }
 }
 .product-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1; /* بيحجز مكان مربع للصورة فوراً */
-    /*background: #f7f7f7;  لون خفيف يظهر مكان الصورة وهي بتتحمل */
+    width: 211px !important; /* المقاس اللي جوجل شافه في الموبايل */
+    height: 211px !important;
+    object-fit: cover; /* عشان الصورة متتمطش لو أبعادها مختلفة */
+    aspect-ratio: 1 / 1;
 }
 /* حجز مكان الصورة المربع قبل ما تتحمل */
 .product-card .product-image img {
