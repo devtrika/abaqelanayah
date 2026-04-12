@@ -19,7 +19,9 @@
                         <!-- <h3>{{ setting('store_name') }}</h3> -->
                         <img src="/custom-theme/images/logo.svg" alt="logo">
                         @else
-                        <img src="{{ $logo }}" loading="lazy" width="80" height="80" alt="logo">
+                        <img src="{{ $logo }}" fetchpriority="high" 
+     width="140" 
+     height="105" alt="logo">
                         @endif
                     </a>
                 </div>
