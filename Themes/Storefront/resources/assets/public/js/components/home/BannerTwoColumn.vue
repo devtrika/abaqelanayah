@@ -18,7 +18,7 @@
                         class="banner"
                         :target="data.banner_2.open_in_new_window ? '_blank' : '_self'"
                     >
-                        <img :src="data.banner_2.image.path" alt="banner" width="80" height="80">
+                        <img :src="data.banner_2.image.path" alt="banner" width="80" height="300">
                     </a>
                 </div>
             </div>
