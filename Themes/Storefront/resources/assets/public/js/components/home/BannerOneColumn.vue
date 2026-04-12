@@ -6,7 +6,9 @@
                 class="banner"
                 :target="banner.open_in_new_window ? '_blank' : '_self'"
             >
-                <img :src="banner.image.path" fetchpriority="high"     width="80" height="400">
+                <img :src="banner.image.path" fetchpriority="high"     width="1200" 
+     height="400" 
+     style="width: 100%; height: auto;"">
             </a>
         </div>
     </section>
