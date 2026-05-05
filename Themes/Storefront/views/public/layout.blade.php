@@ -24,7 +24,7 @@
         @endif
 
         <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
-    <link rel="preload" href="/tajawal-v15-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <!--<link rel="preload" href="/tajawal-v15-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>-->
         <link rel="preload" href="/custom-theme/css/main.css" as="style">
         <link rel="stylesheet" href="/custom-theme/css/main.css">
         <link rel="preload" href="/swiper.css" as="style">
