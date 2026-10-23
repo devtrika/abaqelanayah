@@ -40,6 +40,16 @@ class Sentinel implements Guard
     }
 
     /**
+     * Determine if the guard has a user instance.
+     *
+     * @return bool
+     */
+    public function hasUser()
+    {
+        return ! is_null(SentinelFacade::getUser(false));
+    }
+
+    /**
      * Get the ID for the currently authenticated user.
      *
      * @return int|null

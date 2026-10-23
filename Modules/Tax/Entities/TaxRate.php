@@ -11,6 +11,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TaxRate extends Model
 {
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+    ];
+
     use Translatable, SoftDeletes;
 
     /**
@@ -26,13 +37,6 @@ class TaxRate extends Model
      * @var array
      */
     protected $fillable = ['country', 'state', 'city', 'zip', 'rate', 'position'];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['start_date', 'end_date', 'deleted_at'];
 
     /**
      * The attributes that are translatable.

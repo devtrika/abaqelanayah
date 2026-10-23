@@ -4,7 +4,7 @@ namespace FleetCart\Exceptions;
 
 use Throwable;
 use Illuminate\Http\Request;
-use Swift_TransportException;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
@@ -53,7 +53,7 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $e)
     {
-        if ($e instanceof Swift_TransportException) {
+        if ($e instanceof TransportExceptionInterface) {
             return $this->handleSwiftException($request, $e);
         }
 
@@ -79,12 +79,12 @@ class Handler extends ExceptionHandler
      * Handle swift transport exception.
      *
      * @param \Illuminate\Http\Request $request
-     * @param \Swift_TransportException $e
+     * @param \TransportExceptionInterface $e
      * @return mixed
      *
-     * @throws \Swift_TransportException
+     * @throws \Symfony\Component\Mailer\Exception\TransportExceptionInterface
      */
-    private function handleSwiftException(Request $request, Swift_TransportException $e)
+    private function handleSwiftException(Request $request, TransportExceptionInterface $e)
     {
         if (config('app.debug')) {
             throw $e;

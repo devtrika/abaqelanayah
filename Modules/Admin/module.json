@@ -7,5 +7,6 @@
         "Maatwebsite\\Sidebar\\SidebarServiceProvider",
         "Modules\\Admin\\Providers\\AdminServiceProvider",
         "Modules\\Admin\\Providers\\SidebarServiceProvider"
-    ]
+    ],
+    "priority": 10
 }

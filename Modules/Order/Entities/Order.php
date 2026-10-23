@@ -18,8 +18,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Transaction\Entities\Transaction;
 
 class Order extends Model {
-
     use SoftDeletes;
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+    ];
 
     const CANCELED = 'canceled';
     const COMPLETED = 'completed';
@@ -35,13 +44,6 @@ class Order extends Model {
      * @var array
      */
     protected $guarded = [];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['start_date', 'end_date', 'deleted_at'];
 
     public static function totalSales() {
         return Money::inDefaultCurrency(

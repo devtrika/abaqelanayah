@@ -184,7 +184,7 @@ $lang = Config::get('app.locale');
 
             <?php $pages = Modules\Page\Entities\Page::whereNull('is_up')->orWhere('is_up', '0')->get(); ?>
             @foreach($pages as $page)
-            <li class="nav-item"><a href="/{{$page['slug']}}" class="nav-link text-light">{{$page->translate($lang)['name']}}</a></li>
+            <li class="nav-item"><a href="/{{$page['slug']}}" class="nav-link text-light">{{ optional($page->translate($lang))->name ?? $page->name }}</a></li>
             @endforeach
                     <li class="nav-item"><a href="{{ route('contact.create') }}"  class="nav-link text-light" >{{ trans('storefront::contact.contact') }} </a></li>
 

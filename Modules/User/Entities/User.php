@@ -18,11 +18,13 @@ class User extends EloquentUser implements AuthenticatableContract
     use Authenticatable;
 
     /**
-     * The attributes that should be mutated to dates.
+     * The attributes that should be cast to native types.
      *
      * @var array
      */
-    protected $dates = ['last_login'];
+    protected $casts = [
+        'last_login' => 'datetime',
+    ];
 
     public static function registered($email)
     {

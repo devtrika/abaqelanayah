@@ -18,3 +18,7 @@ npm-debug.log
 yarn-error.log
 .env
 /nbproject
+.DS_Store
+/storage/*.key
+/.phpunit.result.cache
+error_log

@@ -32,7 +32,7 @@
                                     <a href="#" class="translation editable-click {{ array_has($translation, $locale) ? '' : 'editable-empty' }}"
                                         data-locale="{{ $locale }}"
                                         data-key="{{ $key }}"
-                                    >{{ array_get($translation, $locale) }}</a>
+                                    >{{ is_array(array_get($translation, $locale)) ? "" : array_get($translation, $locale) }}</a>
                                 </td>
                             @endforeach
                         </tr>

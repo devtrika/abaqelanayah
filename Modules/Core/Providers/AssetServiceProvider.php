@@ -62,7 +62,7 @@ class AssetServiceProvider extends ServiceProvider
     private function addModulesAssets()
     {
         foreach ($this->app['modules']->allEnabled() as $module) {
-            $assets = config("fleetcart.modules.{$module->getAlias()}.assets");
+            $assets = config("fleetcart.modules.{$module->get('alias')}.assets");
 
             if (! is_null($assets)) {
                 $this->addAssets($assets);

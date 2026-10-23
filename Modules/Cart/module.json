@@ -6,5 +6,6 @@
     "providers": [
         "Modules\\Cart\\Providers\\CartServiceProvider",
         "Modules\\Cart\\Providers\\EventServiceProvider"
-    ]
+    ],
+    "priority": 100
 }

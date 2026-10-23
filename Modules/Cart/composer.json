@@ -8,8 +8,8 @@
         }
     ],
     "require": {
-        "php": ">=7.2.5",
-        "darryldecode/cart": "^4.0"
+        "php": "^8.3",
+        "darryldecode/cart": "*"
     },
     "autoload": {
         "psr-4": {

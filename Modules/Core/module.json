@@ -10,5 +10,6 @@
         "Modules\\Core\\Providers\\AssetServiceProvider",
         "Modules\\Core\\Providers\\SearchEngineServiceProvider",
         "Modules\\Core\\Providers\\RouteServiceProvider"
-    ]
+    ],
+    "priority": 0
 }

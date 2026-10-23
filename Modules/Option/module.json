@@ -8,5 +8,6 @@
     ],
     "files": [
         "helpers.php"
-    ]
+    ],
+    "priority": 100
 }

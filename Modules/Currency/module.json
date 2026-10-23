@@ -7,5 +7,6 @@
         "Modules\\Currency\\Providers\\CurrencyServiceProvider",
         "Modules\\Currency\\Providers\\EventServiceProvider",
         "Modules\\Currency\\Providers\\CurrencyExchangeRateServiceProvider"
-    ]
+    ],
+    "priority": 100
 }

@@ -6,5 +6,6 @@
     "providers": [
         "Modules\\Menu\\Providers\\MenuServiceProvider",
         "Modules\\Menu\\Providers\\EventServiceProvider"
-    ]
+    ],
+    "priority": 90
 }

@@ -6,5 +6,6 @@
     "providers": [
         "Modules\\Attribute\\Providers\\AttributeServiceProvider",
         "Modules\\Attribute\\Providers\\EventServiceProvider"
-    ]
+    ],
+    "priority": 100
 }

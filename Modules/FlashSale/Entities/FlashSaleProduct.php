@@ -8,6 +8,16 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class FlashSaleProduct extends Pivot
 {
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'end_date' => 'datetime',
+    ];
+
     /**
      * Indicates if the IDs are auto-incrementing.
      *
@@ -21,15 +31,6 @@ class FlashSaleProduct extends Pivot
      * @var string
      */
     protected $table = 'flash_sale_products';
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = [
-        'end_date',
-    ];
 
     /**
      * The accessors to append to the model's array form.

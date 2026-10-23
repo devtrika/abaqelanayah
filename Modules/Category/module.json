@@ -5,5 +5,6 @@
     "order": 70,
     "providers": [
         "Modules\\Category\\Providers\\CategoryServiceProvider"
-    ]
+    ],
+    "priority": 70
 }

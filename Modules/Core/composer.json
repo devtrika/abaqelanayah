@@ -8,13 +8,13 @@
         }
     ],
     "require": {
-        "php": ">=7.2.5",
-        "algolia/algoliasearch-client-php": "^2.5",
-        "laravel/scout": "^8.0",
-        "league/flysystem-aws-s3-v3": "^1.0",
-        "mcamara/laravel-localization": "^1.4",
-        "predis/predis": "^1.1",
-        "tightenco/ziggy": "^0.9"
+        "php": "^8.3",
+        "algolia/algoliasearch-client-php": "^4.0",
+        "laravel/scout": "^11.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
+        "mcamara/laravel-localization": "^2.4",
+        "predis/predis": "^3.0",
+        "tightenco/ziggy": "^2.6"
     },
     "autoload": {
         "psr-4": {

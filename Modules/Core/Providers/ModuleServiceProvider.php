@@ -4,7 +4,6 @@ namespace Modules\Core\Providers;
 
 use Nwidart\Modules\Module;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory as ModelFactory;
 
 class ModuleServiceProvider extends ServiceProvider
 {
@@ -20,7 +19,6 @@ class ModuleServiceProvider extends ServiceProvider
             $this->loadTranslations($module);
             $this->loadConfigs($module);
             $this->loadMigrations($module);
-            $this->loadModelFactories($module);
         }
     }
 
@@ -32,7 +30,7 @@ class ModuleServiceProvider extends ServiceProvider
      */
     private function loadViews(Module $module)
     {
-        $this->loadViewsFrom("{$module->getPath()}/Resources/views", $module->getAlias());
+        $this->loadViewsFrom("{$module->getPath()}/Resources/views", $module->get('alias'));
     }
 
     /**
@@ -43,7 +41,7 @@ class ModuleServiceProvider extends ServiceProvider
      */
     private function loadTranslations(Module $module)
     {
-        $this->loadTranslationsFrom("{$module->getPath()}/Resources/lang", $module->getAlias());
+        $this->loadTranslationsFrom("{$module->getPath()}/Resources/lang", $module->get('alias'));
     }
 
     /**
@@ -61,7 +59,7 @@ class ModuleServiceProvider extends ServiceProvider
         ])->filter(function ($path) {
             return file_exists($path);
         })->each(function ($path, $filename) use ($module) {
-            $this->mergeConfigFrom($path, "fleetcart.modules.{$module->getAlias()}.{$filename}");
+            $this->mergeConfigFrom($path, "fleetcart.modules.{$module->get('alias')}.{$filename}");
         });
     }
 
@@ -74,20 +72,5 @@ class ModuleServiceProvider extends ServiceProvider
     private function loadMigrations(Module $module)
     {
         $this->loadMigrationsFrom("{$module->getPath()}/Database/Migrations");
-    }
-
-    /**
-     * Load model factories for the given module.
-     *
-     * @param \Nwidart\Modules\Module $module
-     * @return void
-     */
-    private function loadModelFactories(Module $module)
-    {
-        $path = "{$module->getPath()}/Database/Factories";
-
-        if (is_dir($path)) {
-            $this->app[ModelFactory::class]->load($path);
-        }
     }
 }

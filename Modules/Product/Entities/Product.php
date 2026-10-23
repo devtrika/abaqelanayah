@@ -80,21 +80,12 @@ class Product extends Model {
         'manage_stock' => 'boolean',
         'in_stock' => 'boolean',
         'is_active' => 'boolean',
-    ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = [
-        'special_price_start',
-        'special_price_end',
-        'new_from',
-        'new_to',
-        'start_date',
-        'end_date',
-        'deleted_at',
+        'special_price_start' => 'datetime',
+        'special_price_end' => 'datetime',
+        'new_from' => 'datetime',
+        'new_to' => 'datetime',
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
     ];
 
     /**

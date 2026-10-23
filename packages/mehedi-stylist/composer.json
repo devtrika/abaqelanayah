@@ -1,0 +1,45 @@
+{
+    "name": "mehedi/stylist",
+    "description": "Laravel theming package.",
+    "authors": [
+        {
+            "name": "Kirk Bushell",
+            "email": "torm3nt@gmail.com"
+        },
+        {
+            "name": "Mike Dugan",
+            "email": "mike@mjdugan.com"
+        },
+        {
+            "name": "Yassine Kraiem",
+            "email": "kamisama953@gmail.com"
+        },
+        {
+            "name": "Mehedi Hasan",
+            "email": "MehediDracula@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0|^13.0",
+        "laravelcollective/html": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mehedi\\Stylist\\": "src/Stylist"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mehedi\\Stylist\\StylistServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "preferred-install": "dist"
+    },
+    "license": "MIT",
+    "version": "99.0.0"
+}

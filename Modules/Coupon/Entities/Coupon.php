@@ -56,14 +56,9 @@ class Coupon extends Model
     protected $casts = [
         'free_shipping' => 'boolean',
         'is_active' => 'boolean',
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
     ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['start_date', 'end_date', 'deleted_at'];
 
     /**
      * The attributes that are translatable.
