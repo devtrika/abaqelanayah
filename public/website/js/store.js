@@ -301,33 +301,44 @@
         },
     };
 
+    function applyCoupon($box) {
+        var $button = $box.find('button');
+        var hasCoupon = $box.hasClass('has-coupon');
+        var code = $.trim($box.find('input').val());
+
+        if (!hasCoupon && !code) {
+            return;
+        }
+
+        $button.data('apply-text', $button.data('apply-text') || $button.text()).addClass('is-loading');
+
+        (hasCoupon
+            ? api('DELETE', SF.cartPage.couponRemove)
+            : api('POST', SF.cartPage.couponStore, { coupon: code }))
+            .done(function (cart) {
+                Cart.set(cart);
+
+                if (!hasCoupon) {
+                    Toast.show(SF.cartPage.i18n.applied, 'success');
+                }
+            })
+            .fail(function (xhr) { Toast.show(errorMessage(xhr), 'error'); })
+            .always(function () { $button.removeClass('is-loading'); });
+    }
+
     $(document)
-        .on('submit', '[data-coupon-form]', function (e) {
+        .on('submit', 'form[data-coupon-form]', function (e) {
             e.preventDefault();
-
-            var $form = $(this);
-            var $button = $form.find('button');
-            var hasCoupon = $form.hasClass('has-coupon');
-            var code = $.trim($form.find('input').val());
-
-            if (!hasCoupon && !code) {
-                return;
+            applyCoupon($(this));
+        })
+        .on('click', '[data-coupon-submit]', function () {
+            applyCoupon($(this).closest('[data-coupon-form]'));
+        })
+        .on('keydown', '[data-coupon-input]', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                applyCoupon($(this).closest('[data-coupon-form]'));
             }
-
-            $button.data('apply-text', $button.data('apply-text') || $button.text()).addClass('is-loading');
-
-            (hasCoupon
-                ? api('DELETE', SF.cartPage.couponRemove)
-                : api('POST', SF.cartPage.couponStore, { coupon: code }))
-                .done(function (cart) {
-                    Cart.set(cart);
-
-                    if (!hasCoupon) {
-                        Toast.show(SF.cartPage.i18n.applied, 'success');
-                    }
-                })
-                .fail(function (xhr) { Toast.show(errorMessage(xhr), 'error'); })
-                .always(function () { $button.removeClass('is-loading'); });
         })
         .on('change', '[data-shipping-method]', function () {
             api('POST', SF.cartPage.shipping, { shipping_method: $(this).val() })
@@ -584,7 +595,10 @@
         var $first = $form.find('[data-error-for]:not([hidden])').first();
 
         if ($first.length) {
-            $('html, body').animate({ scrollTop: $first.closest('.sf-option, .sf-field').offset().top - 140 }, 250);
+            var $anchor = $first.closest('.sf-option, .sf-field');
+            var top = ($anchor.length ? $anchor : $first.parent()).offset().top;
+
+            $('html, body').animate({ scrollTop: top - 140 }, 250);
         }
     }
 
@@ -702,6 +716,159 @@
             });
         }
     });
+
+    /* ------------------------------------------------------------ checkout */
+
+    // Turn "billing[first_name]" style fields into nested objects, as the order request expects.
+    function nestedForm($form) {
+        var data = {};
+
+        $.each($form.serializeArray(), function (i, field) {
+            var keys = field.name.replace(/\]/g, '').split('[');
+            var target = data;
+
+            for (var k = 0; k < keys.length - 1; k++) {
+                target = target[keys[k]] = target[keys[k]] || {};
+            }
+
+            target[keys[keys.length - 1]] = field.value;
+        });
+
+        return data;
+    }
+
+    var Checkout = {
+        stripe: null,
+        card: null,
+
+        init: function () {
+            var cfg = SF.checkout;
+
+            if (!cfg || !$('[data-checkout-form]').length) {
+                return;
+            }
+
+            if (cfg.stripeKey && window.Stripe) {
+                Checkout.stripe = window.Stripe(cfg.stripeKey);
+                Checkout.card = Checkout.stripe.elements().create('card', { hidePostalCode: true });
+                Checkout.card.mount('#sf-stripe-card');
+            }
+
+            Checkout.togglePaymentExtras();
+        },
+
+        togglePaymentExtras: function () {
+            var method = $('[data-checkout-form] input[name="payment_method"]:checked').val();
+
+            $('[data-stripe-box]').prop('hidden', method !== 'stripe');
+        },
+
+        fail: function ($form, xhr) {
+            Checkout.done($form);
+
+            if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                showErrors($form, xhr.responseJSON.errors);
+            }
+
+            Toast.show(errorMessage(xhr), 'error');
+        },
+
+        done: function ($form) {
+            $form.find('.sf-checkout__submit').removeClass('is-loading').prop('disabled', false);
+        },
+
+        confirm: function ($form, orderId, method, params) {
+            var target = SF.checkout.confirm.replace('__id__', encodeURIComponent(orderId));
+            var query = $.param($.extend({ paymentMethod: method }, params || {}));
+
+            $.ajax({ url: target + (target.indexOf('?') === -1 ? '?' : '&') + query, method: 'GET', headers: { 'Accept': 'application/json' } })
+                .done(function () { window.location.href = SF.checkout.complete; })
+                .fail(function (xhr) {
+                    $.get(SF.checkout.cancel.replace('__id__', orderId));
+                    Checkout.fail($form, xhr);
+                });
+        },
+
+        submit: function ($form) {
+            var data = nestedForm($form);
+
+            showErrors($form, {});
+
+            if (!data.terms_and_conditions) {
+                showErrors($form, { terms_and_conditions: [SF.checkout.termsRequired] });
+                return;
+            }
+
+            $form.find('.sf-checkout__submit').addClass('is-loading').prop('disabled', true);
+
+            api('POST', SF.checkout.store, data)
+                .done(function (response) {
+                    if (response && response.redirectUrl) {
+                        window.location.href = response.redirectUrl;
+                    } else if (data.payment_method === 'nbk') {
+                        window.location.href = '/nbk/' + response;
+                    } else if (data.payment_method === 'stripe') {
+                        Checkout.payWithStripe($form, data, response);
+                    } else if (data.payment_method === 'razorpay') {
+                        Checkout.payWithRazorpay($form, data, response);
+                    } else {
+                        Checkout.confirm($form, response.orderId, data.payment_method);
+                    }
+                })
+                .fail(function (xhr) { Checkout.fail($form, xhr); });
+        },
+
+        payWithStripe: function ($form, data, response) {
+            Checkout.stripe.confirmCardPayment(response.clientSecret, {
+                payment_method: {
+                    card: Checkout.card,
+                    billing_details: {
+                        email: data.customer_email,
+                        name: data.billing.first_name + ' ' + data.billing.last_name,
+                        address: { line1: data.billing.address_1, line2: data.billing.address_2 },
+                    },
+                },
+            }).then(function (result) {
+                if (result.error) {
+                    $('[data-stripe-error]').text(result.error.message).prop('hidden', false);
+                    $.get(SF.checkout.cancel.replace('__id__', response.orderId));
+                    Checkout.done($form);
+                } else {
+                    Checkout.confirm($form, response.orderId, 'stripe', result);
+                }
+            });
+        },
+
+        payWithRazorpay: function ($form, data, order) {
+            Checkout.done($form);
+
+            new window.Razorpay({
+                key: SF.checkout.razorpayKey,
+                name: SF.checkout.storeName,
+                order_id: order.id,
+                handler: function (result) { Checkout.confirm($form, order.receipt, 'razorpay', result); },
+                modal: { ondismiss: function () { $.get(SF.checkout.cancel.replace('__id__', order.receipt)); } },
+                prefill: { name: data.billing.first_name + ' ' + data.billing.last_name, email: data.customer_email, contact: data.customer_phone },
+            }).open();
+        },
+    };
+
+    $(document)
+        .on('submit', '[data-checkout-form]', function (e) {
+            e.preventDefault();
+            Checkout.submit($(this));
+        })
+        .on('change', '[data-checkout-form] input[name="payment_method"]', Checkout.togglePaymentExtras)
+        .on('change', '[data-toggle-target]', function () {
+            $($(this).data('toggle-target')).prop('hidden', !this.checked);
+        })
+        .on('input change', '[data-checkout-form] [name]', function () {
+            var key = this.name.replace(/\]/g, '').replace(/\[/g, '.');
+
+            $(this).closest('form').find('[data-error-for="' + key + '"]').prop('hidden', true);
+        });
+
+    $(Checkout.init);
 
     /* ------------------------------------------------------------ rails & hero */
 

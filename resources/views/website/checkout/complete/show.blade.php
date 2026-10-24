@@ -1,23 +1,25 @@
 @extends('website.layout')
 
+@section('modern', true)
+@section('title', trans('website.order_placed'))
+
 @section('content')
-    <section class="order-complete-wrap">
-        <div class="container">
-            <div class="order-complete-wrap-inner">
-                <div class="order-complete">
-                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
-                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-                    </svg>
-                    <?php $order = session('placed_order'); ?>
-                    <h2>{{ trans('storefront::order_complete.order_placed') }}</h2>
-                    <span>{!! trans('storefront::order_complete.your_order_has_been_placed', ['id' => $order->id]) !!}</span>
-                     <div class="order-actions">
-                         <a class="btn font-weight-normal m-1 btn-primary" target="_blank" href="/mybill/{{$order->print}}" >{{ trans('order::print.invoice') }}</a>
-            
-                    </div>
-                </div>
+    <div class="sf-container">
+        <section class="sf-done">
+            <div class="sf-done__icon"><i class="fa-solid fa-check"></i></div>
+            <h1>{{ trans('website.order_placed') }}</h1>
+            <p>{{ trans('website.order_thanks') }}</p>
+            <div class="sf-done__number">
+                <span>{{ trans('website.order_number') }}</span>
+                <strong>#{{ $order->id }}</strong>
             </div>
-        </div>
-    </section>
+            <div class="sf-done__actions">
+                <a href="{{ route('mybill', $order->print) }}" target="_blank" rel="noopener" class="sf-btn sf-btn--dark"><i class="fa-solid fa-file-invoice"></i> {{ trans('website.view_invoice') }}</a>
+                @auth
+                    <a href="{{ route('account.orders.index') }}" class="sf-btn sf-btn--ghost">{{ trans('website.track_orders') }}</a>
+                @endauth
+                <a href="{{ route('products.index') }}" class="sf-btn sf-btn--primary">{{ trans('website.continue_shopping') }}</a>
+            </div>
+        </section>
+    </div>
 @endsection
