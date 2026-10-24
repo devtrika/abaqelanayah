@@ -94,6 +94,10 @@ class Category extends Model {
     }
 
     public function url() {
+        if (blank($this->slug)) {
+            return route('products.index');
+        }
+
         return route('categories.products.index', ['category' => $this->slug]);
     }
 
