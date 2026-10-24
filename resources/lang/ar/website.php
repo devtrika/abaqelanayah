@@ -253,4 +253,7 @@ return [
     'view_all_categories' => 'عرض كل الأقسام',
     'view_all_in' => 'عرض كل :section',
     'banner' => 'عرض المزيد',
+    'previous_image' => 'الصورة السابقة',
+    'next_image' => 'الصورة التالية',
+    'image_n' => 'صورة :n',
 ];

@@ -660,9 +660,10 @@
             $input.val(next);
         })
         .on('click', '[data-thumb]', function () {
-            $('[data-main-image]').attr('src', $(this).data('thumb'));
-            $('[data-thumb]').removeClass('is-active');
-            $(this).addClass('is-active');
+            showGalleryImage($('[data-thumb]').index(this));
+        })
+        .on('click', '[data-gallery-step]', function () {
+            stepGallery(parseInt($(this).data('gallery-step'), 10));
         })
         .on('click', '[data-open-tab]', function (e) {
             e.preventDefault();
@@ -912,6 +913,53 @@
 
         track.scrollBy({ left: dir * track.clientWidth * 0.85 * (rtl ? -1 : 1), behavior: 'smooth' });
     });
+
+    // Product gallery: thumbnails, prev/next arrows, swipe on the main image.
+    function showGalleryImage(index) {
+        var $thumbs = $('[data-thumb]');
+
+        if (!$thumbs.length) return;
+
+        index = (index + $thumbs.length) % $thumbs.length;
+
+        var $thumb = $thumbs.removeClass('is-active').eq(index).addClass('is-active');
+        var $strip = $('[data-gallery-thumbs]');
+
+        $('[data-main-image]').attr('src', $thumb.data('thumb'));
+        $('[data-gallery-count]').text((index + 1) + ' / ' + $thumbs.length);
+
+        if ($strip.length) {
+            var strip = $strip[0];
+            var left = $thumb[0].offsetLeft - (strip.clientWidth - $thumb[0].offsetWidth) / 2;
+            strip.scrollTo({ left: left, behavior: 'smooth' });
+        }
+    }
+
+    function stepGallery(step) {
+        var $thumbs = $('[data-thumb]');
+        showGalleryImage($thumbs.index($thumbs.filter('.is-active')) + step);
+    }
+
+    (function () {
+        var startX = null;
+        var rtl = document.documentElement.dir === 'rtl';
+
+        $(document)
+            .on('touchstart', '.sf-pdp__main', function (e) {
+                startX = e.originalEvent.touches[0].clientX;
+            })
+            .on('touchend', '.sf-pdp__main', function (e) {
+                if (startX === null) return;
+
+                var dx = e.originalEvent.changedTouches[0].clientX - startX;
+                startX = null;
+
+                if (Math.abs(dx) > 40) {
+                    // Swiping towards the reading direction shows the next image.
+                    stepGallery((dx < 0) !== rtl ? 1 : -1);
+                }
+            });
+    })();
 
     function initHero($hero) {
         var $track = $hero.find('.sf-hero__track');

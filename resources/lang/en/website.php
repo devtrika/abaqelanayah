@@ -253,4 +253,7 @@ return [
     'view_all_categories' => 'View all categories',
     'view_all_in' => 'View all :section',
     'banner' => 'Shop now',
+    'previous_image' => 'Previous image',
+    'next_image' => 'Next image',
+    'image_n' => 'Image :n',
 ];

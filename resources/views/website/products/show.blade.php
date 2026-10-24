@@ -52,7 +52,7 @@
 
         <div class="sf-pdp">
             {{-- Gallery --}}
-            <div class="sf-pdp__gallery">
+            <div class="sf-pdp__gallery {{ $images->count() > 1 ? 'sf-pdp__gallery--multi' : '' }}">
                 <div class="sf-pdp__main">
                     <img
                         src="{{ $images->first()->path ?? theme_asset('public/images/image-placeholder.png') }}"
@@ -65,11 +65,16 @@
                     @if ($onSale)
                         <span class="sf-tag sf-tag--sale sf-pdp__badge">-{{ $discount }}%</span>
                     @endif
+                    @if ($images->count() > 1)
+                        <button type="button" class="sf-pdp__nav sf-pdp__nav--prev" data-gallery-step="-1" aria-label="{{ trans('website.previous_image') }}"><i class="fa-solid fa-chevron-{{ is_rtl() ? 'right' : 'left' }}"></i></button>
+                        <button type="button" class="sf-pdp__nav sf-pdp__nav--next" data-gallery-step="1" aria-label="{{ trans('website.next_image') }}"><i class="fa-solid fa-chevron-{{ is_rtl() ? 'left' : 'right' }}"></i></button>
+                        <span class="sf-pdp__count" data-gallery-count>1 / {{ $images->count() }}</span>
+                    @endif
                 </div>
                 @if ($images->count() > 1)
-                    <div class="sf-pdp__thumbs">
+                    <div class="sf-pdp__thumbs" data-gallery-thumbs>
                         @foreach ($images as $image)
-                            <button type="button" class="sf-pdp__thumb {{ $loop->first ? 'is-active' : '' }}" data-thumb="{{ $image->path }}" aria-label="{{ $loop->iteration }}">
+                            <button type="button" class="sf-pdp__thumb {{ $loop->first ? 'is-active' : '' }}" data-thumb="{{ $image->path }}" aria-label="{{ trans('website.image_n', ['n' => $loop->iteration]) }}">
                                 <img src="{{ $image->path }}" alt="" loading="lazy" width="80" height="80">
                             </button>
                         @endforeach
