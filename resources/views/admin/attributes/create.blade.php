@@ -3,7 +3,7 @@
 @component('admin.components.page.header')
     @slot('title', trans('admin::resource.create', ['resource' => trans('attribute::admin.attribute')]))
 
-    <li><a href="{{ route('admin.attributes.index') }}">{{ trans('admin.attributes') }}</a></li>
+    <li><a href="{{ route('admin.attributes.index') }}">{{ trans('attribute::admin.attributes') }}</a></li>
     <li class="active">{{ trans('admin::resource.create', ['resource' => trans('attribute::admin.attribute')]) }}</li>
 @endcomponent
 

@@ -579,42 +579,6 @@ Route::delete('sliders/{ids?}', [
     'middleware' => 'can:admin.sliders.destroy',
 ]);
 
-Route::get('slider-options', [
-    'as' => 'admin.slider_options.index',
-    'uses' => 'SliderOptionController@index',
-    'middleware' => 'can:admin.slider_options.index',
-]);
-
-Route::get('slider-options/create', [
-    'as' => 'admin.slider_options.create',
-    'uses' => 'SliderOptionController@create',
-    'middleware' => 'can:admin.slider_options.create',
-]);
-
-Route::post('slider-options', [
-    'as' => 'admin.slider_options.store',
-    'uses' => 'SliderOptionController@store',
-    'middleware' => 'can:admin.slider_options.create',
-]);
-
-Route::get('slider-options/{id}/edit', [
-    'as' => 'admin.slider_options.edit',
-    'uses' => 'SliderOptionController@edit',
-    'middleware' => 'can:admin.slider_options.edit',
-]);
-
-Route::put('slider-options/{id}', [
-    'as' => 'admin.slider_options.update',
-    'uses' => 'SliderOptionController@update',
-    'middleware' => 'can:admin.slider_options.edit',
-]);
-
-Route::delete('slider-options/{ids?}', [
-    'as' => 'admin.slider_options.destroy',
-    'uses' => 'SliderOptionController@destroy',
-    'middleware' => 'can:admin.slider_options.destroy',
-]);
-
 // Tag
 Route::get('tags', [
     'as' => 'admin.tags.index',

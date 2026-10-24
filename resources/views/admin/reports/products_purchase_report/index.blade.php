@@ -34,7 +34,7 @@
             <tbody>
                 @forelse ($report as $product)
                     <tr>
-                        <td>{{ $product->start_date->toFormattedDateString() }} - {{ $product->end_date->toFormattedDateString() }}</td>
+                        <td>{{ $product->start_date->translatedFormat('j M Y') }} - {{ $product->end_date->translatedFormat('j M Y') }}</td>
 
                         <td>
                             @if ($product->trashed())

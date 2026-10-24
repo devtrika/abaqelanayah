@@ -54,6 +54,8 @@
             <script src="{{ v($js) }}"></script>
         @endforeach
 
+        @include('admin.partials.datatables_lang')
+
         @stack('scripts')
     </body>
 </html>

@@ -1,9 +1,9 @@
 @extends('admin.layout')
 
 @component('admin.components.page.header')
-    @slot('title', trans('admin.attributes'))
+    @slot('title', trans('attribute::admin.attributes'))
 
-    <li class="active">{{ trans('admin.attributes') }}</li>
+    <li class="active">{{ trans('attribute::admin.attributes') }}</li>
 @endcomponent
 
 @component('admin.components.page.index_table')

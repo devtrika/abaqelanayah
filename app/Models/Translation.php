@@ -62,6 +62,11 @@ class Translation extends Model
         $translations = [];
 
         foreach (resolve('translation.loader')->paths() as $hint => $path) {
+            // Only namespaced (module) translations are editable from the admin.
+            if (is_int($hint)) {
+                continue;
+            }
+
             foreach (supported_locales() as $locale => $language) {
                 foreach (glob("{$path}/{$locale}/*.php") as $file) {
                     foreach (array_dot(require $file) as $key => $value) {

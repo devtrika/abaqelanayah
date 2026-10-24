@@ -369,8 +369,6 @@ return [
     'Modules\\Slider\\Entities\\SliderSlideTranslation' => App\Models\SliderSlideTranslation::class,
     'Modules\\Slider\\Entities\\SliderTranslation' => App\Models\SliderTranslation::class,
     'Modules\\Slider\\Http\\Controllers\\Admin\\SliderController' => App\Http\Controllers\Admin\SliderController::class,
-    'Modules\\Slider\\Http\\Controllers\\Admin\\SliderOptionController' => App\Http\Controllers\Admin\SliderOptionController::class,
-    'Modules\\Slider\\Http\\Requests\\SaveSliderOptionRequest' => App\Http\Requests\SaveSliderOptionRequest::class,
     'Modules\\Slider\\Http\\Requests\\SaveSliderRequest' => App\Http\Requests\SaveSliderRequest::class,
     'Modules\\Slider\\Providers\\SliderServiceProvider' => App\Providers\SliderServiceProvider::class,
     'Modules\\Slider\\Sidebar\\SidebarExtender' => App\Sidebar\SliderSidebarExtender::class,

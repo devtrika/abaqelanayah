@@ -4,7 +4,7 @@
     @slot('title', trans('admin::resource.edit', ['resource' => trans('attribute::admin.attribute')]))
     @slot('subtitle', $attribute->name)
 
-    <li><a href="{{ route('admin.attributes.index') }}">{{ trans('admin.attributes') }}</a></li>
+    <li><a href="{{ route('admin.attributes.index') }}">{{ trans('attribute::admin.attributes') }}</a></li>
     <li class="active">{{ trans('admin::resource.edit', ['resource' => trans('attribute::admin.attribute')]) }}</li>
 @endcomponent
 

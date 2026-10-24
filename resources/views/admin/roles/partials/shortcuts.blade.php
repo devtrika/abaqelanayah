@@ -1,7 +1,7 @@
 @push('shortcuts')
     <dl class="dl-horizontal">
         <dt><code>b</code></dt>
-        <dd>{{ trans('user::roles.navigation.back to index') }}</dd>
+        <dd>{{ trans('admin::admin.shortcuts.back_to_index', ['name' => trans('user::roles.role')]) }}</dd>
     </dl>
 @endpush
 

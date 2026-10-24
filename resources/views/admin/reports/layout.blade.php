@@ -1,9 +1,9 @@
 @extends('admin.layout')
 
 @component('admin.components.page.header')
-    @slot('title', trans('admin.reports'))
+    @slot('title', trans('report::admin.reports'))
 
-    <li class="active">{{ trans('admin.reports') }}</li>
+    <li class="active">{{ trans('report::admin.reports') }}</li>
 @endcomponent
 
 @section('content')

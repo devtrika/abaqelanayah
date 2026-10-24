@@ -18,3 +18,22 @@
 @stack('globals')
 
 @routes
+
+<script>
+    // The compiled admin scripts were written for Ziggy 0.x, where route(name)
+    // returned an object with url(). Ziggy 2 returns a plain string.
+    (function (ziggyRoute) {
+        window.route = function () {
+            var result = ziggyRoute.apply(this, arguments);
+
+            if (typeof result !== 'string') {
+                return result;
+            }
+
+            var url = new String(result);
+            url.url = function () { return result; };
+
+            return url;
+        };
+    })(window.route);
+</script>
