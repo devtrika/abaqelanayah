@@ -80,7 +80,7 @@ class Category extends Model {
         static::addActiveGlobalScope();
         static::saving(function ($category) {
             if (empty($category->slug) && !empty($category->name)) {
-                $category->slug = $this->returnslug();
+                $category->slug = $category->returnslug();
             }
         });
     }

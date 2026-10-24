@@ -14,7 +14,11 @@ trait Sluggable
     public static function bootSluggable()
     {
         static::creating(function ($entity) {
-            $entity->setSlug();
+            // Keep a slug that was set explicitly (e.g. the Excel import sets one
+            // before the translated name exists).
+            if (blank($entity->getAttributes()['slug'] ?? null)) {
+                $entity->setSlug();
+            }
         });
     }
 
@@ -42,6 +46,10 @@ trait Sluggable
     private function generateSlug($value)
     {
         $slug = str_slug($value) ?: slugify($value);
+
+        if (blank(trim($slug, '-'))) {
+            $slug = strtolower(class_basename($this)) . '-' . str_random(10);
+        }
 
         $query = $this->where('slug', $slug)->withoutGlobalScope('active');
 
