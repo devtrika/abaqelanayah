@@ -870,6 +870,12 @@
 
     $(Checkout.init);
 
+    $(document).on('click', '[data-confirm]', function (e) {
+        if (!window.confirm($(this).data('confirm'))) {
+            e.preventDefault();
+        }
+    });
+
     $(document).on('click', '[data-toggle-password]', function () {
         var $input = $(this).siblings('input');
         var show = $input.attr('type') === 'password';

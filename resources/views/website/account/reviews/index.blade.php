@@ -1,70 +1,24 @@
 @extends('website.account.layout')
 
-@section('title', trans('storefront::account.pages.my_reviews'))
+@section('title', trans('website.my_reviews'))
+@section('account_title', trans('website.my_reviews'))
 
-@section('account_breadcrumb')
-    <li class="active">{{ trans('storefront::account.pages.my_reviews') }}</li>
-@endsection
-
-@section('panel')
-    <div class="panel">
-        <div class="panel-header">
-            <h4>{{ trans('storefront::account.pages.my_reviews') }}</h4>
-        </div>
-
-        <div class="panel-body">
-            @if ($reviews->isEmpty())
-                <div class="empty-message">
-                    <h3>{{ trans('storefront::account.reviews.no_reviews') }}</h3>
+@section('account_content')
+    <div class="sf-card-box">
+        <div class="sf-card-box__head"><h1>{{ trans('website.my_reviews') }}</h1></div>
+        @forelse ($reviews as $review)
+            <div class="sf-order-item">
+                <img src="{{ $review->product->base_image->path ?: theme_asset('public/images/image-placeholder.png') }}" alt="" loading="lazy">
+                <div>
+                    <a href="{{ route('products.show', $review->product->slug) }}">{{ $review->product->name }}</a>
+                    <div>@include('website.partials.stars', ['value' => $review->rating])</div>
+                    <p class="mb-0 small">{{ $review->comment }}</p>
                 </div>
-            @else
-                <div class="table-responsive">
-                    <table class="table table-borderless my-reviews-table">
-                        <thead>
-                            <tr>
-                                <th>{{ trans('storefront::account.image') }}</th>
-                                <th>{{ trans('storefront::account.product_name') }}</th>
-                                <th>{{ trans('storefront::account.date') }}</th>
-                                <th>{{ trans('storefront::account.reviews.rating') }}</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            @foreach ($reviews as $review)
-                                <tr>
-                                    <td>
-                                        <div class="product-image">
-                                            @if ($review->product->base_image->exists)
-                                                <img src="{{ $review->product->base_image->path }}" alt="{{ $review->product->name }}">
-                                            @else
-                                                <img src="{{ asset('themes/storefront/public/images/image-placeholder.png') }}" class="image-placeholder">
-                                            @endif
-                                        </div>
-                                    </td>
-
-                                    <td>
-                                        <a href="{{ route('products.show', ['slug' => $review->product->slug]) }}" class="product-name">
-                                            {{ $review->product->name }}
-                                        </a>
-                                    </td>
-
-                                    <td>
-                                        {{ $review->created_at->toFormattedDateString() }}
-                                    </td>
-
-                                    <td>
-                                        @include('website.account.reviews.partials.product_rating')
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @endif
-        </div>
-
-        <div class="panel-footer">
-            {!! $reviews->links() !!}
-        </div>
+                <small class="text-muted">{{ $review->created_at_formatted }}</small>
+            </div>
+        @empty
+            <div class="sf-empty border-0 py-4"><i class="fa-regular fa-star"></i><p>{{ trans('website.no_reviews_yet') }}</p></div>
+        @endforelse
     </div>
+    @include('website.partials.pagination', ['paginator' => $reviews])
 @endsection

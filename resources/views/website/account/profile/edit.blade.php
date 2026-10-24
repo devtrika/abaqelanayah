@@ -1,134 +1,30 @@
 @extends('website.account.layout')
 
-@section('title', trans('storefront::account.pages.my_profile'))
+@section('title', trans('website.profile_title'))
+@section('account_title', trans('website.profile_title'))
 
-@section('account_breadcrumb')
-<li class="active">{{ trans('storefront::account.pages.my_profile') }}</li>
-@endsection
+@section('account_content')
+    <form method="POST" action="{{ route('account.profile.update') }}" class="sf-card-box" novalidate>
+        @csrf
+        @method('PUT')
 
-@section('panel')
-<div class="panel mb-4">
-    <div class="panel-header">
-        <h4>{{ trans('storefront::account.pages.my_profile') }}</h4>
-    </div>
+        <div class="sf-card-box__head"><h1>{{ trans('website.personal_info') }}</h1></div>
 
-    <div class="panel-body">
-        <div class="my-profile">
-            <form method="POST" action="{{ route('account.profile.update') }}">
-                @csrf
-                @method('put')
-
-                <div class="row">
-                    <div class="col-md-9">
-                        <div class="form-group floating-input">
-                            <input type="text" name="first_name" value="{{ old('first_name', $account->first_name) }}" id="first-name" class="form-control" placeholder=" ">
-
-                            <label for="first-name">
-                                {{ trans('storefront::account.profile.first_name') }}<span>*</span>
-                            </label>
-                            @error('first_name')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group floating-input">
-                            <input type="text" name="last_name" value="{{ old('last_name', $account->last_name) }}" id="last-name" class="form-control" placeholder=" ">
-
-                            <label for="last-name">
-                                {{ trans('storefront::account.profile.last_name') }}<span>*</span>
-                            </label>
-                            @error('last_name')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="form-group floating-input">
-                            <input type="text" name="email" value="{{ old('email', $account->email) }}" disabled="disabled" id="email" class="form-control" placeholder=" ">
-
-                            <label for="email">
-                                {{ trans('checkout::attributes.customer_email') }}<span>*</span>
-                            </label>
-                            @error('email')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="form-group floating-input">
-                            <input type="text" maxlength="13" name="phone" value="{{ old('phone', $account->phone) }}" disabled="disabled" id="phone" class="form-control" placeholder=" ">
-
-                            <label for="phone">
-                                {{ trans('checkout::attributes.customer_phone') }}<span>*</span>
-                            </label>
-                            @error('phone')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-
-                        <div class="form-group floating-input">
-                            <input type="password" name="password" id="password" class="form-control" placeholder=" ">
-
-                            <label for="password">
-                                {{ trans('storefront::account.profile.password') }}
-                            </label>
-                            @error('password')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group floating-input">
-                            <input type="password" name="password_confirmation" id="confirm-password" class="form-control" placeholder=" ">
-
-                            <label for="confirm-password">
-                                {{ trans('storefront::account.profile.confirm_password') }}
-                            </label>
-                            @error('password_confirmation')
-                            <span class="error-message">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="form-group floating-input">
-                            <textarea name="floor" id="floor" class="form-control">
-                                {{ old('floor', $account->floor) }}
-                            </textarea>
-                            <label for="floor">
-                                {{ trans('checkout::attributes.floor') }}
-                            </label>
-                        </div>
-                    </div>
-
-
-
-
-
-                </div>
-
-                <button type="submit" class="btn btn-lg btn-black" data-loading>
-                    {{ trans('storefront::account.profile.save_changes') }}
-                </button>
-            </form>
+        <div class="row g-3">
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'first_name', 'label' => trans('website.first_name'), 'icon' => 'fa-user', 'value' => $account->first_name, 'attrs' => 'required autocomplete=given-name'])</div>
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'last_name', 'label' => trans('website.last_name'), 'icon' => 'fa-user', 'value' => $account->last_name, 'attrs' => 'required autocomplete=family-name'])</div>
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'email', 'label' => trans('website.email'), 'type' => 'email', 'icon' => 'fa-envelope', 'value' => $account->email, 'attrs' => 'required autocomplete=email dir=ltr'])</div>
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'phone', 'label' => trans('website.phone'), 'type' => 'tel', 'icon' => 'fa-phone', 'value' => $account->phone, 'attrs' => 'autocomplete=tel inputmode=numeric dir=ltr'])</div>
+            <div class="col-12">@include('website.auth.partials.input', ['name' => 'floor', 'label' => trans('website.address_floor'), 'icon' => 'fa-location-dot', 'value' => $account->floor, 'attrs' => 'required autocomplete=street-address'])</div>
         </div>
-    </div>
-</div>
 
+        <h2 class="sf-subtitle">{{ trans('website.change_password') }}</h2>
+        <p class="text-muted small mt-n2">{{ trans('website.change_password_hint') }}</p>
+        <div class="row g-3">
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'password', 'label' => trans('website.new_password'), 'type' => 'password', 'icon' => 'fa-lock', 'attrs' => 'autocomplete=new-password minlength=6'])</div>
+            <div class="col-md-6">@include('website.auth.partials.input', ['name' => 'password_confirmation', 'label' => trans('website.new_password_confirm'), 'type' => 'password', 'icon' => 'fa-lock', 'attrs' => 'autocomplete=new-password'])</div>
+        </div>
 
+        <button type="submit" class="sf-btn sf-btn--dark mt-2">{{ trans('website.save_changes') }}</button>
+    </form>
 @endsection
-
-@push('scripts')
-{{-- datepicker --}}
-<script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.0/dist/js/datepicker-full.min.js"></script>
-<script>
-$(document).ready(function () {
-    debugger
-    changecity();
-});
-
-function changecity() {
-    var city = document.getElementById('city').value;
-    var $options = $('#region')
-            .val('')
-            .find('option')
-            .remove();
-    $("#region").append($('#p-nhb-back option[data-val="' + city + '"],[data-val=""]'));
-    $("#region").val('{!! $account["region"] !!}');
-}
-
-</script>
-@endpush

@@ -1,92 +1,21 @@
 @extends('website.account.layout')
 
-@section('title', trans('storefront::account.pages.my_wishlist'))
+@section('title', trans('website.wishlist'))
+@section('account_title', trans('website.wishlist'))
 
-@section('account_breadcrumb')
-    <li class="active">{{ trans('storefront::account.pages.my_wishlist') }}</li>
-@endsection
+@php($products = auth()->user()->wishlist()->forCard()->latest('wish_lists.created_at')->paginate(20))
 
-@section('panel')
-    <my-wishlist inline-template>
-        <div class="panel">
-            <div class="panel-header">
-                <h4>{{ trans('storefront::account.pages.my_wishlist') }}</h4>
-            </div>
+@section('account_content')
+    <div class="sf-card-box__head mb-3"><h1 class="m-0">{{ trans('website.wishlist') }}</h1></div>
 
-            <div class="panel-body pt-3" :class="{ loading: fetchingWishlist }" v-cloak>
-                <div class="empty-message" v-if="wishlistIsEmpty">
-                    <h3 v-if="! fetchingWishlist">
-                        {{ trans('storefront::account.wishlist.empty_wishlist') }}
-                    </h3>
-                </div>
-
-                <div class="grid-view-products m-0" id="wishlist-products" v-else>
-                    <div class="col" v-for="product in products.data" :key="product.id" :product="product">
-                        <product-card :product="product" :wish-list-view="true"><product-card/>
-                    </div>
-                </div>
-
-                <!-- <div class="table-responsive" v-else>
-                    <table class="table table-borderless my-wishlist-table">
-                        <thead>
-                            <tr>
-                                <th>{{ trans('storefront::account.image') }}</th>
-                                <th>{{ trans('storefront::account.product_name') }}</th>
-                                <th>{{ trans('storefront::account.wishlist.price') }}</th>
-                                <th>{{ trans('storefront::account.wishlist.availability') }}</th>
-                                <th>{{ trans('storefront::account.action') }}</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr v-for="product in products.data" :key="product.id">
-                                <td>
-                                    <div class="product-image">
-                                        <img :src="baseImage(product)" :class="{ 'image-placeholder': ! hasBaseImage(product) }" alt="product-image">
-                                    </div>
-                                </td>
-
-                                <td>
-                                    <a :href="productUrl(product)" class="product-name">
-                                        @{{ product.name }}
-                                    </a>
-                                </td>
-
-                                <td>
-                                    <span class="product-price" v-html="product.formatted_price"></span>
-                                </td>
-
-                                <td>
-                                    <span class="badge badge-success" v-if="product.is_in_stock">
-                                        {{ trans('storefront::account.wishlist.in_stock') }}
-                                    </span>
-
-                                    <span class="badge badge-danger" v-else>
-                                        {{ trans('storefront::account.wishlist.out_of_stock') }}
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <button class="btn btn-delete" @click="remove(product)">
-                                        <i class="las la-trash"></i>
-                                        {{ trans('storefront::account.wishlist.delete') }}
-                                    </button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div> -->
-            </div>
-
-            <div class="panel-footer">
-                <v-pagination
-                    :total-page="totalPage"
-                    :current-page="currentPage"
-                    @page-changed="fetchProducts"
-                    v-if="products.total > 20"
-                >
-                </v-pagination>
-            </div>
+    @if ($products->isEmpty())
+        <div class="sf-empty"><i class="fa-regular fa-heart"></i><h2>{{ trans('website.wishlist_empty') }}</h2><p>{{ trans('website.wishlist_empty_hint') }}</p><a href="{{ route('products.index') }}" class="sf-btn sf-btn--primary">{{ trans('website.start_shopping') }}</a></div>
+    @else
+        <div class="sf-grid sf-grid--account">
+            @foreach ($products as $product)
+                @include('website.partials.product-card', ['product' => $product])
+            @endforeach
         </div>
-    </my-wishlist>
+        @include('website.partials.pagination', ['paginator' => $products])
+    @endif
 @endsection

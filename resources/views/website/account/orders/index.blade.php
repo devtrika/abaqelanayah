@@ -1,29 +1,16 @@
 @extends('website.account.layout')
 
-@section('title', trans('storefront::account.pages.my_orders'))
+@section('title', trans('website.my_orders'))
+@section('account_title', trans('website.my_orders'))
 
-@section('account_breadcrumb')
-    <li class="active">{{ trans('storefront::account.pages.my_orders') }}</li>
-@endsection
-
-@section('panel')
-    <div class="panel">
-        <div class="panel-header">
-            <h4>{{ trans('storefront::account.pages.my_orders') }}</h4>
-        </div>
-
-        <div class="panel-body">
-            @if ($orders->isEmpty())
-                <div class="empty-message">
-                    <h3>{{ trans('storefront::account.orders.no_orders') }}</h3>
-                </div>
-            @else
-                @include('website.account.partials.orders_table')
-            @endif
-        </div>
-
-        <div class="panel-footer">
-            {!! $orders->links() !!}
-        </div>
+@section('account_content')
+    <div class="sf-card-box">
+        <div class="sf-card-box__head"><h1>{{ trans('website.my_orders') }}</h1></div>
+        @forelse ($orders as $order)
+            @include('website.account.partials.order-row')
+        @empty
+            <div class="sf-empty border-0 py-4"><i class="fa-solid fa-box-open"></i><p>{{ trans('website.no_orders') }}</p><a href="{{ route('products.index') }}" class="sf-btn sf-btn--primary sf-btn--sm">{{ trans('website.start_shopping') }}</a></div>
+        @endforelse
     </div>
+    @include('website.partials.pagination', ['paginator' => $orders])
 @endsection
