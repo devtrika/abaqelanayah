@@ -4,7 +4,7 @@ namespace App\Cart;
 
 use App\Support\Money;
 
-class CartShippingMethod
+class CartShippingMethod implements \JsonSerializable
 {
     private $cart;
     private $shippingMethodCondition;
@@ -33,5 +33,14 @@ class CartShippingMethod
     private function calculate()
     {
         return $this->shippingMethodCondition->getCalculatedValue($this->cart->subTotal()->amount());
+    }
+
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'name' => $this->name(),
+            'label' => $this->label(),
+            'cost' => $this->cost(),
+        ];
     }
 }

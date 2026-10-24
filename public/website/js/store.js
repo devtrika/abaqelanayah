@@ -127,6 +127,7 @@
                 Cart.data = cart;
                 Cart.updateCount();
                 Cart.render();
+                CartPage.render();
                 $(document).trigger('sf:cart-updated', [cart]);
             }
         },
@@ -216,6 +217,124 @@
     };
 
     window.sfCart = Cart;
+
+    /* ------------------------------------------------------------ cart page */
+
+    var CartPage = {
+        render: function () {
+            var $page = $('#sf-cart-page');
+            var cfg = SF.cartPage;
+
+            if (!$page.length || !cfg) {
+                return;
+            }
+
+            var data = Cart.data;
+            var items = Cart.items();
+            var i18n = cfg.i18n;
+
+            $page.toggleClass('is-empty', items.length === 0);
+
+            $page.find('[data-cart-page-items]').html($.map(items, function (item) {
+                var product = item.product || {};
+                var image = (product.base_image && product.base_image.path) || SF.placeholder;
+                var link = url('product', { slug: product.slug });
+                var options = $.map(item.options || {}, function (option) {
+                    return escapeHtml(option.name) + ': ' + escapeHtml($.map(option.values || [], function (v) { return v.label; }).join('، '));
+                }).join(' · ');
+
+                return '<div class="sf-line" data-cart-item="' + escapeHtml(item.id) + '">' +
+                    '<a href="' + link + '" class="sf-line__img"><img src="' + escapeHtml(image) + '" alt="" loading="lazy"></a>' +
+                    '<div class="sf-line__info">' +
+                    '<a href="' + link + '" class="sf-line__name">' + escapeHtml(product.name) + '</a>' +
+                    (options ? '<div class="sf-line__opts">' + options + '</div>' : '') +
+                    '<div class="sf-line__unit">' + escapeHtml(i18n.unit) + ': ' + escapeHtml(Cart.money(item.unitPrice)) + '</div>' +
+                    '</div>' +
+                    '<div class="sf-qty">' +
+                    '<button type="button" data-cart-step="-1" aria-label="-"><i class="fa-solid fa-minus"></i></button>' +
+                    '<input type="number" min="1" value="' + escapeHtml(item.qty) + '" data-cart-qty aria-label="qty">' +
+                    '<button type="button" data-cart-step="1" aria-label="+"><i class="fa-solid fa-plus"></i></button>' +
+                    '</div>' +
+                    '<strong class="sf-line__total">' + escapeHtml(Cart.money(item.total)) + '</strong>' +
+                    '<button type="button" class="sf-line__remove" data-cart-remove aria-label="' + escapeHtml(t('remove')) + '"><i class="fa-regular fa-trash-can"></i></button>' +
+                    '</div>';
+            }).join(''));
+
+            // shipping methods
+            var methods = $.map(data.availableShippingMethods || {}, function (m) { return m; });
+            var selected = data.shippingCost && data.shippingCost.name;
+
+            $page.find('[data-cart-shipping]').html(methods.length ? (
+                '<div class="sf-summary__label">' + escapeHtml(i18n.shippingChoose) + '</div>' +
+                $.map(methods, function (m) {
+                    return '<label class="sf-radio-card">' +
+                        '<input type="radio" name="shipping_method" value="' + escapeHtml(m.name) + '"' + (m.name === selected ? ' checked' : '') + ' data-shipping-method>' +
+                        '<span>' + escapeHtml(m.label) + '</span><strong>' + escapeHtml(Cart.money(m.cost)) + '</strong></label>';
+                }).join('')
+            ) : '');
+
+            // coupon
+            var coupon = data.coupon && data.coupon.code ? data.coupon : null;
+            var $coupon = $page.find('[data-coupon-form]');
+
+            $coupon.find('input').val(coupon ? coupon.code : '').prop('readonly', !!coupon);
+            $coupon.find('button').text(coupon ? i18n.remove : $coupon.find('button').data('apply-text') || $coupon.find('button').text())
+                .toggleClass('sf-btn--dark', !coupon).toggleClass('sf-btn--ghost', !!coupon);
+            $coupon.toggleClass('has-coupon', !!coupon);
+
+            // summary rows
+            var rows = [[i18n.subtotal, Cart.money(data.subTotal)]];
+
+            if (coupon) {
+                rows.push([i18n.discount + ' (' + coupon.code + ')', '-' + Cart.money(coupon.value), 'is-discount']);
+            }
+
+            if (selected) {
+                rows.push([i18n.shipping, Cart.money(data.shippingCost.cost)]);
+            }
+
+            rows.push([i18n.total, Cart.money(data.total), 'is-total']);
+
+            $page.find('[data-cart-summary]').html($.map(rows, function (row) {
+                return '<div class="sf-summary__row ' + (row[2] || '') + '"><dt>' + escapeHtml(row[0]) + '</dt><dd>' + escapeHtml(row[1]) + '</dd></div>';
+            }).join('') + (data.gettaxvalue ? '<div class="sf-summary__note">' + escapeHtml(i18n.vat) + ' (' + escapeHtml(Cart.money(data.gettaxvalue)) + ')</div>' : ''));
+        },
+    };
+
+    $(document)
+        .on('submit', '[data-coupon-form]', function (e) {
+            e.preventDefault();
+
+            var $form = $(this);
+            var $button = $form.find('button');
+            var hasCoupon = $form.hasClass('has-coupon');
+            var code = $.trim($form.find('input').val());
+
+            if (!hasCoupon && !code) {
+                return;
+            }
+
+            $button.data('apply-text', $button.data('apply-text') || $button.text()).addClass('is-loading');
+
+            (hasCoupon
+                ? api('DELETE', SF.cartPage.couponRemove)
+                : api('POST', SF.cartPage.couponStore, { coupon: code }))
+                .done(function (cart) {
+                    Cart.set(cart);
+
+                    if (!hasCoupon) {
+                        Toast.show(SF.cartPage.i18n.applied, 'success');
+                    }
+                })
+                .fail(function (xhr) { Toast.show(errorMessage(xhr), 'error'); })
+                .always(function () { $button.removeClass('is-loading'); });
+        })
+        .on('change', '[data-shipping-method]', function () {
+            api('POST', SF.cartPage.shipping, { shipping_method: $(this).val() })
+                .done(Cart.set)
+                .fail(function (xhr) { Toast.show(errorMessage(xhr), 'error'); });
+        });
+
 
     $(document)
         .on('click', '[data-add-to-cart]', function (e) {
@@ -643,6 +762,7 @@
 
     $(function () {
         Cart.updateCount();
+        CartPage.render();
         Wishlist.sync();
 
         $('.sf-search').each(function () { initSearch($(this)); });

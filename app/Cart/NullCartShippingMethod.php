@@ -4,7 +4,7 @@ namespace App\Cart;
 
 use App\Support\Money;
 
-class NullCartShippingMethod
+class NullCartShippingMethod implements \JsonSerializable
 {
     public function name()
     {
@@ -19,5 +19,10 @@ class NullCartShippingMethod
     public function cost()
     {
         return Money::inDefaultCurrency(0);
+    }
+
+    public function jsonSerialize(): mixed
+    {
+        return (object) [];
     }
 }
