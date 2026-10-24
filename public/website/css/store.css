@@ -887,7 +887,7 @@ html, body.sf { overflow-x: clip; max-width: 100%; }
 /* Banners: the image fills its box, no grey frame */
 .sf-banner { display: block; background: none; }
 .sf-banner img, .sf-banners .sf-banner img { width: 100%; max-width: 100%; height: auto; max-height: none; object-fit: cover; border-radius: var(--sf-radius); }
-.sf-section > .sf-banner { max-width: 760px; margin-inline: auto; }
+.sf-section > .sf-banner { max-width: 100%; }
 
 /* ---------- Auth ---------- */
 .sf-auth { display: grid; grid-template-columns: 1fr 1.1fr; max-width: 980px; margin: 24px auto 48px; border: 1px solid var(--sf-line); border-radius: calc(var(--sf-radius) + 6px); overflow: hidden; background: #fff; box-shadow: var(--sf-shadow); }
