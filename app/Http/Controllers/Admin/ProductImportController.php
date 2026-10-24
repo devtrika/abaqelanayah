@@ -3,240 +3,262 @@
 namespace App\Http\Controllers\Admin;
 
 use Excel;
+use App\Models\Brand;
+use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Http\Request;
+use App\Models\BrandTranslation;
+use App\Imports\BrandUserImport;
+use App\Models\ProductTranslation;
 use Illuminate\Support\Facades\DB;
+use App\Models\CategoryTranslation;
 
 /**
  * Bulk create / update products from an Excel sheet (admin products page).
+ *
+ * Columns (first row is a header and is skipped):
+ * A reference number (match key) | B barcode (SKU) | C name | D price | E special price
+ * F quantity | G main category ("All" = every category) | H sub category | I brand
  */
 class ProductImportController
 {
-    public function store(Request $request) {
-        
-//        $category = \App\Models\Category::find(127);
-//$category->products()->withTrashed()->restore();
-//        dd(1);
-        if (isset($request['importproducts']) && $request['importproducts']) {
-            $import = new \App\Imports\BrandUserImport();
-            ini_set('max_execution_time', 3000);
-            Excel::import($import, $request['importproducts']);
+    const COLUMNS = ['serialnumber', 'sku', 'name', 'price', 'special_price', 'qty', 'category', 'sub_category', 'brand'];
 
-            foreach ($import->rows->skip(1) as $rs) {
-                $in_stock = '0';
-                $qty = 0;
-                if ($rs[5] !== '') {
-                    $qty = max(0, (int) $rs[5]);
-                    $in_stock = $qty > 0 ? '1' : '0';
-                }
+    private $categories = [];
 
-                $product = \App\Models\Product::withTrashed()->where('serialnumber', $rs[0])->first();
-                if (!$product) {
-//for new products
-                    $product = new \App\Models\Product();
-                    if ($rs[3] != '') {
-                        $product->price = $rs[3];
-                    }
-                    if ($rs[4] != '') {
-                        $product->special_price = $rs[4];
-                        $product->selling_price = $rs[4];
-                    } else {
-                        if ($rs[3] != '') {
-                            $product->special_price = $rs[3];
-                            $product->selling_price = $rs[3];
-                        }
-                    }
-                    $product->qty = $qty;
-                    $product->in_stock = $in_stock;
+    public function store(Request $request)
+    {
+        $request->validate([
+            'importproducts' => 'required|file|mimes:xlsx,xls,csv,txt|max:20480',
+        ], [], ['importproducts' => trans('product_import.file')]);
 
-                    $product->manage_stock = '1';
-                    if ($rs[0] != '')
-                        $product->serialnumber = $rs[0];
-                    if ($rs[1] != '')
-                        $product->sku = $rs[1];
-                    $product->is_active = '1';
-                    $product->slug = 'product-' . $this->returnslug();
+        ini_set('max_execution_time', 3000);
 
-                    $product->save();
-//for new products Translations
-                    if ($rs[2] != '') {
-                        $producttrans = new \App\Models\ProductTranslation();
-                        $producttrans->product_id = $product->id;
-                        $producttrans->name = $rs[2];
-                        $producttrans->description = $rs[2];
-                        $producttrans->locale = 'ar';
-                        $producttrans->save();
-                    }
-                } else {
-                    $product->deleted_at = null;
-                    if ($rs[3] != '') {
-                        $product->price = $rs[3];
-                    }
-                    if ($rs[4] != '') {
-                        $product->special_price = $rs[4];
-                        $product->selling_price = $rs[4];
-                    } else {
-                        if ($rs[3] != '') {
-                            $product->special_price = $rs[3];
-                            $product->selling_price = $rs[3];
-                        } else {
-                            $product->special_price = $product->price;
-                            $product->selling_price = $product->price;
-                        }
-                    }
-                    $product->qty = $qty;
-                    $product->in_stock = $in_stock;
-                    $product->manage_stock = '1';
-                    if ($rs[0] != '')
-                        $product->serialnumber = $rs[0];
-                    if ($rs[1] != '')
-                        $product->sku = $rs[1];
-                    $product->is_active = '1';
-                   // $product->slug = 'product-' . $this->returnslug();
-                    try {
-                        $product->save();
-                    } catch (\Throwable $e) {
-//                        dd($product, $rs,$e->getMessage());
-                    }
-                    if ($rs[2] != '') {
-                        $producttrans = \App\Models\ProductTranslation::where('locale', 'ar')->where('product_id', $product->id)->first();
-                        $producttrans->name = $rs[2];
-                        $producttrans->description = $rs[2];
-                        $producttrans->locale = 'ar';
-                        $producttrans->save();
-                    }
-                }
-                if ($rs[8] != '') {
-                    $exist_brand = \App\Models\BrandTranslation::where('locale', 'ar')->where('name', $rs[8])->first();
-                    if (!$exist_brand) {
+        $import = new BrandUserImport();
+        Excel::import($import, $request->file('importproducts'));
 
-                        $main = new \App\Models\Brand();
-                        $main->is_active = 1;
-                        $main->slug = 'brand-' . $this->returnslug();
-                        $main->save();
+        $summary = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'errors' => []];
 
-                        $product->brand_id = $main->id;
-                        $product->save();
+        foreach ($import->rows->skip(1) as $index => $cells) {
+            $row = $this->row($cells);
 
-                        $main = new \App\Models\BrandTranslation();
-                        $main->category_id = $main->id;
-                        $main->locale = 'ar';
-                        $main->name = $rs[8];
-                        $main->save();
-                    } else {
-                        $product->brand_id = $exist_brand->brand_id;
-                        $product->save();
-                    }
-                }
-                if ($rs[6] == 'All' || $rs[6] == 'all') {
-                    $allctaegories = \App\Models\CategoryTranslation::where('locale', 'ar')->get();
-                    foreach ($allctaegories as $category) {
-                        $this->savecategoryforproduct($product->id, $category->id);
-                    }
-                } else {
-                    if ($rs[6] != '') {
-// check if Main category exist
-                        $exist_main_category = \App\Models\CategoryTranslation::where('locale', 'ar')->where('name', $rs[6])->first();
-// Add new Main Category if not exist
-                        if (!$exist_main_category) {
-                            $main = new \App\Models\Category();
-//                    $main->parent_id = 0;
-                            $main->is_searchable = 1;
-                            $main->is_active = 1;
-                            $maxPosition = \App\Models\Category::max('position');
-                            $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                            $main->position = $newPosition;
-                            $main->slug = 'categories-' . $this->returnslug();
-                            $main->save();
+            if ($row['serialnumber'] === '' && $row['name'] === '') {
+                $summary['skipped']++;
 
-                            $exist_main_category = $main->id;
+                continue;
+            }
 
-//save in translations 
-                            $main = new \App\Models\CategoryTranslation();
-                            $main->category_id = $exist_main_category;
-                            $main->locale = 'ar';
-                            $main->name = $rs[6];
-                            $main->save();
-                        } else {
-                            $exist_main_category = $exist_main_category->category_id;
-                        }
-                        if ($exist_main_category && $rs[6] != '') {
-                            $this->saveproductinmorethancategory($product->id, $exist_main_category);
-                        }
-                    }
-                }
-                if ($rs[7] != '' && $rs[7] != 'FALSE' && $rs[7] != 'false') {
-// check if Sub category exist
-                    $exist_sub_category = \App\Models\CategoryTranslation::where('locale', 'ar')->where('name', $rs[7])->first();
-// Add new Sub Category if not exist
-                    if (!$exist_sub_category && $rs[7] != '') {
-                        $sub = new \App\Models\Category();
-                        $sub->parent_id = $exist_main_category;
-                        $sub->is_searchable = 1;
-                        $sub->is_active = 1;
-                        $maxPosition = \App\Models\Category::max('position');
-                        $newPosition = $maxPosition ? $maxPosition + 1 : 0;
-                        $sub->position = $newPosition;
-                        $sub->slug = 'categories-' . $this->returnslug();
-                        $sub->save();
-                        $exist_sub_category = $sub->id;
+            try {
+                DB::transaction(function () use ($row, &$summary) {
+                    $summary[$this->importRow($row) ? 'created' : 'updated']++;
+                });
+            } catch (\Throwable $e) {
+                report($e);
 
-//save in translations 
-                        $sub = new \App\Models\CategoryTranslation();
-                        $sub->category_id = $exist_sub_category;
-                        $sub->locale = 'ar';
-                        $sub->name = $rs[7];
-                        $sub->save();
-                    } else {
-                        $exist_sub_category = $exist_sub_category->category_id;
-                    }
-                    if ($exist_sub_category && $rs[7] != '') {
-                        $this->saveproductinmorethancategory($product->id, $exist_sub_category);
-                    }
-                }
+                $summary['errors'][] = trans('product_import.row_failed', ['row' => $index + 1, 'ref' => $row['serialnumber'] ?: $row['name']]);
             }
         }
-        session()->put('success', trans('admin::messages.resource_saved'));
-        return back()->withSuccess(trans('admin::messages.resource_saved'));
+
+        return back()->with('product_import', $summary);
     }
 
-    private function returnslug() {
+    /**
+     * A CSV template with the expected header row and one example line.
+     */
+    public function template()
+    {
+        $rows = [
+            trans('product_import.columns'),
+            ['10001', '6281234567890', 'منتج تجريبي 250 مل', '50', '45', '20', 'العناية بالبشرة', 'غسول', 'لوميير'],
+        ];
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+
+            foreach ($rows as $row) {
+                fputcsv($out, $row);
+            }
+
+            fclose($out);
+        }, 'products-template.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    private function row($cells)
+    {
+        $values = collect($cells)->values();
+
+        return collect(self::COLUMNS)->mapWithKeys(function ($column, $i) use ($values) {
+            return [$column => trim((string) ($values[$i] ?? ''))];
+        })->all();
+    }
+
+    /**
+     * Create or update one product. Returns true when it was created.
+     */
+    private function importRow(array $row)
+    {
+        $product = $row['serialnumber'] !== ''
+            ? Product::withTrashed()->where('serialnumber', $row['serialnumber'])->first()
+            : null;
+
+        $created = ! $product;
+
+        if ($created) {
+            $product = new Product();
+            $product->slug = 'product-' . $this->randomSlug();
+        }
+
+        $product->deleted_at = null;
+
+        if ($row['price'] !== '') {
+            $product->price = $row['price'];
+        }
+
+        $sellingPrice = $row['special_price'] !== '' ? $row['special_price'] : ($row['price'] !== '' ? $row['price'] : $product->getAttributes()['price'] ?? null);
+
+        if ($sellingPrice !== null && $sellingPrice !== '') {
+            $product->special_price = $sellingPrice;
+            $product->selling_price = $sellingPrice;
+        }
+
+        $qty = $row['qty'] !== '' ? max(0, (int) $row['qty']) : 0;
+        $product->qty = $qty;
+        $product->in_stock = $qty > 0 ? '1' : '0';
+        $product->manage_stock = '1';
+        $product->is_active = '1';
+
+        if ($row['serialnumber'] !== '') {
+            $product->serialnumber = $row['serialnumber'];
+        }
+
+        if ($row['sku'] !== '') {
+            $product->sku = $row['sku'];
+        }
+
+        $product->save();
+
+        if ($row['name'] !== '') {
+            $translation = ProductTranslation::where('product_id', $product->id)->where('locale', 'ar')->first() ?? new ProductTranslation();
+            $translation->product_id = $product->id;
+            $translation->locale = 'ar';
+            $translation->name = $row['name'];
+            $translation->description = $translation->exists && $translation->description ? $translation->description : $row['name'];
+            $translation->save();
+        }
+
+        if ($row['brand'] !== '') {
+            $product->brand_id = $this->brandId($row['brand']);
+            $product->save();
+        }
+
+        $this->attachCategories($product->id, $row);
+
+        return $created;
+    }
+
+    private function brandId($name)
+    {
+        $existing = BrandTranslation::where('locale', 'ar')->where('name', $name)->first();
+
+        if ($existing) {
+            return $existing->brand_id;
+        }
+
+        $brand = new Brand();
+        $brand->is_active = 1;
+        $brand->slug = 'brand-' . $this->randomSlug();
+        $brand->save();
+
+        $translation = new BrandTranslation();
+        $translation->brand_id = $brand->id;
+        $translation->locale = 'ar';
+        $translation->name = $name;
+        $translation->save();
+
+        return $brand->id;
+    }
+
+    private function attachCategories($productId, array $row)
+    {
+        if (in_array(strtolower($row['category']), ['all'], true)) {
+            foreach (CategoryTranslation::where('locale', 'ar')->pluck('category_id')->unique() as $categoryId) {
+                $this->linkCategory($productId, $categoryId);
+            }
+
+            return;
+        }
+
+        $mainId = null;
+
+        if ($row['category'] !== '') {
+            $mainId = $this->categoryId($row['category']);
+            $this->linkWithParents($productId, $mainId);
+        }
+
+        if ($row['sub_category'] !== '' && ! in_array(strtolower($row['sub_category']), ['false'], true)) {
+            $this->linkWithParents($productId, $this->categoryId($row['sub_category'], $mainId));
+        }
+    }
+
+    private function categoryId($name, $parentId = null)
+    {
+        $key = $name . '|' . $parentId;
+
+        if (isset($this->categories[$key])) {
+            return $this->categories[$key];
+        }
+
+        $existing = CategoryTranslation::where('locale', 'ar')->where('name', $name)->first();
+
+        if ($existing) {
+            return $this->categories[$key] = $existing->category_id;
+        }
+
+        $category = new Category();
+        $category->parent_id = $parentId;
+        $category->is_searchable = 1;
+        $category->is_active = 1;
+        $category->position = (Category::max('position') ?? -1) + 1;
+        $category->slug = 'categories-' . $this->randomSlug();
+        $category->save();
+
+        $translation = new CategoryTranslation();
+        $translation->category_id = $category->id;
+        $translation->locale = 'ar';
+        $translation->name = $name;
+        $translation->save();
+
+        return $this->categories[$key] = $category->id;
+    }
+
+    /**
+     * Link the product to the category and up to three of its parents.
+     */
+    private function linkWithParents($productId, $categoryId)
+    {
+        for ($depth = 0; $categoryId && $depth < 4; $depth++) {
+            $this->linkCategory($productId, $categoryId);
+            $categoryId = Category::whereKey($categoryId)->value('parent_id');
+        }
+    }
+
+    private function linkCategory($productId, $categoryId)
+    {
+        DB::table('product_categories')->insertOrIgnore([
+            'product_id' => $productId,
+            'category_id' => $categoryId,
+        ]);
+    }
+
+    private function randomSlug()
+    {
         $number = '';
+
         for ($i = 0; $i < 20; $i++) {
             $number .= mt_rand(0, 9);
         }
+
         return $number;
-    }
-
-    private function saveproductinmorethancategory($product, $category) {
-        $this->savecategoryforproduct($product, $category);
-        $parent = \App\Models\Category::where('id', $category)->first();
-        if ($parent) {
-            if ($parent->parent_id) {
-                $this->savecategoryforproduct($product, $parent->parent_id);
-                $moreparent = \App\Models\Category::where('id', $parent->parent_id)->first();
-                if ($moreparent && $moreparent->parent_id) {
-                    $this->savecategoryforproduct($product, $moreparent->parent_id);
-                    $moremoreparent = \App\Models\Category::where('id', $moreparent->parent_id)->first();
-                    if ($moremoreparent && $moremoreparent->parent_id) {
-                        $this->savecategoryforproduct($product, $moremoreparent->parent_id);
-                    }
-                }
-            }
-        }
-        return 1;
-    }
-
-    private function savecategoryforproduct($product, $category) {
-        $exists = DB::table('product_categories')
-                ->where('product_id', $product)
-                ->where('category_id', $category)
-                ->exists();
-
-        if (!$exists) {
-            DB::table('product_categories')->insert([
-                'product_id' => $product,
-                'category_id' => $category
-            ]);
-        }return 1;
     }
 }

@@ -6,26 +6,11 @@
 @endcomponent
 
 @component('admin.components.page.index_table')
-<div class="row mb-4">
-    <div class="col-md-6 mb-3">
-        <div class="card shadow-sm border">
-            <div class="card-body">
-                <h5 class="card-title">{{ __('رفع وتعديل المنتجات  (Bulk Create)') }}</h5>
-                <form id="create-form" action="{{ route('admin.products.import') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-2">
-                        <input type="file" name="importproducts" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-warning w-100">
-                        {{ __('رفع المنتجات') }}
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    
-</div>
+@slot('before')
+    @hasAccess('admin.products.edit')
+        @include('admin.products.partials.import')
+    @endHasAccess
+@endslot
 
 @slot('buttons', ['create'])
 @slot('resource', 'products')
@@ -38,15 +23,6 @@
 
 @push('scripts')
 <script>
-    // تأكيد قبل رفع المنتجات
-    document.getElementById('create-form').addEventListener('submit', function (e) {
-        if (!confirm('هل أنت متأكد أنك تريد رفع وتعديل المنتجات؟ .')) {
-            e.preventDefault();
-        }
-    });
-
-   
-
     new DataTable('#products-table .table', {
         columns: [
             {data: 'checkbox', orderable: false, searchable: false, width: '3%'},

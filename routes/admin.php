@@ -480,6 +480,12 @@ Route::post('products/import', [
     'middleware' => 'can:admin.products.edit',
 ]);
 
+Route::get('products/import/template', [
+    'as' => 'admin.products.import.template',
+    'uses' => 'ProductImportController@template',
+    'middleware' => 'can:admin.products.edit',
+]);
+
 Route::get('products/create', [
     'as' => 'admin.products.create',
     'uses' => 'ProductController@create',
