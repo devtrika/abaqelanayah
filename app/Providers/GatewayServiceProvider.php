@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Providers;
+
+use App\Payment\Gateways\COD;
+use App\Facades\Gateway;
+use App\Payment\Gateways\PayPal;
+use App\Payment\Gateways\Stripe;
+use App\Payment\Gateways\Razorpay;
+use Illuminate\Support\ServiceProvider;
+use App\Payment\Gateways\Instamojo;
+use App\Payment\Gateways\BankTransfer;
+use App\Payment\Gateways\CheckPayment;
+
+class GatewayServiceProvider extends ServiceProvider
+{
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        if (! config('app.installed')) {
+            return;
+        }
+
+        $this->registerPayPalExpress();
+        $this->registerStripe();
+        $this->registerRazorpay();
+        $this->registerInstamojo();
+        $this->registerCashOnDelivery();
+        $this->registerBankTransfer();
+        $this->registerCheckPayment();
+//            $this->registerlnetTransfer();
+    }
+
+    private function enabled($paymentMethod)
+    {
+        if (app('inAdminPanel')) {
+            return true;
+        }
+
+        return setting("{$paymentMethod}_enabled");
+    }
+
+    private function registerPayPalExpress()
+    {
+        if ($this->enabled('paypal')) {
+            Gateway::register('paypal', new PayPal);
+        }
+    }
+
+    private function registerStripe()
+    {
+        if ($this->enabled('stripe')) {
+            Gateway::register('stripe', new Stripe);
+        }
+    }
+
+    private function registerRazorpay()
+    {
+        if ($this->enabled('razorpay')) {
+            Gateway::register('razorpay', new Razorpay);
+        }
+    }
+
+    private function registerInstamojo()
+    {
+        if ($this->enabled('instamojo')) {
+            Gateway::register('instamojo', new Instamojo);
+        }
+    }
+
+    private function registerCashOnDelivery()
+    {
+        if ($this->enabled('cod')) {
+            Gateway::register('cod', new COD);
+        }
+    }
+
+    private function registerBankTransfer()
+    {
+        if ($this->enabled('bank_transfer')) {
+            Gateway::register('bank_transfer', new BankTransfer);
+        }
+    }
+     private function registerlnetTransfer()
+    {
+        if ($this->enabled('knet_enabled')) {
+            Gateway::register('knet_enabled', new \App\Payment\Gateways\Knet());
+        }
+    }
+
+    private function registerCheckPayment()
+    {
+        if ($this->enabled('check_payment')) {
+            Gateway::register('check_payment', new CheckPayment);
+        }
+    }
+}

@@ -1,20 +1,17 @@
 <?php
 
-namespace FleetCart\Providers;
+namespace App\Providers;
 
 use Illuminate\Support\Facades\Route;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * This namespace is applied to your controller routes.
-     *
-     * In addition, it is set as the URL generator's root namespace.
-     *
-     * @var string
+     * URL prefix of the admin panel.
      */
-    protected $namespace = 'FleetCart\Http\Controllers';
+    const ADMIN_PREFIX = 'trika';
 
     /**
      * Define the routes for the application.
@@ -23,20 +20,26 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function map()
     {
-        $this->mapWebRoutes();
-    }
-
-    /**
-     * Define the "web" routes for the application.
-     *
-     * These routes all receive session state, CSRF protection, etc.
-     *
-     * @return void
-     */
-    protected function mapWebRoutes()
-    {
         Route::middleware('web')
-            ->namespace($this->namespace)
+            ->namespace('App\Http\Controllers\Website')
             ->group(base_path('routes/web.php'));
+
+        if (! config('app.installed')) {
+            return;
+        }
+
+        Route::group([
+            'prefix' => LaravelLocalization::setLocale(),
+            'middleware' => ['localize', 'locale_session_redirect', 'localization_redirect', 'web'],
+        ], function () {
+            Route::group([
+                'namespace' => 'App\Http\Controllers\Admin',
+                'prefix' => self::ADMIN_PREFIX,
+                'middleware' => ['admin'],
+            ], base_path('routes/admin.php'));
+
+            Route::namespace('App\Http\Controllers\Website')
+                ->group(base_path('routes/website.php'));
+        });
     }
 }

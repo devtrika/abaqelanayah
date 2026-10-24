@@ -1,6 +1,6 @@
 <?php
 
-namespace FleetCart\Http\Middleware;
+namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance as BaseCheckForMaintenanceMode;
@@ -13,7 +13,7 @@ class CheckForMaintenanceMode extends BaseCheckForMaintenanceMode
      * @var array
      */
     protected $except = [
-        '*/admin*',
+        '*/trika*',
     ];
 
     /**

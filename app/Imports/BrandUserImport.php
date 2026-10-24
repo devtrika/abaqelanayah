@@ -1,8 +1,8 @@
 <?php
 
-namespace FleetCart\Imports;
+namespace App\Imports;
 
-use FleetCart\BrandUser;
+use App\BrandUser;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
 
@@ -13,7 +13,7 @@ class BrandUserImport implements ToCollection
     /**
      * @param Collection $collection
      */
-    public function collection(Collection $collection)
+    public function collection(Collection $collection): void
     {
         $this->rows = $collection;
     }

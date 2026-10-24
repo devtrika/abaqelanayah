@@ -1,14 +1,12 @@
 <?php
 
-namespace FleetCart\Providers;
+namespace App\Providers;
 
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\ServiceProvider;
-use Mehedi\Stylist\StylistServiceProvider;
-use Nwidart\Modules\LaravelModulesServiceProvider;
-use Jackiedo\DotenvEditor\DotenvEditorServiceProvider;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +18,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
+
+        Relation::morphMap(require app_path('Support/legacy_morph_map.php'));
 
         if (Request::secure()) {
             URL::forceScheme('https');
@@ -33,11 +33,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->register(StylistServiceProvider::class);
-        $this->app->register(LaravelModulesServiceProvider::class);
-
-        if (! config('app.installed')) {
-            $this->app->register(DotenvEditorServiceProvider::class);
+        foreach (glob(lang_path('vendor/*'), GLOB_ONLYDIR) as $path) {
+            $this->loadTranslationsFrom($path, basename($path));
         }
     }
 }

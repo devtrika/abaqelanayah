@@ -29,7 +29,7 @@ return [
     ],
 
     'stripe' => [
-        'model' => \Modules\User\Entities\User::class,
+        'model' => \App\Models\User::class,
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),
     ],

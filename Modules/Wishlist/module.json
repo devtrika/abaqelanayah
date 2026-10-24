@@ -1,7 +1,0 @@
-{
-    "name": "Wishlist",
-    "alias": "wishlist",
-    "description": "The FleetCart Wishlist Module.",
-    "order": 100,
-    "priority": 100
-}

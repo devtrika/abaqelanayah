@@ -1,0 +1,63 @@
+@extends('admin.layout')
+
+@component('admin.components.page.header')
+@slot('title', trans('product::products.products'))
+<li class="active">{{ trans('product::products.products') }}</li>
+@endcomponent
+
+@component('admin.components.page.index_table')
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm border">
+            <div class="card-body">
+                <h5 class="card-title">{{ __('رفع وتعديل المنتجات  (Bulk Create)') }}</h5>
+                <form id="create-form" action="/{{ locale() }}/importbulkproducts" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-2">
+                        <input type="file" name="importproducts" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">
+                        {{ __('رفع المنتجات') }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+@slot('buttons', ['create'])
+@slot('resource', 'products')
+@slot('name', trans('product::products.product'))
+
+@slot('thead')
+@include('admin.products.partials.thead', ['name' => 'products-index'])
+@endslot
+@endcomponent
+
+@push('scripts')
+<script>
+    // تأكيد قبل رفع المنتجات
+    document.getElementById('create-form').addEventListener('submit', function (e) {
+        if (!confirm('هل أنت متأكد أنك تريد رفع وتعديل المنتجات؟ .')) {
+            e.preventDefault();
+        }
+    });
+
+   
+
+    new DataTable('#products-table .table', {
+        columns: [
+            {data: 'checkbox', orderable: false, searchable: false, width: '3%'},
+            {data: 'thumbnail', orderable: false, searchable: false, width: '10%'},
+            {data: 'name', name: 'translations.name', orderable: false, defaultContent: ''},
+            {data: 'price', searchable: false},
+            {data: 'sku', searchable: true},
+            {data: 'serialnumber', searchable: true},
+            {data: 'status', name: 'is_active', searchable: false},
+            {data: 'created', name: 'created_at'},
+        ],
+    });
+</script>
+@endpush

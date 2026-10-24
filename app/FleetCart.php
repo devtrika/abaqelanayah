@@ -1,6 +1,6 @@
 <?php
 
-namespace FleetCart;
+namespace App;
 
 class FleetCart
 {

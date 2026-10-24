@@ -1,0 +1,259 @@
+<?php
+
+namespace App\Http\Controllers\Website;
+
+use App\Mail\Welcome;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ResetPasswordEmail;
+use App\Auth\Authentication;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\PasswordResetRequest;
+use App\Http\Requests\ResetCompleteRequest;
+use Cartalyst\Sentinel\Checkpoints\ThrottlingException;
+use Cartalyst\Sentinel\Checkpoints\NotActivatedException;
+
+abstract class BaseAuthController extends Controller {
+
+    /**
+     * The Authentication instance.
+     *
+     * @var \App\Auth\Authentication
+     */
+    protected $auth;
+
+    /**
+     * @param \App\Auth\Authentication $auth
+     */
+    public function __construct(Authentication $auth) {
+        $this->auth = $auth;
+
+        $this->middleware('guest')->except('getLogout');
+    }
+
+    /**
+     * Where to redirect users after login..
+     *
+     * @return string
+     */
+    abstract protected function redirectTo();
+
+    /**
+     * The login route.
+     *
+     * @return string
+     */
+    abstract protected function loginUrl();
+
+    /**
+     * Show login form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    abstract public function getLogin();
+
+    /**
+     * Show reset password form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    abstract public function getReset();
+
+    /**
+     * Login a user.
+     *
+     * @param \App\Http\Requests\LoginRequest $request
+     * @return \Illuminate\Http\Response
+     */
+    public function postLogin(LoginRequest $request) {
+
+        try {
+            $loggedIn = $this->auth->login([
+                'email' => $request->email,
+                'password' => $request->password,
+                    ], (bool) $request->get('remember_me', false));
+            if (!$loggedIn) {
+                if (isset($request['popup']))
+                    return redirect('login')->withInput()
+                                    ->withError(trans('user::messages.users.invalid_credentials'));
+                return back()->withInput()
+                                ->withError(trans('user::messages.users.invalid_credentials'));
+            }
+
+            if ($loggedIn->active != '') {
+                $this->auth->logout();
+                Mail::to($loggedIn->email)
+                        ->send(new Welcome($loggedIn));
+                if (isset($request['popup']))
+                    return redirect('login')->withInput()
+                                    ->withError(trans('user::messages.users.account_not_activated'));
+                return back()->withInput()
+                                ->withError(trans('user::messages.users.account_not_activated'));
+            }
+            return redirect()->intended($this->redirectTo());
+        } catch (NotActivatedException $e) {
+            if (isset($request['popup']))
+                return redirect('login')->withInput()
+                                ->withError(trans('user::messages.users.account_not_activated'));
+
+            return back()->withInput()
+                            ->withError(trans('user::messages.users.account_not_activated'));
+        } catch (ThrottlingException $e) {
+            if (isset($request['popup']))
+                return redirect('login')->withInput()
+                                ->withError(trans('user::messages.users.account_is_blocked', ['delay' => $e->getDelay()]));
+            return back()->withInput()
+                            ->withError(trans('user::messages.users.account_is_blocked', ['delay' => $e->getDelay()]));
+        }
+    }
+
+    /**
+     * Logout current user.
+     *
+     * @return void
+     */
+    public function getLogout() {
+        $this->auth->logout();
+
+        return redirect($this->loginUrl());
+    }
+
+    /**
+     * Register a user.
+     *
+     * @param \App\Http\Requests\RegisterRequest $request
+     * @return \Illuminate\Http\Response
+     */
+    public function postRegister(RegisterRequest $request) {
+        $request['active'] = str_random(20);
+        $request['customercode'] = uniqid();
+        $user = $this->auth->registerAndActivate($request->only([
+                    'first_name',
+                    'last_name',
+                    'email',
+                    'password',
+                    'phone',
+                    'city',
+                    'region',
+                    'block',
+                    'street',
+                    'avenue',
+                    'building',
+                    'customercode',
+                    'floor',
+                    'flat',
+                    'birthday',
+                    'active'
+        ]));
+
+        $this->assignCustomerRole($user);
+        if (setting('welcome_email')) {
+            Mail::to($request->email)
+                    ->send(new Welcome($user));
+        }
+
+        return redirect($this->loginUrl())
+                        ->withSuccess(trans('user::messages.users.account_created'));
+    }
+
+    protected function assignCustomerRole($user) {
+        $role = Role::findOrNew(setting('customer_role'));
+
+        if ($role->exists) {
+            $this->auth->assignRole($user, $role);
+        }
+    }
+
+    /**
+     * Start the reset password process.
+     *
+     * @param \App\Http\Requests\PasswordResetRequest $request
+     * @return \Illuminate\Http\Response
+     */
+    public function postReset(PasswordResetRequest $request) {
+        $user = User::where('email', $request->email)->first();
+
+        if (is_null($user)) {
+            return back()->withInput()
+                            ->withError(trans('user::messages.users.no_user_found'));
+        }
+
+        $code = $this->auth->createReminderCode($user);
+
+        Mail::to($user)
+                ->send(new ResetPasswordEmail($user, $this->resetCompleteRoute($user, $code)));
+
+        return back()->withSuccess(trans('user::messages.users.check_email_to_reset_password'));
+    }
+
+    /**
+     * Reset complete form route.
+     *
+     * @param \App\Models\User $user
+     * @param string $code
+     * @return string
+     */
+    abstract protected function resetCompleteRoute($user, $code);
+
+    /**
+     * Password reset complete view.
+     *
+     * @return string
+     */
+    abstract protected function resetCompleteView();
+
+    /**
+     * Show reset password complete form.
+     *
+     * @param string $email
+     * @param string $code
+     * @return \Illuminate\Http\Response
+     */
+    public function getResetComplete($email, $code) {
+        $user = User::where('email', $email)->firstOrFail();
+
+        if ($this->invalidResetCode($user, $code)) {
+            return redirect()->route('reset')
+                            ->withError(trans('user::messages.users.invalid_reset_code'));
+        }
+
+        return $this->resetCompleteView()->with(compact('user', 'code'));
+    }
+
+    /**
+     * Determine the given reset code is invalid.
+     *
+     * @param \App\Models\User $user
+     * @param string $code
+     * @return bool
+     */
+    private function invalidResetCode($user, $code) {
+        return $user->reminders()->where('code', $code)->doesntExist();
+    }
+
+    /**
+     * Complete the reset password process.
+     *
+     * @param string $email
+     * @param string $code
+     * @param \App\Http\Requests\ResetCompleteRequest $request
+     * @return \Illuminate\Http\Response
+     */
+    public function postResetComplete($email, $code, ResetCompleteRequest $request) {
+        $user = User::where('email', $email)->firstOrFail();
+
+        $completed = $this->auth->completeResetPassword($user, $code, $request->new_password);
+
+        if (!$completed) {
+            return back()->withInput()
+                            ->withError(trans('user::messages.users.invalid_reset_code'));
+        }
+
+        return redirect($this->loginUrl())
+                        ->withSuccess(trans('user::messages.users.password_has_been_reset'));
+    }
+
+}

@@ -1,27 +1,42 @@
 {
-    "name": "envaysoft/fleetcart",
-    "description": "The FleetCart E-Commerce System.",
+    "name": "tasawk/abaqelanayah",
+    "description": "Abaq Elanayah store (Laravel).",
     "type": "project",
-    "authors": [
-        {
-            "name": "Mehedi Hassan",
-            "email": "MehediDracula@gmail.com"
-        }
-    ],
     "require": {
         "php": "^8.3",
+        "algolia/algoliasearch-client-php": "^4.0",
+        "astrotomic/laravel-translatable": "^11.17",
+        "cartalyst/sentinel": "^10.0",
+        "darryldecode/cart": "*",
         "fakerphp/faker": "^1.24",
-        "jackiedo/dotenv-editor": "*",
+        "florianv/swap": "^4.6",
+        "instamojo/instamojo-php": "^1.0",
         "laravel/framework": "^13.0",
         "laravel/helpers": "^1.8",
+        "laravel/scout": "^11.0",
+        "laravel/socialite": "^5.31",
         "laravel/tinker": "^3.0",
         "laravelcollective/html": "*",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "maatwebsite/excel": "^3.1 || ^4.0",
-        "mehedi/stylist": "*",
-        "nwidart/laravel-modules": "^13.0",
+        "maatwebsite/laravel-sidebar": "*",
+        "mcamara/laravel-localization": "^2.4",
+        "mehedi/laravel-captcha": "*",
+        "mexitek/phpcolors": "^1.0",
+        "nyholm/psr7": "^1.8",
+        "paypal/paypal-checkout-sdk": "^1.0",
+        "php-http/curl-client": "^2.4",
+        "php-http/message": "^1.16",
+        "predis/predis": "^3.0",
+        "razorpay/razorpay": "^2.9",
+        "spatie/laravel-newsletter": "^5.5",
+        "spatie/schema-org": "^3.23",
+        "stripe/stripe-php": "^17.0",
         "swayok/alternative-laravel-cache": "^6.4",
         "symfony/intl": "^7.0 || ^8.0",
-        "wikimedia/composer-merge-plugin": "^2.1"
+        "tightenco/ziggy": "^2.6",
+        "typicms/nestablecollection": "^6.0",
+        "yajra/laravel-datatables-oracle": "^13.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.0",
@@ -31,10 +46,18 @@
     },
     "autoload": {
         "psr-4": {
-            "FleetCart\\": "app/",
-            "Modules\\": "Modules/",
-            "Themes\\": "Themes/"
-        }
+            "App\\": "app/",
+            "Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/Helpers/compat.php",
+            "app/Helpers/setting.php",
+            "app/Helpers/option.php",
+            "app/Helpers/product.php",
+            "app/Helpers/user.php",
+            "app/Helpers/support.php",
+            "app/Helpers/storefront.php"
+        ]
     },
     "scripts": {
         "post-root-package-install": [
@@ -50,7 +73,6 @@
         "sort-packages": true,
         "preferred-install": "dist",
         "allow-plugins": {
-            "wikimedia/composer-merge-plugin": true,
             "php-http/discovery": true
         }
     },
@@ -62,15 +84,6 @@
         },
         "branch-alias": {
             "dev-master": "1.0.x-dev"
-        },
-        "merge-plugin": {
-            "require": [
-                "Modules/*/composer.json",
-                "Themes/*/composer.json"
-            ],
-            "merge-extra": true,
-            "merge-extra-deep": true,
-            "merge-scripts": true
         }
     },
     "repositories": [

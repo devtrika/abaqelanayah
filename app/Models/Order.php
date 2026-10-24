@@ -1,0 +1,258 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\Money;
+use App\Support\State;
+use App\Support\Country;
+use App\Models\TaxRate;
+use Illuminate\Support\Collection;
+use App\Support\OrderCollection;
+use App\Models\Coupon;
+use App\Admin\OrderTable;
+use App\Models\Model;
+use App\Facades\Gateway;
+use App\Payment\HasTransactionReference;
+use App\Facades\ShippingMethod;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Transaction;
+
+class Order extends Model {
+    use SoftDeletes;
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+    ];
+
+    const CANCELED = 'canceled';
+    const COMPLETED = 'completed';
+    const ON_HOLD = 'on_hold';
+    const PENDING = 'pending';
+    const PENDING_PAYMENT = 'pending_payment';
+    const PROCESSING = 'processing';
+    const REFUNDED = 'refunded';
+
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array
+     */
+    protected $guarded = [];
+
+    public static function totalSales() {
+        return Money::inDefaultCurrency(
+                        self::withoutCanceledOrders()->sum('total')
+        );
+    }
+
+    public function status() {
+        return trans("order::statuses.{$this->status}");
+    }
+
+    public function hasShippingMethod() {
+        return !is_null($this->shipping_method);
+    }
+
+    public function hasCoupon() {
+        return !is_null($this->coupon);
+    }
+
+    public function hasTax() {
+        return $this->taxes->isNotEmpty();
+    }
+
+    public function salesAnalytics() {
+        return $this->normalizeOrders(
+                        $this->ordersByWeekDay()
+                )->mapWithKeys(function ($orders, $weekDay) {
+                    return [$weekDay => $this->dataForChart($orders)];
+                });
+    }
+
+    private function ordersByWeekDay() {
+        return self::select('total', 'created_at')
+                        ->withoutCanceledOrders()
+                        ->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])
+                        ->get()
+                        ->reduce(function ($ordersByWeekDay, $order) {
+                            $ordersByWeekDay[$order->created_at->weekday()][] = $order;
+
+                            return $ordersByWeekDay;
+                        });
+    }
+
+    private function normalizeOrders($orders) {
+        return Collection::times(7)->map(function ($dayOfWeek) use ($orders) {
+                    return new OrderCollection($orders[$dayOfWeek] ?? []);
+                });
+    }
+
+    private function dataForChart(OrderCollection $orders) {
+        return [
+            'total' => $orders->sumTotal(),
+            'total_orders' => $orders->count(),
+        ];
+    }
+
+    public function products() {
+        return $this->hasMany(OrderProduct::class);
+    }
+
+    public function coupon() {
+        return $this->belongsTo(Coupon::class)->withTrashed();
+    }
+
+    public function taxes() {
+        return $this->belongsToMany(TaxRate::class, 'order_taxes')
+                        ->using(OrderTax::class)
+                        ->as('order_tax')
+                        ->withPivot('amount')
+                        ->withTrashed();
+    }
+
+    public function transaction() {
+        return $this->hasOne(Transaction::class)->withTrashed();
+    }
+
+    public function getSubTotalAttribute($subTotal) {
+        return Money::inDefaultCurrency($subTotal);
+    }
+
+    public function getShippingCostAttribute($shippingCost) {
+        return Money::inDefaultCurrency($shippingCost);
+    }
+
+    public function getDiscountAttribute($discount) {
+        return Money::inDefaultCurrency($discount);
+    }
+
+    public function getTaxAttribute($tax) {
+        return Money::inDefaultCurrency($tax);
+    }
+
+    public function getTotalAttribute($total) {
+        return Money::inDefaultCurrency($total);
+    }
+
+    /**
+     * Get the order's shipping method.
+     *
+     * @param string $shippingMethod
+     * @return string
+     */
+    public function getShippingMethodAttribute($shippingMethod) {
+        return ShippingMethod::get($shippingMethod)->label ?? '';
+    }
+
+    /**
+     * Get the order's payment method.
+     *
+     * @param string $paymentMethod
+     * @return string
+     */
+    public function getPaymentMethodAttribute($paymentMethod) {
+        return Gateway::get($paymentMethod)->label ?? 'My Fatoorh';
+    }
+
+    public function getCustomerFullNameAttribute() {
+        return "{$this->customer_first_name} {$this->customer_last_name}";
+    }
+
+    public function getBillingFullNameAttribute() {
+        return "{$this->billing_first_name} {$this->billing_last_name}";
+    }
+
+    public function getShippingFullNameAttribute() {
+        return "{$this->shipping_first_name} {$this->shipping_last_name}";
+    }
+
+    public function getBillingCountryNameAttribute() {
+        return Country::name($this->billing_country);
+    }
+
+    public function getShippingCountryNameAttribute() {
+        return Country::name($this->shipping_country);
+    }
+
+    public function getBillingStateNameAttribute() {
+        return State::name($this->billing_country, $this->billing_state);
+    }
+
+    public function getShippingStateNameAttribute() {
+        return State::name($this->shipping_country, $this->shipping_state);
+    }
+
+    public function scopeWithoutCanceledOrders($query) {
+        return $query->whereNotIn('status', [self::CANCELED, self::REFUNDED]);
+    }
+
+    public function storeProducts($cartItem) {
+        $orderProduct = $this->products()->create([
+            'product_id' => $cartItem->product->id,
+            'unit_price' => $cartItem->unitPrice()->amount(),
+            'qty' => $cartItem->qty,
+            'line_total' => $cartItem->total()->amount(),
+        ]);
+
+        $orderProduct->storeOptions($cartItem->options);
+    }
+
+    public function attachTax($cartTax) {
+        $this->taxes()->attach($cartTax->id(), ['amount' => $cartTax->amount()->amount()]);
+    }
+
+    public function storeTransaction($response) {
+        if (!$response instanceof HasTransactionReference) {
+            return;
+        }
+
+        $this->transaction()->create([
+            'transaction_id' => $response->getTransactionReference(),
+            'payment_method' => $this->attributes['payment_method'],
+        ]);
+    }
+
+    public function storeKnetTransaction($response) {
+
+        $this->transaction()->create([
+            'transaction_id' => $response,
+            'payment_method' => 'My Fatoorh',
+        ]);
+    }
+
+    public function storenbkTransaction($response) {
+
+        $this->transaction()->create([
+            'transaction_id' => $response,
+            'payment_method' => 'NBK',
+        ]);
+    }
+
+    /**
+     * Get table data for the resource
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function table() {
+        $query = $this->newQuery()
+                ->select([
+            'id',
+            'customer_first_name',
+            'customer_last_name',
+            'customer_email',
+            'customer_phone',
+            'currency',
+            'total',
+            'status',
+            'created_at',
+        ]);
+
+        return new OrderTable($query);
+    }
+}

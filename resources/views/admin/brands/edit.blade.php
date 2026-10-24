@@ -1,0 +1,24 @@
+@extends('admin.layout')
+<?php
+        $lang = Config::get('app.locale');
+        ?>
+@component('admin.components.page.header')
+    @slot('title', trans('admin::resource.edit', ['resource' => trans('brand::brands.brand')]))
+    @slot('subtitle', $brand->name)
+
+    <li><a href="{{ route('admin.brands.index') }}">{{ trans('brand::brands.brands') }}</a></li>
+    <li class="active">{{ trans('admin::resource.edit', ['resource' => trans('brand::brands.brand')]) }}</li>
+@endcomponent
+
+@section('content')
+    <form method="POST" action="{{ route('admin.brands.update', $brand) }}" enctype="multipart/form-data" class="form-horizontal" id="brand-edit-form" novalidate>
+        {{ csrf_field() }}
+        {{ method_field('put') }}
+
+        {!! $tabs->render(compact('brand')) !!}
+    </form>
+@endsection
+
+@include('admin.brands.partials.shortcuts')
+
+     

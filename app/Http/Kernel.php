@@ -1,6 +1,6 @@
 <?php
 
-namespace FleetCart\Http;
+namespace App\Http;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
@@ -14,16 +14,14 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $middleware = [
-        \FleetCart\Http\Middleware\EncryptCookies::class,
+        \App\Http\Middleware\EncryptCookies::class,
         \Illuminate\Session\Middleware\StartSession::class,
-        \FleetCart\Http\Middleware\CheckForMaintenanceMode::class,
+        \App\Http\Middleware\CheckForMaintenanceMode::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
-        \FleetCart\Http\Middleware\TrimStrings::class,
-        \FleetCart\Http\Middleware\ConvertStringBooleans::class,
+        \App\Http\Middleware\TrimStrings::class,
+        \App\Http\Middleware\ConvertStringBooleans::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
-        \FleetCart\Http\Middleware\TrustProxies::class,
-        \FleetCart\Http\Middleware\RedirectToInstallerIfNotInstalled::class,
-        \FleetCart\Http\Middleware\RunUpdater::class,
+        \App\Http\Middleware\TrustProxies::class,
     ];
 
     /**
@@ -35,7 +33,7 @@ class Kernel extends HttpKernel
         'web' => [
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
-            \FleetCart\Http\Middleware\VerifyCsrfToken::class,
+            \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
         'api' => [

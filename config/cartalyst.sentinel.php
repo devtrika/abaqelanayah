@@ -51,7 +51,7 @@ return [
     */
 
     'users' => [
-        'model' => \Modules\User\Entities\User::class,
+        'model' => \App\Models\User::class,
     ],
 
     /*
@@ -64,7 +64,7 @@ return [
     */
 
     'roles' => [
-        'model' => \Modules\User\Entities\Role::class,
+        'model' => \App\Models\Role::class,
     ],
 
     /*
