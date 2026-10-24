@@ -118,4 +118,5 @@ return [
     'original_guarantee' => 'ضمان المنتج الأصلي',
     'previous' => 'السابق',
     'next' => 'التالي',
+    'review_sent' => 'شكراً! تم إرسال تقييمك',
 ];

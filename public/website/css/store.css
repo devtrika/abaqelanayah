@@ -777,3 +777,12 @@ body.sf { font-size: 14px; line-height: 1.65; }
     .sf-pdp__trust { grid-template-columns: 1fr; }
     .sf-pdp__trust div { flex-direction: row; justify-content: flex-start; padding: 10px 12px; }
 }
+
+/* Off-screen drawers must never create horizontal scrolling (RTL overflow) */
+html, body.sf { overflow-x: clip; max-width: 100%; }
+
+/* Product name on cards: a bit larger and clearer */
+.sf-card__name { font-size: 14.5px; font-weight: 500; line-height: 1.55; min-height: 45px; }
+@media (max-width: 575.98px) {
+    .sf-card__name { font-size: 13.5px; min-height: 42px; }
+}

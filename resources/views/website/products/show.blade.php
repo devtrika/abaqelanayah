@@ -120,7 +120,7 @@
                     </div>
                 @endif
 
-                <form class="sf-pdp__form" data-product-form data-product-id="{{ $product->id }}" data-has-options="{{ $product->options->isNotEmpty() ? 1 : 0 }}" novalidate>
+                <form class="sf-pdp__form" data-product-form data-product-id="{{ $product->id }}" data-has-options="{{ $product->options->isNotEmpty() ? 1 : 0 }}" data-on-sale="{{ $onSale ? 1 : 0 }}" novalidate>
                     @foreach ($product->options as $option)
                         @include('website.products.show.option', ['option' => $option])
                     @endforeach

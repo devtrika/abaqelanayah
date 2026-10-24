@@ -66,6 +66,8 @@
                     'product' => route('products.show', '__slug__'),
                     'login' => route('login'),
                     'cookieBar' => route('storefront.cookie_bar.destroy'),
+                    'productPrice' => route('products.price.show', '__id__'),
+                    'checkout' => route('checkout.create'),
                 ],
                 'i18n' => [
                     'remove' => trans('website.remove'),
@@ -76,6 +78,7 @@
                     'searchCategories' => trans('website.search_categories'),
                     'searchEmpty' => trans('website.search_no_results'),
                     'searchAll' => trans('website.search_all_results'),
+                    'reviewSent' => trans('website.review_sent'),
                 ],
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!};
         </script>

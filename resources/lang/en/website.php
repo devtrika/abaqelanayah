@@ -118,4 +118,5 @@ return [
     'original_guarantee' => 'Original product guarantee',
     'previous' => 'Previous',
     'next' => 'Next',
+    'review_sent' => 'Thanks! Your review was sent',
 ];

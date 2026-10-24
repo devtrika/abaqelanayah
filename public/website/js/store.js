@@ -28,13 +28,13 @@
         return $('<div>').text(value == null ? '' : String(value)).html();
     }
 
-    function api(method, target, data) {
+    function api(method, target, data, dataType) {
         return $.ajax({
             url: target,
             method: method,
             data: data ? JSON.stringify(data) : undefined,
             contentType: data ? 'application/json' : undefined,
-            dataType: 'json',
+            dataType: dataType || 'json',
             headers: { 'X-CSRF-TOKEN': SF.csrf, 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
         });
     }
@@ -432,6 +432,157 @@
             // drop empty fields so the URL stays clean
             $(this).find('input').filter(function () { return this.value === '' && this.type !== 'checkbox'; }).prop('disabled', true);
         });
+
+    /* ------------------------------------------------------------ product page */
+
+    function formOptions($form) {
+        var options = {};
+
+        $.each($form.serializeArray(), function (i, field) {
+            var match = field.name.match(/^options\[(\d+)\](\[\])?$/);
+
+            if (!match || field.value === '') {
+                return;
+            }
+
+            if (match[2]) {
+                (options[match[1]] = options[match[1]] || []).push(field.value);
+            } else {
+                options[match[1]] = field.value;
+            }
+        });
+
+        return options;
+    }
+
+    function showErrors($form, errors) {
+        $form.find('[data-error-for]').prop('hidden', true).text('');
+
+        $.each(errors || {}, function (key, messages) {
+            $form.find('[data-error-for="' + key + '"]').text(messages[0]).prop('hidden', false);
+        });
+
+        var $first = $form.find('[data-error-for]:not([hidden])').first();
+
+        if ($first.length) {
+            $('html, body').animate({ scrollTop: $first.closest('.sf-option, .sf-field').offset().top - 140 }, 250);
+        }
+    }
+
+    function addProduct($form, $button) {
+        var qty = parseInt($form.find('input[name="qty"]').val(), 10) || 1;
+
+        $button && $button.addClass('is-loading');
+        showErrors($form, {});
+
+        return api('POST', url('cartAdd'), { product_id: $form.data('product-id'), qty: qty, options: formOptions($form) })
+            .done(function (cart) { Cart.set(cart); })
+            .fail(function (xhr) {
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    showErrors($form, xhr.responseJSON.errors);
+                } else {
+                    Toast.show(errorMessage(xhr), 'error');
+                }
+            })
+            .always(function () { $button && $button.removeClass('is-loading'); });
+    }
+
+    $(document)
+        .on('submit', '[data-product-form]', function (e) {
+            e.preventDefault();
+            addProduct($(this), $(this).find('[data-add-button]')).done(function () { Drawer.open('cart'); });
+        })
+        .on('click', '[data-buy-now]', function () {
+            var $form = $(this).closest('[data-product-form]');
+
+            addProduct($form, $(this)).done(function () { window.location.href = SF.urls.checkout; });
+        })
+        .on('click', '[data-sticky-add]', function () {
+            $('[data-product-form]').trigger('submit');
+        })
+        .on('change', '[data-product-form] [name^="options"]', function () {
+            var $form = $(this).closest('[data-product-form]');
+
+            $form.find('[data-error-for="options.' + $(this).closest('[data-option]').data('option') + '"]').prop('hidden', true);
+
+            if (!$form.data('has-options')) {
+                return;
+            }
+
+            api('POST', url('productPrice', { id: $form.data('product-id') }), { options: formOptions($form) }, 'text')
+                .done(function (html) {
+                    var $html = $('<div>').html(html);
+                    var current = $html.clone().children().remove().end().text().trim();
+
+                    // the endpoint always appends the base price; only strike it through when the product is on sale
+                    $('[data-product-price]').html($form.data('on-sale') ? html : $('<span>').text(current));
+                    $('[data-product-price-short]').text(current);
+                });
+        })
+        .on('click', '[data-product-qty] [data-qty-step]', function () {
+            var $input = $(this).closest('[data-product-qty]').find('input');
+            var max = parseInt($input.attr('max'), 10) || Infinity;
+            var next = Math.min(max, Math.max(1, (parseInt($input.val(), 10) || 1) + parseInt($(this).data('qty-step'), 10)));
+
+            $input.val(next);
+        })
+        .on('click', '[data-thumb]', function () {
+            $('[data-main-image]').attr('src', $(this).data('thumb'));
+            $('[data-thumb]').removeClass('is-active');
+            $(this).addClass('is-active');
+        })
+        .on('click', '[data-open-tab]', function (e) {
+            e.preventDefault();
+
+            var $tab = $('[data-sf-tab="' + $(this).data('open-tab') + '"]').trigger('click');
+
+            $('html, body').animate({ scrollTop: $tab.offset().top - 140 }, 250);
+        })
+        .on('click', '[data-copy-link]', function () {
+            var link = $(this).data('copy-link');
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(link).then(function () { Toast.show('✓', 'success'); });
+            }
+        })
+        .on('submit', '[data-review-form]', function (e) {
+            e.preventDefault();
+
+            var $form = $(this);
+            var $button = $form.find('[type="submit"]').addClass('is-loading');
+            var data = {};
+
+            $.each($form.serializeArray(), function (i, field) { data[field.name] = field.value; });
+
+            api('POST', $form.attr('action'), data)
+                .done(function () {
+                    $form[0].reset();
+                    showErrors($form, {});
+                    Toast.show(SF.i18n.reviewSent || '✓', 'success');
+                    $form.find('.captcha-image, img[src*="captcha"]').each(function () {
+                        this.src = this.src.split('?')[0] + '?' + Date.now();
+                    });
+                })
+                .fail(function (xhr) {
+                    if (xhr.status === 422 && xhr.responseJSON) {
+                        showErrors($form, xhr.responseJSON.errors);
+                    } else {
+                        Toast.show(errorMessage(xhr), 'error');
+                    }
+                })
+                .always(function () { $button.removeClass('is-loading'); });
+        });
+
+    $(function () {
+        var $sticky = $('.sf-pdp__sticky');
+        var $buy = $('.sf-pdp__buy');
+
+        if ($sticky.length && $buy.length) {
+            $(window).on('scroll', function () {
+                $sticky.toggleClass('is-visible', $buy[0].getBoundingClientRect().bottom < 0);
+            });
+        }
+    });
 
     /* ------------------------------------------------------------ rails & hero */
 
