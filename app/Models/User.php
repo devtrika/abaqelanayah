@@ -23,6 +23,7 @@ class User extends EloquentUser implements AuthenticatableContract
      * @var array
      */
     protected $casts = [
+        'permissions' => 'json',
         'last_login' => 'datetime',
     ];
 
