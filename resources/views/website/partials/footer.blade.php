@@ -4,7 +4,7 @@
             <div class="sf-footer__brand">
                 <a href="{{ route('home') }}" class="sf-footer__logo">
                     @if ($logo)
-                        <img src="{{ $logo }}" alt="{{ $storeName }}" loading="lazy">
+                        <img src="{{ $logo }}" alt="{{ $storeName }}" width="160" height="52" loading="lazy">
                     @else
                         <span class="sf-wordmark sf-wordmark--light">{{ $storeName }}</span>
                     @endif

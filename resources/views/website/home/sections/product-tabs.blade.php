@@ -8,7 +8,7 @@
     <section class="sf-section" data-sf-tabs>
         <div class="sf-section__head">
             <h2 class="sf-section__title">{{ ($title ?? null) ?: $tabs->first()['title'] }}</h2>
-            <a href="{{ route('products.index') }}" class="sf-section__more">{{ trans('website.view_all') }} <i class="fa-solid fa-arrow-{{ is_rtl() ? 'left' : 'right' }}"></i></a>
+            <a href="{{ route('products.index') }}" class="sf-section__more" aria-label="{{ trans('website.view_all_in', ['section' => ($title ?? null) ?: $tabs->first()['title']]) }}">{{ trans('website.view_all') }} <i class="fa-solid fa-arrow-{{ is_rtl() ? 'left' : 'right' }}"></i></a>
         </div>
 
         @if ($tabs->count() > 1)

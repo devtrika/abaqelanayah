@@ -250,4 +250,7 @@ return [
     'not_found' => 'الصفحة غير موجودة',
     'not_found_hint' => 'يبدو أن الرابط غير صحيح أو أن الصفحة نُقلت.',
     'back_home' => 'العودة للرئيسية',
+    'view_all_categories' => 'عرض كل الأقسام',
+    'view_all_in' => 'عرض كل :section',
+    'banner' => 'عرض المزيد',
 ];

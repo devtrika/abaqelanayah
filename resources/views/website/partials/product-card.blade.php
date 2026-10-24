@@ -18,6 +18,10 @@
     $hasOptions = ($p['options_count'] ?? 0) > 0;
     $url = route('products.show', $p['slug']);
     $image = $p['base_image']['path'] ?? null;
+
+    // The first cards on a page are above the fold on phones: load them right away.
+    $cardNumber = request()->attributes->get('sf_cards', 0) + 1;
+    request()->attributes->set('sf_cards', $cardNumber);
 @endphp
 
 <article class="sf-card {{ $outOfStock ? 'is-out' : '' }}">
@@ -27,7 +31,7 @@
             alt=""
             width="300"
             height="300"
-            loading="lazy"
+            @if ($cardNumber <= 2) fetchpriority="{{ $cardNumber === 1 ? 'high' : 'auto' }}" @else loading="lazy" @endif
             decoding="async"
         >
         <span class="sf-card__badges">

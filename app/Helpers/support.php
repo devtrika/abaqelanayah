@@ -280,3 +280,26 @@ if (! function_exists('html_attrs')) {
         return $string;
     }
 }
+
+if (! function_exists('image_size')) {
+    /**
+     * [width, height] of an uploaded image (App\Models\File), cached; null when unknown.
+     */
+    function image_size($file)
+    {
+        if (! $file instanceof \App\Models\File || ! $file->exists) {
+            return null;
+        }
+
+        return \Illuminate\Support\Facades\Cache::rememberForever("image_size.{$file->id}", function () use ($file) {
+            try {
+                $path = \Illuminate\Support\Facades\Storage::disk($file->disk)->path($file->getRawOriginal('path'));
+                $size = is_file($path) ? @getimagesize($path) : false;
+            } catch (\Throwable $e) {
+                $size = false;
+            }
+
+            return $size ? [$size[0], $size[1]] : null;
+        });
+    }
+}

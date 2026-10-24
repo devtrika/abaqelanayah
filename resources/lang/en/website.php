@@ -250,4 +250,7 @@ return [
     'not_found' => 'Page not found',
     'not_found_hint' => 'The link looks wrong or the page has moved.',
     'back_home' => 'Back to home',
+    'view_all_categories' => 'View all categories',
+    'view_all_in' => 'View all :section',
+    'banner' => 'Shop now',
 ];

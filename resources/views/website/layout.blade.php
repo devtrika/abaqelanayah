@@ -13,20 +13,31 @@
 
         <title>@hasSection('title')@yield('title') - {{ $storeName }}@else{{ $storeName }}@endif</title>
 
-        @stack('meta')
+        @php($pushedMeta = $__env->yieldPushContent('meta'))
+        {!! $pushedMeta !!}
+        @unless (str_contains($pushedMeta, 'name="description"'))
+            <meta name="description" content="{{ trans('website.store_about') }}">
+            <meta property="og:title" content="{{ $storeName }}">
+            <meta property="og:description" content="{{ trans('website.store_about') }}">
+            <meta property="og:type" content="website">
+            <meta property="og:url" content="{{ url()->current() }}">
+        @endunless
 
         @if ($favicon)
             <link rel="shortcut icon" href="{{ $favicon }}" type="image/x-icon">
         @endif
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        {{-- Everything render-critical is served from this origin (no extra DNS/TLS before first paint). --}}
+        <link rel="preload" href="/website/vendor/tajawal/tajawal-400-{{ $rtl ? 'arabic' : 'latin' }}.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/website/vendor/tajawal/tajawal-700-{{ $rtl ? 'arabic' : 'latin' }}.woff2" as="font" type="font/woff2" crossorigin>
+        <style>{!! file_get_contents(public_path('website/vendor/tajawal/tajawal.css')) !!}</style>
 
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap{{ $rtl ? '.rtl' : '' }}.min.css">
-
+        <link rel="stylesheet" href="{{ v(asset('website/vendor/bootstrap/bootstrap' . ($rtl ? '.rtl' : '') . '.min.css')) }}">
         <link rel="stylesheet" href="{{ v(asset('website/css/store.css')) }}">
+
+        {{-- Icons are not needed for the first paint. --}}
+        <link rel="preload" href="{{ v(asset('website/vendor/fontawesome/css/all.min.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="{{ v(asset('website/vendor/fontawesome/css/all.min.css')) }}"></noscript>
 
         @stack('styles')
 
@@ -74,12 +85,31 @@
         {!! $schemaMarkup->toScript() !!}
         @stack('globals')
 
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
             gtag('js', new Date());
             gtag('config', 'GTM-M593FDGV');
+
+            // Tag Manager (and the pixels it loads) waits until the page has loaded or
+            // the visitor interacts, so it does not compete with the first paint.
+            (function () {
+                var loaded = false;
+                var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+
+                function loadTags() {
+                    if (loaded) return;
+                    loaded = true;
+                    events.forEach(function (e) { removeEventListener(e, loadTags); });
+                    var s = document.createElement('script');
+                    s.async = true;
+                    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M593FDGV';
+                    document.head.appendChild(s);
+                }
+
+                events.forEach(function (e) { addEventListener(e, loadTags, { passive: true }); });
+                addEventListener('load', function () { setTimeout(loadTags, 2500); });
+            })();
         </script>
     </head>
 
@@ -103,15 +133,15 @@
         <div class="sf-toasts" aria-live="polite"></div>
 
         @if (setting('cookie_bar_enabled') && json_decode(Cookie::get('show_cookie_bar', true)))
-            <div class="sf-cookie" role="dialog">
+            <div class="sf-cookie" role="dialog" aria-label="{{ trans('website.cookies') }}">
                 <i class="fa-solid fa-cookie-bite fs-4"></i>
                 <span class="flex-grow-1">{{ trans('website.cookies') }}</span>
                 <button type="button" class="sf-btn sf-btn--dark sf-btn--sm" data-cookie-accept>{{ trans('website.got_it') }}</button>
             </div>
         @endif
 
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="{{ v(asset('website/vendor/jquery/jquery-3.7.1.min.js')) }}"></script>
+        <script src="{{ v(asset('website/vendor/bootstrap/bootstrap.bundle.min.js')) }}"></script>
         <script src="{{ v(asset('website/js/store.js')) }}"></script>
 
         @stack('scripts')

@@ -9,7 +9,7 @@
     --sf-brand-soft: #fff8cc;
     --sf-ink: #141414;
     --sf-ink-2: #3d3d3d;
-    --sf-muted: #737373;
+    --sf-muted: #666666;
     --sf-line: #ececec;
     --sf-surface: #f7f7f5;
     --sf-bg: #ffffff;
@@ -1081,3 +1081,4 @@ html, body.sf { overflow-x: clip; max-width: 100%; }
     .sf-footer__pay img { height: 34px; }
     .sf-footer__copy { font-size: 12px; color: rgba(255, 255, 255, .6); }
 }
+.sf-footer__copy a { text-decoration: underline; text-underline-offset: 3px; }
