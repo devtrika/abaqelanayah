@@ -870,6 +870,14 @@
 
     $(Checkout.init);
 
+    $(document).on('click', '[data-toggle-password]', function () {
+        var $input = $(this).siblings('input');
+        var show = $input.attr('type') === 'password';
+
+        $input.attr('type', show ? 'text' : 'password');
+        $(this).find('i').toggleClass('fa-eye', !show).toggleClass('fa-eye-slash', show);
+    });
+
     /* ------------------------------------------------------------ rails & hero */
 
     function updateRail($rail) {

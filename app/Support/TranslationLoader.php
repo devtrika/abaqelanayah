@@ -15,7 +15,7 @@ class TranslationLoader extends FileLoader
      */
     public function paths()
     {
-        return array_merge([$this->path], $this->hints);
+        return array_merge((array) $this->paths, $this->hints);
     }
 
     /**

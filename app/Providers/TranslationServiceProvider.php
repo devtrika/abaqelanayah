@@ -49,6 +49,11 @@ class TranslationServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        // Laravel's own translation provider is deferred: if it loads after this one it
+        // re-binds the loader and the database overrides (admin > Translations) stop
+        // applying. Register it now so the bindings below win.
+        $this->app->register(\Illuminate\Translation\TranslationServiceProvider::class);
+
         // The translation loader must be registered first.
         $this->registerLoader();
         $this->registerTranslator();
