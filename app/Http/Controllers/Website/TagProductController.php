@@ -26,6 +26,6 @@ class TagProductController
 
         return view('website.products.index', [
             'tagName' => Tag::findBySlug($slug)->name,
-        ]);
+        ] + $this->productListing($model, $productFilter));
     }
 }

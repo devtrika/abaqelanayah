@@ -19,6 +19,15 @@ trait ProductSearch {
      * @return \Illuminate\Http\Response
      */
     public function searchProducts(Product $model, ProductFilter $productFilter) {
+        return response()->json($this->productListing($model, $productFilter));
+    }
+
+    /**
+     * Filtered, paginated products for the listing pages plus the filterable attributes.
+     *
+     * @return array
+     */
+    public function productListing(Product $model, ProductFilter $productFilter) {
         $productIds = [];
 
         if (request()->filled('query') && request('query')) {
@@ -31,14 +40,16 @@ trait ProductSearch {
         if (request()->filled('category')) {
             $productIds = (clone $query)->select('products.id')->resetOrders()->pluck('id');
         }
-        $products = $query->paginate(request('perPage', 30));
+
+        $perPage = min(max((int) request('perPage', 30), 12), 60);
+        $products = $query->paginate($perPage)->withQueryString();
 
         event(new ShowingProductList($products));
 
-        return response()->json([
-                    'products' => $products,
-                    'attributes' => $this->getAttributes($productIds),
-        ]);
+        return [
+            'products' => $products,
+            'attributes' => $this->getAttributes($productIds),
+        ];
     }
 
     public function searchBundles(Product $model, ProductFilter $productFilter) {

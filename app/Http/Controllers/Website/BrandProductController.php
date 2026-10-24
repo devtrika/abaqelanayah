@@ -32,6 +32,6 @@ class BrandProductController
         return view('website.products.index', [
             'brandName' => $brand->name,
             'brandBanner' => $brand->banner->path,
-        ]);
+        ] + $this->productListing($model, $productFilter));
     }
 }

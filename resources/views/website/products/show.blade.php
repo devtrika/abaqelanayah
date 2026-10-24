@@ -1,275 +1,248 @@
 @extends('website.layout')
 
+@section('modern', true)
 @section('title', $product->name)
 
 @push('meta')
-<meta name="title" content="{{ $product->meta->meta_title ?: $product->name }}">
-<meta name="description" content="{{ $product->meta->meta_description ?: $product->short_description }}">
-<meta name="twitter:card" content="summary">
-<meta property="og:type" content="product">
-<meta property="og:url" content="{{ url()->current() }}">
-<meta property="og:title" content="{{ $product->meta->meta_title ?: $product->name }}">
-<meta property="og:description" content="{{ $product->meta->meta_description ?: $product->short_description }}">
-<meta property="og:image" content="{{ $product->base_image->path }}">
-<meta property="og:locale" content="{{ locale() }}">
-
-@foreach (supported_locale_keys() as $code)
-<meta property="og:locale:alternate" content="{{ $code }}">
-@endforeach
-
-<meta property="product:price:amount" content="{{ $product->selling_price->convertToCurrentCurrency()->amount() }}">
-<meta property="product:price:currency" content="{{ currency() }}">
+    <meta name="title" content="{{ $product->meta->meta_title ?: $product->name }}">
+    <meta name="description" content="{{ $product->meta->meta_description ?: strip_tags($product->short_description) }}">
+    <meta name="twitter:card" content="summary">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="{{ $product->meta->meta_title ?: $product->name }}">
+    <meta property="og:description" content="{{ $product->meta->meta_description ?: strip_tags($product->short_description) }}">
+    <meta property="og:image" content="{{ $product->base_image->path }}">
+    <meta property="og:locale" content="{{ locale() }}">
+    @foreach (supported_locale_keys() as $code)
+        <meta property="og:locale:alternate" content="{{ $code }}">
+    @endforeach
+    <meta property="product:price:amount" content="{{ $product->selling_price->convertToCurrentCurrency()->amount() }}">
+    <meta property="product:price:currency" content="{{ currency() }}">
 @endpush
 
 @push('globals')
-<script>
-    FleetCart.langs['storefront::product.reviews'] = 'Reviews';
-    FleetCart.langs['storefront::product.related_products'] = '{{ trans("storefront::product.related_products") }}';
-</script>
-
-{!! $productSchemaMarkup->toScript() !!}
+    {!! $productSchemaMarkup->toScript() !!}
 @endpush
 
-{{--
-    @section('breadcrumb')
-    @if (! $categoryBreadcrumb)
-        <li><a href="{{ route('products.index') }}">{{ trans('storefront::products.shop') }}</a></li>
-@endif
-
-{!! $categoryBreadcrumb !!}
-
-<li class="active">{{ $product->name }}</li>
-@endsection
---}}
-
+@php
+    $images = collect([$product->base_image])->merge($product->additional_images)->filter(function ($image) { return $image->path; })->values();
+    $price = $product->price->convertToCurrentCurrency();
+    $selling = $product->selling_price->convertToCurrentCurrency();
+    $onSale = $product->hasSpecialPrice() && $selling->amount() < $price->amount();
+    $discount = $onSale && $price->amount() > 0 ? round(100 - $selling->amount() / $price->amount() * 100) : 0;
+    $outOfStock = $product->isOutOfStock();
+    $rating = $review ? round((float) $review->avg_rating, 1) : 0;
+    $reviewCount = $review ? (int) $review->count : 0;
+    $category = $product->categories->first();
+    $reviews = setting('reviews_enabled') ? $product->reviews()->latest()->take(10)->get() : collect();
+    $shareUrl = urlencode(url()->current());
+@endphp
 
 @section('content')
-<product-show
-                            :product="{{ $product }}"
-                            :review-count="{{ $review->count ?? 0 }}"
-                            :avg-rating="{{ $review->avg_rating ?? 0 }}"
-                            inline-template
-                            >
-                            <section class="product-details-wrap mt-0">
-                                {{-- <div class="product-details-top m-0  {{ $product->is_bundle == '1' ?'black-theme':'' }}"> --}}
-                                <div class="product-details-top m-0">
-                                    <div class="container">
-                                        <div class="product-details-top-inner align-items-center col-xl-17 mx-auto px-0 product-details-top-inner align-items-center col-xl-17 mx-auto px-0 flex-md-row-reverse">
-                                            <div class="product-details-info mt-0 d-sm-none">
-                                                <h1 class="product-name">{{ $product->name }}</h1>
-                                            </div>
-                                            @include('website.products.show.images')
+    <div class="sf-container">
+        <nav class="sf-breadcrumb" aria-label="breadcrumb">
+            <ul>
+                <li><a href="{{ route('home') }}">{{ trans('website.home') }}</a></li>
+                @if ($category)
+                    <li><a href="{{ $category->url() }}">{{ $category->name }}</a></li>
+                @endif
+                <li>{{ $product->name }}</li>
+            </ul>
+        </nav>
 
-                                            <div class="product-details-info">
-                                                <div class="details-info-top pb-0">
-                                                    <h1 class="product-name d-none d-sm-block">{{ $product->name }}</h1>
-                                                    @if($product->short_description)
-                                                    <div class="brief-description">
-                                                        {!! $product->short_description !!}
-                                                    </div>
-                                                    @endif
-                                                    @if (setting('reviews_enabled'))
-                                                    <!-- <product-rating :rating-percent="ratingPercent" :review-count="totalReviews"></product-rating> -->
-                                                    @endif
+        <div class="sf-pdp">
+            {{-- Gallery --}}
+            <div class="sf-pdp__gallery">
+                <div class="sf-pdp__main">
+                    <img
+                        src="{{ $images->first()->path ?? theme_asset('public/images/image-placeholder.png') }}"
+                        alt="{{ $product->name }}"
+                        width="700"
+                        height="700"
+                        fetchpriority="high"
+                        data-main-image
+                    >
+                    @if ($onSale)
+                        <span class="sf-tag sf-tag--sale sf-pdp__badge">-{{ $discount }}%</span>
+                    @endif
+                </div>
+                @if ($images->count() > 1)
+                    <div class="sf-pdp__thumbs">
+                        @foreach ($images as $image)
+                            <button type="button" class="sf-pdp__thumb {{ $loop->first ? 'is-active' : '' }}" data-thumb="{{ $image->path }}" aria-label="{{ $loop->iteration }}">
+                                <img src="{{ $image->path }}" alt="" loading="lazy" width="80" height="80">
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
 
-                                                    @if ($product->isInStock())
-                                                    @if ($product->manage_stock)
-                                                    <div class="availability in-stock">
-                                                        {{ trans('storefront::product.left_in_stock', ['count' => $product->qty]) }}
-                                                    </div>
-                                                    @else
-                                                    <div class="availability in-stock">
-                                                        {{ trans('storefront::product.in_stock') }}
-                                                    </div>
-                                                    @endif
-                                                    @else
-                                                    <div class="availability out-of-stock">
-                                                        {{ trans('storefront::product.out_of_stock') }}
-                                                    </div>
-                                                    @endif
-                                                </div>
+            {{-- Details --}}
+            <div class="sf-pdp__info">
+                @if ($product->brand && $product->brand->name)
+                    <a href="{{ $product->brand->url() }}" class="sf-pdp__brand">{{ $product->brand->name }}</a>
+                @endif
 
-                                                <div class="details-info-middle border-0 pt-0">
-                                                    @if($productColors)
-                                                    <div class="color-options">
-                                                        @foreach($productColors as $productColor)
-                                                        <?php $pr = App\Models\Product::where('id', $productColor['other'])->first();
-                                                        ?>
-                                                        <label class="option mr-2">
-                                                            {{--                                            <input type="radio" name="product_color" class="d-none"--}}
-                                                            {{--                                                   value="lightseagreen"--}}
-                                                            {{--                                                   checked>--}}
+                <h1 class="sf-pdp__title">{{ $product->name }}</h1>
 
-                                                            <a href="/products/{{$pr->slug}}">
-                                                                <span style="background-color: {{$productColor->color}}"></span>
-                                                            </a>
-                                                        </label>
-                                                        @endforeach
-                                                    </div>
-                                                    @endif
+                @if (setting('reviews_enabled'))
+                    <a href="#sf-tab-reviews" class="sf-pdp__rating" data-open-tab="reviews">
+                        @include('website.partials.stars', ['value' => $rating])
+                        <span>{{ trans('website.reviews_count', ['count' => $reviewCount]) }}</span>
+                    </a>
+                @endif
 
-                                                    <div class="product-price" v-html="price">
-                                                        {!! $product->formatted_price !!}
-                                                    </div>
+                <div class="sf-pdp__price">
+                    <div class="sf-pdp__price-now" data-product-price>
+                        {{ $onSale ? $selling->format() : $price->format() }}
+                        @if ($onSale)
+                            <span class="sf-pdp__price-old">{{ $price->format() }}</span>
+                        @endif
+                    </div>
+                    @if ($onSale)
+                        <span class="sf-pdp__save">{{ trans('website.save_amount', ['amount' => $price->subtract($selling)->format()]) }}</span>
+                    @endif
+                    <small class="sf-pdp__tax">{{ trans('website.tax_included') }}</small>
+                </div>
 
-                                                    {{--                                <div class="product-price d-flex flex-wrap mb-2">--}}
-                                                    {{--                                    <span class="new-price">200KWD</span>--}}
-                                                    {{--                                    <span class="old-price mx-2">| <del>300KWD</del> |</span>--}}
-                                                    {{--                                    <span class="discounلt-value">20% Discount</span>--}}
-                                                    {{--                                </div>--}}
+                @if ($product->short_description)
+                    <div class="sf-pdp__short">{!! $product->short_description !!}</div>
+                @endif
 
-                                                    <form
-                                                        @submit.prevent="addToCart"
-                                                        @input="errors.clear($event.target.name)"
-                                                        @change="updatePrice"
-                                                        @nice-select-updated="updatePrice"
-                                                        id="product-form"
-                                                        >
-                                                        <div class="product-variants">
-                                                            @foreach ($product->options as $option)
-                                                            @includeIf("website.products.show.custom_options.{$option->type}")
-                                                            @endforeach
-                                                        </div> 
+                @if ($productColors && $productColors->isNotEmpty())
+                    <div class="sf-pdp__colors">
+                        @foreach ($productColors as $productColor)
+                            @php($colorProduct = \App\Models\Product::select('id', 'slug')->find($productColor['other']))
+                            @if ($colorProduct)
+                                <a href="{{ route('products.show', $colorProduct->slug) }}" class="sf-swatch {{ $colorProduct->id === $product->id ? 'is-active' : '' }}" style="--swatch: {{ $productColor->color }}" aria-label="{{ $productColor->color }}"></a>
+                            @endif
+                        @endforeach
+                    </div>
+                @endif
 
-                                                        <div class="details-info-middle-actions flex-row flex-wrap">
-                                                            <div class="number-picker">
-                                                                <label for="qty">{{ trans('storefront::product.quantity') }}</label>
+                <form class="sf-pdp__form" data-product-form data-product-id="{{ $product->id }}" data-has-options="{{ $product->options->isNotEmpty() ? 1 : 0 }}" novalidate>
+                    @foreach ($product->options as $option)
+                        @include('website.products.show.option', ['option' => $option])
+                    @endforeach
 
-                                                                <div class="input-group-quantity">
-                                                                    <input
-                                                                        type="text"
-                                                                        :value="cartItemForm.qty"
-                                                                        min="1"
-                                                                        max="{{ $product->manage_stock ? $product->qty : '' }}"
-                                                                        id="qty"
-                                                                        class="form-control input-number input-quantity"
-                                                                        @input="updateQuantity($event.target.value)"
-                                                                        @keydown.up="updateQuantity(cartItemForm.qty + 1)"
-                                                                        @keydown.down="updateQuantity(cartItemForm.qty - 1)"
-                                                                        >
-
-                                                                    <span class="btn-wrapper">
-                                                                        <button type="button" class="btn btn-number btn-plus" data-type="plus"> + </button>
-                                                                        <button type="button" class="btn btn-number btn-minus" data-type="minus" disabled> - </button>
-                                                                    </span>
-                                                                </div>
-                                                            </div> 
-
-                                                            <button
-                                                                type="submit"
-                                                                class="btn btn-primary rounded-pill btn-add-to-cart m-0 mr-3"
-                                                                :class="{'btn-loading': addingToCart }"
-                                                                {{ $product->isOutOfStock() ? 'disabled' : '' }}
-                                                                >
-                                                                <!-- <i class="las la-cart-arrow-down"></i>
-                                                                    {{ trans('storefront::product.add_to_cart') }} -->
-                                                                {{ trans('storefront::product_card.buy') }}
-                                                            </button>
-
-                                                            <button
-                                                                class="btn btn-wishlist px-2 mr-3"
-                                                                :class="{ 'added': inWishlist }"
-                                                                @click="syncWishlist"
-                                                                type="button"
-                                                                >
-                                                                <i class="la-heart" :class="inWishlist ? 'las' : 'lar'"></i>
-                                                                <!-- {{ trans('storefront::product.wishlist') }} -->
-                                                            </button>
-                                                           
-
-                                                        </div>
-
-                                                    </form>
-                                                </div>
-
-                                                <div class="details-info-bottom">
-                                                    <ul class="list-inline additional-info">
-                                                        @unless (is_null($product->sku))
-                                                        <li class="sku">
-                                                            <label >{{ trans('storefront::product.sku') }}</label> <span style="color:#716518"> {{ $product->sku }}</span>
-                                                        </li>@endunless @unless (is_null($product->serialnumber)) <li class="sku">
-                                                            <label >{{ trans('admin::dashboard.serialnumber') }}</label> <span style="color:#716518"> {{ $product->serialnumber }}</span>
-                                                        </li>
-                                                        @endunless
-
-                                                        @if ($product->categories->isNotEmpty())
-                                                        <li >
-                                                            <label>{{ trans('storefront::product.categories') }}</label>
-
-                                                            @foreach ($product->categories as $category)
-                                                            <a style="color:#007bff" href="{{ $category->url() }}">{{ $category->name }}</a>{{ $loop->last ? '' : ',' }}
-                                                            @endforeach
-                                                        </li>
-                                                        @endif
-
-                                                        @if ($product->tags->isNotEmpty())
-                                                        <li>
-                                                            <label >{{ trans('storefront::product.tags') }}</label>
-
-                                                            @foreach ($product->tags as $tag)
-                                                            <a style="color:#007bff" href="{{ $tag->url() }}">{{ $tag->name }}</a>{{ $loop->last ? '' : ',' }}
-                                                            @endforeach
-                                                        </li>
-                                                        @endif
-                                                    </ul>
-
-                                                    @include('website.products.show.social_share')
-                                                </div> 
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- @include('website.products.show.right_sidebar') --}}
-                                </div>
-                                <div class="container">
-                <div class="product-details-bottom flex-column-reverse flex-lg-row">
-                @include('website.products.show.left_sidebar')
-
-                    <div class="product-details-bottom-inner w-100">
-                    <div class="product-details-tab clearfix">
-                            <ul class="nav nav-tabs tabs">
-                                <li class="nav-item">
-                                    <a href="#description" data-toggle="tab" class="nav-link" :class="{ active: activeTab === 'description' }">
-                                {{ trans('storefront::product.description') }}
-                            </a>
-                        </li>
-
-@if ($product->hasAnyAttribute())
-                        <li class="nav-item">
-                            <a href="#specification" data-toggle="tab" class="nav-link" :class="{ active: activeTab === 'specification' }">
-{{ trans('storefront::product.specification') }}
-                                </a>
-                            </li>
-@endif
-
-           @if (setting('reviews_enabled'))
-                        <li class="nav-item">
-                            <a href="#reviews" data-toggle="tab" class="nav-link" :class="{ active: activeTab === 'reviews' }" v-cloak>
-                                @{{ $trans('storefront::product.reviews', { count: totalReviews }) }}
-                            </a>
-                        </li>
-@endif
-                            </ul>
-
-           <div class="tab-content">
-                                @include('website.products.show.tab_description')
-                    @include('website.products.show.tab_specification')
-                    @include('website.products.show.tab_reviews')
-                            </div>
+                    <div class="sf-pdp__buy">
+                        <div class="sf-qty sf-qty--lg" data-product-qty>
+                            <button type="button" data-qty-step="-1" aria-label="-"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" name="qty" value="1" min="1" @if ($product->manage_stock) max="{{ $product->qty }}" @endif aria-label="{{ trans('website.quantity') }}">
+                            <button type="button" data-qty-step="1" aria-label="+"><i class="fa-solid fa-plus"></i></button>
                         </div>
-                                            <related-products :products="{{ $relatedProducts }}"></related-products>
-                                </div>
-                                </div>
-                                </div> 
 
-                                <!-- end bundles-offer-section -->
+                        @if ($outOfStock)
+                            <button type="button" class="sf-btn sf-btn--ghost flex-grow-1" disabled>{{ trans('website.out_of_stock') }}</button>
+                        @else
+                            <button type="submit" class="sf-btn sf-btn--primary flex-grow-1" data-add-button>
+                                <i class="fa-solid fa-bag-shopping"></i> {{ trans('website.add_to_cart') }}
+                            </button>
+                        @endif
 
+                        <button type="button" class="sf-icon-btn sf-pdp__wish" data-wishlist="{{ $product->id }}" aria-label="{{ trans('website.wishlist') }}">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
 
+                    @unless ($outOfStock)
+                        <button type="button" class="sf-btn sf-btn--dark sf-btn--block" data-buy-now>{{ trans('website.buy_now') }}</button>
+                    @endunless
+                </form>
 
+                <ul class="sf-pdp__meta">
+                    <li>
+                        <span>{{ trans('website.quantity') }}</span>
+                        @if ($outOfStock)
+                            <strong class="text-danger">{{ trans('website.out_of_stock') }}</strong>
+                        @else
+                            <strong class="text-success"><i class="fa-solid fa-circle-check"></i> {{ trans('website.in_stock') }}</strong>
+                        @endif
+                    </li>
+                    @if ($product->sku)
+                        <li><span>{{ trans('website.sku') }}</span><strong>{{ $product->sku }}</strong></li>
+                    @endif
+                    @if ($product->serialnumber)
+                        <li><span>{{ trans('admin::dashboard.serialnumber') }}</span><strong>{{ $product->serialnumber }}</strong></li>
+                    @endif
+                    @if ($category)
+                        <li><span>{{ trans('website.category') }}</span><a href="{{ $category->url() }}">{{ $category->name }}</a></li>
+                    @endif
+                </ul>
 
-                            </section>
-                        </product-show>
-                        @endsection
+                <div class="sf-pdp__trust">
+                    <div><i class="fa-solid fa-shield-halved"></i> {{ trans('website.secure_checkout') }}</div>
+                    <div><i class="fa-solid fa-truck-fast"></i> {{ trans('website.fast_delivery') }}</div>
+                    <div><i class="fa-solid fa-certificate"></i> {{ trans('website.original_guarantee') }}</div>
+                </div>
 
-                        @push('scripts')
-                        <script src="{{ v(theme_asset('public/js/flatpickr.js')) }}"></script>
-                        @endpush
+                <div class="sf-pdp__share">
+                    <span>{{ trans('website.share') }}</span>
+                    <a href="https://wa.me/?text={{ $shareUrl }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <button type="button" data-copy-link="{{ url()->current() }}" aria-label="copy"><i class="fa-solid fa-link"></i></button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Tabs --}}
+        <section class="sf-pdp__tabs" data-sf-tabs>
+            <div class="sf-tabs" role="tablist">
+                <button type="button" class="sf-tab is-active" role="tab" data-sf-tab="description">{{ trans('website.description') }}</button>
+                @if ($product->hasAnyAttribute())
+                    <button type="button" class="sf-tab" role="tab" data-sf-tab="specifications">{{ trans('website.specifications') }}</button>
+                @endif
+                @if (setting('reviews_enabled'))
+                    <button type="button" class="sf-tab" role="tab" data-sf-tab="reviews" id="sf-tab-reviews">{{ trans('website.reviews') }} ({{ $reviewCount }})</button>
+                @endif
+            </div>
+
+            <div data-sf-pane="description" class="sf-prose">{!! $product->description !!}</div>
+
+            @if ($product->hasAnyAttribute())
+                <div data-sf-pane="specifications" hidden>
+                    @foreach ($product->attributeSets as $attributeSet => $attributes)
+                        <h3 class="sf-spec__group">{{ $attributeSet }}</h3>
+                        <table class="sf-spec">
+                            @foreach ($attributes as $attribute)
+                                <tr><th>{{ $attribute->name }}</th><td>{{ $attribute->values->implode('value', '، ') }}</td></tr>
+                            @endforeach
+                        </table>
+                    @endforeach
+                </div>
+            @endif
+
+            @if (setting('reviews_enabled'))
+                <div data-sf-pane="reviews" hidden>
+                    @include('website.products.show.reviews')
+                </div>
+            @endif
+        </section>
+
+        @if ($relatedProducts->isNotEmpty())
+            <section class="sf-section">
+                <div class="sf-section__head"><h2 class="sf-section__title">{{ trans('website.related_products') }}</h2></div>
+                @include('website.partials.product-rail', ['products' => $relatedProducts])
+            </section>
+        @endif
+
+        @if ($upSellProducts->isNotEmpty())
+            <section class="sf-section">
+                <div class="sf-section__head"><h2 class="sf-section__title">{{ trans('website.you_may_like') }}</h2></div>
+                @include('website.partials.product-rail', ['products' => $upSellProducts])
+            </section>
+        @endif
+    </div>
+
+    {{-- Sticky add to cart on mobile --}}
+    @unless ($outOfStock)
+        <div class="sf-pdp__sticky">
+            <div>
+                <div class="sf-pdp__sticky-name">{{ $product->name }}</div>
+                <strong data-product-price-short>{{ $onSale ? $selling->format() : $price->format() }}</strong>
+            </div>
+            <button type="button" class="sf-btn sf-btn--primary" data-sticky-add><i class="fa-solid fa-bag-shopping"></i> {{ trans('website.add_to_cart') }}</button>
+        </div>
+    @endunless
+@endsection

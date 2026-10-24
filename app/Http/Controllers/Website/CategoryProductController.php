@@ -32,6 +32,6 @@ class CategoryProductController
         return view('website.products.index', [
             'categoryName' => $category->name,
             'categoryBanner' => $category->banner->path,
-        ]);
+        ] + $this->productListing($model, $productFilter));
     }
 }

@@ -416,6 +416,23 @@
             .find('.sf-rail').each(function () { updateRail($(this)); });
     });
 
+    /* ------------------------------------------------------------ listing filters */
+
+    $(document)
+        .on('change', '[data-sort-select]', function () {
+            var $form = $('[data-filter-form]');
+
+            $form.find('input[name="sort"]').val($(this).val());
+            $form.trigger('submit');
+        })
+        .on('change', '[data-auto-submit]', function () {
+            $(this).closest('form').trigger('submit');
+        })
+        .on('submit', '[data-filter-form]', function () {
+            // drop empty fields so the URL stays clean
+            $(this).find('input').filter(function () { return this.value === '' && this.type !== 'checkbox'; }).prop('disabled', true);
+        });
+
     /* ------------------------------------------------------------ rails & hero */
 
     function updateRail($rail) {
