@@ -2,6 +2,8 @@
 
 namespace App\Http\ViewComposers;
 
+use App\Http\Controllers\Website\ProductGridController;
+use App\Http\Controllers\Website\TabProductController;
 use App\Storefront\Banner;
 use App\Storefront\Feature;
 use App\Models\Brand;
@@ -34,6 +36,16 @@ class HomePageComposer
             'threeColumnBanners' => $this->threeColumnBanners(),
             'tabProductsTwo' => $this->tabProductsTwo(),
             'oneColumnBanner' => $this->oneColumnBanner(),
+            'categoryTree' => Category::tree()->where('is_active', true)->values(),
+            'tabsOne' => $this->productSection('storefront_product_tabs_1_section', function ($n) {
+                return app(TabProductController::class)->index(1, $n);
+            }),
+            'gridTabs' => $this->productSection('storefront_product_grid_section', function ($n) {
+                return app(ProductGridController::class)->index($n);
+            }),
+            'tabsTwo' => $this->productSection('storefront_product_tabs_2_section', function ($n) {
+                return app(TabProductController::class)->index(2, $n);
+            }),
         ]);
     }
 
@@ -178,5 +190,41 @@ class HomePageComposer
         if (setting('storefront_one_column_banner_enabled')) {
             return Banner::getOneColumnBanner();
         }
+    }
+
+    /**
+     * Tabs of a home product section with their products, skipping empty tabs.
+     *
+     * @param string $prefix
+     * @param \Closure $products
+     * @return \Illuminate\Support\Collection
+     */
+    private function productSection($prefix, $products)
+    {
+        if (! setting("{$prefix}_enabled")) {
+            return collect();
+        }
+
+        return Collection::times(4, function ($number) use ($prefix, $products) {
+            $type = setting("{$prefix}_tab_{$number}_product_type");
+
+            if (is_null($type)) {
+                return null;
+            }
+
+            $title = setting("{$prefix}_tab_{$number}_title");
+
+            if (! $title && $type === 'category_products') {
+                $title = optional(Category::find(setting("{$prefix}_tab_{$number}_category_id")))->name;
+            }
+
+            return [
+                'key' => "{$prefix}_{$number}",
+                'title' => $title ?: trans('website.products'),
+                'products' => collect($products($number))->take(12),
+            ];
+        })->filter(function ($tab) {
+            return $tab && $tab['products']->isNotEmpty();
+        })->values();
     }
 }

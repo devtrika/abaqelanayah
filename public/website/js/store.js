@@ -1,0 +1,517 @@
+/**
+ * Storefront interactions (jQuery).
+ *
+ * Config comes from window.SF, rendered by resources/views/website/layout.blade.php.
+ * Cart / wishlist / search use the existing endpoints, so the server side is unchanged.
+ */
+(function ($) {
+    'use strict';
+
+    var SF = window.SF || {};
+    var rtl = document.documentElement.dir === 'rtl';
+
+    function url(name, params) {
+        var u = (SF.urls && SF.urls[name]) || '';
+
+        $.each(params || {}, function (key, value) {
+            u = u.replace('__' + key + '__', encodeURIComponent(value));
+        });
+
+        return u;
+    }
+
+    function t(key) {
+        return (SF.i18n && SF.i18n[key]) || key;
+    }
+
+    function escapeHtml(value) {
+        return $('<div>').text(value == null ? '' : String(value)).html();
+    }
+
+    function api(method, target, data) {
+        return $.ajax({
+            url: target,
+            method: method,
+            data: data ? JSON.stringify(data) : undefined,
+            contentType: data ? 'application/json' : undefined,
+            dataType: 'json',
+            headers: { 'X-CSRF-TOKEN': SF.csrf, 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+        });
+    }
+
+    function errorMessage(xhr) {
+        var json = xhr && xhr.responseJSON;
+
+        if (json && json.message) {
+            return json.message;
+        }
+
+        if (json && json.errors) {
+            return Object.values(json.errors)[0][0];
+        }
+
+        return t('error');
+    }
+
+    /* ------------------------------------------------------------ toasts */
+
+    var Toast = {
+        show: function (message, type) {
+            var $box = $('.sf-toasts');
+            var icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+            var $toast = $('<div class="sf-toast" role="status"></div>')
+                .addClass(type ? 'sf-toast--' + type : '')
+                .html('<i class="fa-solid ' + icon + '"></i><span></span>');
+
+            $toast.find('span').text(message);
+            $box.append($toast);
+
+            setTimeout(function () {
+                $toast.fadeOut(200, function () { $toast.remove(); });
+            }, 3200);
+        },
+    };
+
+    window.sfToast = Toast;
+
+    /* ------------------------------------------------------------ drawers */
+
+    var Drawer = {
+        open: function (name) {
+            Drawer.closeAll();
+            $('#sf-drawer-' + name).addClass('is-open').attr('aria-hidden', 'false');
+            $('.sf-overlay').addClass('is-open');
+            $('body').addClass('sf-lock');
+
+            if (name === 'cart') {
+                Cart.render();
+            }
+        },
+
+        closeAll: function () {
+            $('.sf-drawer').removeClass('is-open').attr('aria-hidden', 'true');
+            $('.sf-overlay').removeClass('is-open');
+            $('body').removeClass('sf-lock');
+        },
+    };
+
+    window.sfDrawer = Drawer;
+
+    $(document)
+        .on('click', '[data-sf-open]', function (e) {
+            e.preventDefault();
+            Drawer.open($(this).data('sf-open'));
+        })
+        .on('click', '[data-sf-close], .sf-overlay', function (e) {
+            e.preventDefault();
+            Drawer.closeAll();
+        })
+        .on('keydown', function (e) {
+            if (e.key === 'Escape') {
+                Drawer.closeAll();
+                $('.sf-search__panel').prop('hidden', true);
+            }
+        });
+
+    /* ------------------------------------------------------------ cart */
+
+    var Cart = {
+        data: SF.cart || { items: {}, quantity: 0 },
+
+        items: function () {
+            return $.map(Cart.data.items || {}, function (item) { return item; });
+        },
+
+        set: function (cart) {
+            if (cart && cart.items !== undefined) {
+                Cart.data = cart;
+                Cart.updateCount();
+                Cart.render();
+                $(document).trigger('sf:cart-updated', [cart]);
+            }
+        },
+
+        updateCount: function () {
+            var count = Cart.data.quantity || 0;
+
+            $('[data-cart-count]').text(count).toggle(count > 0);
+            $('[data-cart-count-inline]').text(count);
+        },
+
+        add: function (productId, qty, options, $button) {
+            $button && $button.addClass('is-loading');
+
+            return api('POST', url('cartAdd'), { product_id: productId, qty: qty || 1, options: options || {} })
+                .done(function (cart) {
+                    Cart.set(cart);
+                    Drawer.open('cart');
+                })
+                .fail(function (xhr) {
+                    Toast.show(errorMessage(xhr), 'error');
+                })
+                .always(function () {
+                    $button && $button.removeClass('is-loading');
+                });
+        },
+
+        update: function (id, qty) {
+            var request = qty < 1
+                ? api('DELETE', url('cartRemove', { id: id }))
+                : api('PUT', url('cartUpdate', { id: id }), { qty: qty });
+
+            $('[data-cart-item="' + id + '"]').addClass('is-busy');
+
+            return request
+                .done(Cart.set)
+                .fail(function (xhr) { Toast.show(errorMessage(xhr), 'error'); })
+                .always(function () { $('[data-cart-item="' + id + '"]').removeClass('is-busy'); });
+        },
+
+        money: function (value) {
+            if (!value) {
+                return '';
+            }
+
+            return (value.inCurrentCurrency && value.inCurrentCurrency.formatted) || value.formatted || '';
+        },
+
+        render: function () {
+            var $list = $('#sf-cart-items');
+            var items = Cart.items();
+
+            if (!$list.length) {
+                return;
+            }
+
+            $('#sf-drawer-cart').toggleClass('is-empty', items.length === 0);
+            $('#sf-cart-subtotal').text(Cart.money(Cart.data.subTotal));
+
+            $list.html($.map(items, function (item) {
+                var product = item.product || {};
+                var image = (product.base_image && product.base_image.path) || SF.placeholder;
+                var options = $.map(item.options || {}, function (option) {
+                    var values = $.map(option.values || [], function (v) { return v.label; }).join('، ');
+
+                    return escapeHtml(option.name) + ': ' + escapeHtml(values);
+                }).join(' · ');
+
+                return '<div class="sf-cart-item" data-cart-item="' + escapeHtml(item.id) + '">' +
+                    '<a href="' + url('product', { slug: product.slug }) + '"><img class="sf-cart-item__img" src="' + escapeHtml(image) + '" alt="" loading="lazy"></a>' +
+                    '<div>' +
+                    '<a href="' + url('product', { slug: product.slug }) + '" class="sf-cart-item__name">' + escapeHtml(product.name) + '</a>' +
+                    (options ? '<div class="sf-cart-item__opts">' + options + '</div>' : '') +
+                    '<div class="sf-cart-item__row">' +
+                    '<div class="sf-qty">' +
+                    '<button type="button" data-cart-step="-1" aria-label="-"><i class="fa-solid fa-minus"></i></button>' +
+                    '<input type="number" min="1" value="' + escapeHtml(item.qty) + '" data-cart-qty aria-label="qty">' +
+                    '<button type="button" data-cart-step="1" aria-label="+"><i class="fa-solid fa-plus"></i></button>' +
+                    '</div>' +
+                    '<span class="sf-cart-item__price">' + escapeHtml(Cart.money(item.total)) + '</span>' +
+                    '</div>' +
+                    '<button type="button" class="sf-cart-item__remove" data-cart-remove><i class="fa-regular fa-trash-can"></i> ' + escapeHtml(t('remove')) + '</button>' +
+                    '</div>' +
+                    '</div>';
+            }).join(''));
+        },
+    };
+
+    window.sfCart = Cart;
+
+    $(document)
+        .on('click', '[data-add-to-cart]', function (e) {
+            e.preventDefault();
+
+            var $button = $(this);
+
+            Cart.add($button.data('add-to-cart'), $button.data('qty') || 1, null, $button);
+        })
+        .on('click', '[data-cart-step]', function () {
+            var $item = $(this).closest('[data-cart-item]');
+            var qty = parseInt($item.find('[data-cart-qty]').val(), 10) + parseInt($(this).data('cart-step'), 10);
+
+            Cart.update($item.data('cart-item'), qty);
+        })
+        .on('change', '[data-cart-qty]', function () {
+            var $item = $(this).closest('[data-cart-item]');
+
+            Cart.update($item.data('cart-item'), parseInt($(this).val(), 10) || 0);
+        })
+        .on('click', '[data-cart-remove]', function () {
+            Cart.update($(this).closest('[data-cart-item]').data('cart-item'), 0);
+        });
+
+    /* ------------------------------------------------------------ wishlist */
+
+    var Wishlist = {
+        ids: $.map(SF.wishlist || [], Number),
+
+        has: function (id) {
+            return Wishlist.ids.indexOf(Number(id)) !== -1;
+        },
+
+        sync: function () {
+            $('[data-wishlist]').each(function () {
+                var active = Wishlist.has($(this).data('wishlist'));
+
+                $(this).toggleClass('is-active', active).attr('aria-pressed', active)
+                    .find('i').toggleClass('fa-solid', active).toggleClass('fa-regular', !active);
+            });
+
+            $('[data-wishlist-count]').text(Wishlist.ids.length).toggle(Wishlist.ids.length > 0);
+        },
+
+        toggle: function (id) {
+            id = Number(id);
+
+            if (!SF.loggedIn) {
+                window.location.href = url('login');
+                return;
+            }
+
+            if (Wishlist.has(id)) {
+                Wishlist.ids = $.grep(Wishlist.ids, function (x) { return x !== id; });
+                api('DELETE', url('wishlistRemove', { id: id }));
+                Toast.show(t('removedFromWishlist'));
+            } else {
+                Wishlist.ids.push(id);
+                api('POST', url('wishlistAdd'), { productId: id });
+                Toast.show(t('addedToWishlist'), 'success');
+            }
+
+            Wishlist.sync();
+        },
+    };
+
+    $(document).on('click', '[data-wishlist]', function (e) {
+        e.preventDefault();
+        Wishlist.toggle($(this).data('wishlist'));
+    });
+
+    /* ------------------------------------------------------------ search */
+
+    function initSearch($root) {
+        var $input = $root.find('input[name="query"]');
+        var $panel = $root.find('.sf-search__panel');
+        var timer = null;
+        var active = -1;
+        var results = null;
+
+        function show() {
+            $panel.prop('hidden', false);
+        }
+
+        function renderIdle() {
+            $panel.find('[data-search-results]').prop('hidden', true);
+            $panel.find('[data-search-idle]').prop('hidden', false);
+        }
+
+        function render(data) {
+            results = data;
+            active = -1;
+
+            var $box = $panel.find('[data-search-results]').prop('hidden', false);
+            $panel.find('[data-search-idle]').prop('hidden', true);
+
+            if (!data.products.length && !data.categories.length) {
+                $box.html('<div class="sf-search__empty">' + escapeHtml(t('searchEmpty')) + '</div>');
+                return;
+            }
+
+            var html = '';
+
+            if (data.categories.length) {
+                html += '<div class="sf-search__label">' + escapeHtml(t('searchCategories')) + '</div><div class="sf-search__chips">' +
+                    $.map(data.categories, function (c) {
+                        return '<a class="sf-chip" href="' + escapeHtml(c.url) + '">' + escapeHtml(c.name) + '</a>';
+                    }).join('') + '</div>';
+            }
+
+            if (data.products.length) {
+                html += '<div class="sf-search__label">' + escapeHtml(t('searchProducts')) + '</div>' +
+                    $.map(data.products, function (p, i) {
+                        var image = (p.base_image && p.base_image.path) || SF.placeholder;
+
+                        // product names come back highlighted with <em> by the server; keep only that tag
+                        var name = escapeHtml(p.name).replace(/&lt;(\/?)em&gt;/g, '<$1mark>');
+
+                        return '<a class="sf-search__item" data-index="' + i + '" href="' + escapeHtml(p.url) + '">' +
+                            '<img src="' + escapeHtml(image) + '" alt="" loading="lazy">' +
+                            '<div><div class="sf-search__item-name">' + name + '</div>' +
+                            '<div class="sf-search__item-price">' + p.formatted_price + '</div></div></a>';
+                    }).join('');
+            }
+
+            if (data.remaining > 0) {
+                html += '<a class="sf-search__more" href="' + url('products') + '?query=' + encodeURIComponent($input.val()) + '">' +
+                    escapeHtml(t('searchAll').replace(':count', data.remaining + data.products.length)) + '</a>';
+            }
+
+            $box.html(html);
+        }
+
+        $input
+            .on('focus', function () {
+                show();
+
+                if ($input.val().trim().length < 2) {
+                    renderIdle();
+                }
+            })
+            .on('input', function () {
+                var query = $input.val().trim();
+
+                clearTimeout(timer);
+
+                if (query.length < 2) {
+                    renderIdle();
+                    return;
+                }
+
+                timer = setTimeout(function () {
+                    $root.addClass('is-loading');
+
+                    api('GET', url('suggestions') + '?query=' + encodeURIComponent(query))
+                        .done(function (data) { render(data); show(); })
+                        .always(function () { $root.removeClass('is-loading'); });
+                }, 250);
+            })
+            .on('keydown', function (e) {
+                var $items = $panel.find('.sf-search__item');
+
+                if (!$items.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) {
+                    return;
+                }
+
+                e.preventDefault();
+                active = (active + (e.key === 'ArrowDown' ? 1 : -1) + $items.length) % $items.length;
+                $items.removeClass('is-active').eq(active).addClass('is-active');
+            });
+
+        $root.find('form').on('submit', function (e) {
+            var $current = $panel.find('.sf-search__item.is-active');
+
+            if ($current.length) {
+                e.preventDefault();
+                window.location.href = $current.attr('href');
+            }
+        });
+
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest($root).length) {
+                $panel.prop('hidden', true);
+            }
+        });
+    }
+
+    /* ------------------------------------------------------------ tabs */
+
+    $(document).on('click', '[data-sf-tab]', function () {
+        var $tab = $(this);
+        var $group = $tab.closest('[data-sf-tabs]');
+
+        $group.find('[data-sf-tab]').removeClass('is-active').attr('aria-selected', 'false');
+        $tab.addClass('is-active').attr('aria-selected', 'true');
+        $group.find('[data-sf-pane]').prop('hidden', true)
+            .filter('[data-sf-pane="' + $tab.data('sf-tab') + '"]').prop('hidden', false)
+            .find('.sf-rail').each(function () { updateRail($(this)); });
+    });
+
+    /* ------------------------------------------------------------ rails & hero */
+
+    function updateRail($rail) {
+        var track = $rail.find('.sf-rail__track')[0];
+
+        if (!track) {
+            return;
+        }
+
+        var max = track.scrollWidth - track.clientWidth;
+        var pos = Math.abs(track.scrollLeft);
+
+        $rail.find('.sf-rail__nav--prev').prop('disabled', pos < 4);
+        $rail.find('.sf-rail__nav--next').prop('disabled', pos > max - 4);
+    }
+
+    $(document).on('click', '.sf-rail__nav', function () {
+        var $rail = $(this).closest('.sf-rail');
+        var track = $rail.find('.sf-rail__track')[0];
+        var dir = $(this).hasClass('sf-rail__nav--next') ? 1 : -1;
+
+        track.scrollBy({ left: dir * track.clientWidth * 0.85 * (rtl ? -1 : 1), behavior: 'smooth' });
+    });
+
+    function initHero($hero) {
+        var $track = $hero.find('.sf-hero__track');
+        var $dots = $hero.find('.sf-hero__dots button');
+        var count = $hero.find('.sf-hero__slide').length;
+        var index = 0;
+        var timer;
+
+        function go(i) {
+            index = (i + count) % count;
+            $track[0].scrollTo({ left: $track[0].clientWidth * index * (rtl ? -1 : 1), behavior: 'smooth' });
+        }
+
+        function start() {
+            clearInterval(timer);
+
+            if (count > 1) {
+                timer = setInterval(function () { go(index + 1); }, 5000);
+            }
+        }
+
+        $dots.on('click', function () { go($(this).index()); start(); });
+
+        $track.on('scroll', function () {
+            index = Math.round(Math.abs(this.scrollLeft) / this.clientWidth);
+            $dots.removeClass('is-active').eq(index).addClass('is-active');
+        });
+
+        $hero.on('mouseenter', function () { clearInterval(timer); }).on('mouseleave', start);
+        start();
+    }
+
+    /* ------------------------------------------------------------ init */
+
+    $(function () {
+        Cart.updateCount();
+        Wishlist.sync();
+
+        $('.sf-search').each(function () { initSearch($(this)); });
+        $('.sf-hero').each(function () { initHero($(this)); });
+
+        $('.sf-rail').each(function () {
+            var $rail = $(this);
+
+            updateRail($rail);
+            $rail.find('.sf-rail__track').on('scroll', function () { updateRail($rail); });
+        });
+
+        $(window).on('resize', function () {
+            $('.sf-rail').each(function () { updateRail($(this)); });
+        });
+
+        $(window).on('scroll', function () {
+            $('.sf-header').toggleClass('is-scrolled', window.scrollY > 8);
+        });
+
+        $('[data-cookie-accept]').on('click', function () {
+            $('.sf-cookie').fadeOut(150);
+            api('DELETE', url('cookieBar'));
+        });
+
+        $.each(SF.flash || [], function (i, message) {
+            Toast.show(message.text, message.type);
+        });
+
+        // Pages still rendered by the legacy Vue bundle open the cart through ".header-cart".
+        $(document).on('click', '.header-cart', function () { Drawer.open('cart'); });
+    });
+
+    // Legacy (Vue) pages add to cart through their own jQuery; mirror the result.
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+        if (/\/cart(\/|$|\?)/.test(settings.url || '') && xhr.responseJSON && xhr.responseJSON.items !== undefined) {
+            Cart.set(xhr.responseJSON);
+        }
+    });
+})(jQuery);

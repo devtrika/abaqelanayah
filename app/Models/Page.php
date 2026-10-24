@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Cache;
 use App\Admin\Ui\AdminTable;
 use App\Models\Model;
 use App\Models\Concerns\HasMetaData;
@@ -57,6 +58,14 @@ class Page extends Model
     protected static function booted()
     {
         static::addActiveGlobalScope();
+
+        static::saved(function () {
+            Cache::tags('pages')->flush();
+        });
+
+        static::deleted(function () {
+            Cache::tags('pages')->flush();
+        });
     }
 
     public static function urlForPage($id)

@@ -60,7 +60,31 @@ class LayoutComposer
             'copyrightText' => $this->getCopyrightText(),
             'acceptedPaymentMethodsImage' => $this->getAcceptedPaymentMethodsImage(),
             'schemaMarkup' => $this->getSchemaMarkup(),
+            'categoryTree' => $this->getCategoryTree(),
+            'navPages' => $this->getPages(true),
+            'footerPages' => $this->getPages(false),
         ]);
+    }
+
+    private function getCategoryTree()
+    {
+        return Category::tree()->where('is_active', true)->values();
+    }
+
+    private function getPages($inHeader)
+    {
+        return Cache::tags('pages')->rememberForever(md5('website.pages:' . locale() . ':' . (int) $inHeader), function () use ($inHeader) {
+            return Page::where('is_active', true)
+                ->where(function ($query) use ($inHeader) {
+                    $inHeader
+                        ? $query->where('is_up', '1')
+                        : $query->whereNull('is_up')->orWhere('is_up', '0');
+                })
+                ->get()
+                ->map(function (Page $page) {
+                    return ['name' => $page->name, 'url' => $page->url()];
+                });
+        });
     }
 
     private function getThemeColor()
