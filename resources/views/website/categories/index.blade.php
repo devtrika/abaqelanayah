@@ -1,37 +1,41 @@
 @extends('website.layout')
 
-@section('title', trans('storefront::categories.all_categories'))
+@section('modern', true)
+@section('title', trans('website.all_categories'))
 
 @section('content')
-    <section class="all-categories-wrap">
-        <div class="container">
-            <div class="all-categories">
-                @forelse ($categories as $category)
-                    <div class="single-category">
-                        <h4 class="section-title">
-                            <a href="{{ $category->url() }}" title="{{ $category->name }}">
-                                {{ $category->name }}
-                            </a>
-                        </h4>
+    <div class="sf-container pb-4">
+        @include('website.partials.page-head', ['title' => trans('website.all_categories')])
 
-                        @if ($category->items->isNotEmpty())
-                            <ul class="list-inline single-category-list">
-                                @foreach ($category->items as $subCategory)
-                                    <li>
-                                        <a href="{{ $subCategory->url() }}" title="{{ $subCategory->name }}">
-                                            {{ $subCategory->name }}
-                                        </a>
-
-                                        @include('website.categories.index.sub_category_items')
-                                    </li>
+        @php($active = $categories->where('is_active', true))
+        @if ($active->isNotEmpty())
+            <div class="sf-catcards">
+                @foreach ($active as $category)
+                    <div class="sf-catcard">
+                        <a href="{{ $category->url() }}" class="sf-catcard__head">
+                            <span class="sf-cat__img">
+                                @if ($category->logo->path)
+                                    <img src="{{ $category->logo->path }}" alt="" loading="lazy">
+                                @endif
+                            </span>
+                            <span>
+                                <strong>{{ $category->name }}</strong>
+                                <small>{{ trans('website.products_in', ['name' => $category->name]) }} <i class="fa-solid fa-arrow-{{ is_rtl() ? 'left' : 'right' }}"></i></small>
+                            </span>
+                        </a>
+                        @php($children = $category->items->where('is_active', true))
+                        @if ($children->isNotEmpty())
+                            <div class="sf-catcard__subs">
+                                @foreach ($children as $child)
+                                    <a href="{{ $child->url() }}" class="sf-chip">{{ $child->name }}</a>
                                 @endforeach
-                            </ul>
+                            </div>
                         @endif
                     </div>
-                @empty
-                    @include('website.categories.index.empty_category')
-                @endforelse
+                @endforeach
             </div>
-        </div>
-    </section>
+        @else
+            <div class="sf-empty"><i class="fa-solid fa-grip"></i><h2>{{ trans('website.no_categories') }}</h2></div>
+        @endif
+    </div>
 @endsection

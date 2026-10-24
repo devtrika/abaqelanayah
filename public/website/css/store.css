@@ -975,3 +975,53 @@ html, body.sf { overflow-x: clip; max-width: 100%; }
     .sf-grid--account { grid-template-columns: repeat(2, 1fr); }
     .sf-card-box { padding: 16px; }
 }
+
+/* ---------- Simple pages ---------- */
+.sf-page-title { margin: 0 0 18px; font-size: 22px; font-weight: 800; }
+.sf-page-body { max-width: 900px; }
+.sf-brands { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.sf-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px; border: 1px solid var(--sf-line); border-radius: var(--sf-radius); background: #fff; text-align: center; transition: box-shadow .2s, transform .2s; }
+.sf-brand:hover { box-shadow: var(--sf-shadow); transform: translateY(-2px); }
+.sf-brand__logo { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: var(--sf-radius-sm); background: var(--sf-surface); overflow: hidden; }
+.sf-brand__logo img { width: 100%; height: 100%; object-fit: contain; padding: 10px; mix-blend-mode: multiply; }
+.sf-brand__initial { font-size: 32px; font-weight: 800; color: var(--sf-muted); }
+.sf-brand__name { font-size: 13.5px; font-weight: 600; }
+.sf-catcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sf-catcard { padding: 16px; border: 1px solid var(--sf-line); border-radius: var(--sf-radius); background: #fff; }
+.sf-catcard__head { display: flex; align-items: center; gap: 14px; }
+.sf-catcard__head .sf-cat__img { width: 64px; height: 64px; flex: none; }
+.sf-catcard__head strong { display: block; font-size: 16px; }
+.sf-catcard__head small { color: var(--sf-muted); font-size: 12.5px; }
+.sf-catcard__subs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+@media (max-width: 1199.98px) { .sf-brands { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 991.98px) { .sf-catcards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) {
+    .sf-brands { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sf-brand { padding: 10px; }
+    .sf-catcards { grid-template-columns: 1fr; }
+    .sf-page-title { font-size: 19px; }
+}
+.sf-about__hero { display: flex; gap: 18px; align-items: center; padding: 28px; border-radius: var(--sf-radius); background: linear-gradient(160deg, var(--sf-brand), #ffe95c); margin-bottom: 14px; }
+.sf-about__hero i { font-size: 44px; }
+.sf-about__hero p { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.8; }
+.sf-about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sf-about__grid h2 { font-size: 17px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+.sf-about__grid p { margin: 0; color: var(--sf-ink-2); }
+.sf-contact { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+.sf-contact__info { padding: 22px; border-radius: var(--sf-radius); background: var(--sf-surface); }
+.sf-contact__info p { color: var(--sf-ink-2); }
+.sf-contact__item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--sf-line); font-weight: 500; }
+.sf-contact__item i { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; }
+.sf-social--dark a { background: var(--sf-ink); }
+.sf-select-lg { min-height: 48px; border-radius: var(--sf-radius-sm); }
+@media (max-width: 767.98px) {
+    .sf-about__grid, .sf-contact { grid-template-columns: 1fr; }
+    .sf-about__hero { flex-direction: column; text-align: center; padding: 22px; }
+    .sf-about__hero p { font-size: 15px; }
+}
+
+/* Card image box is always square, whatever the image's own proportions */
+.sf-card__media { position: relative; aspect-ratio: 1 / 1; height: auto; overflow: hidden; min-height: 0; }
+.sf-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.sf-pdp__main img, .sf-line__img img, .sf-cart-item__img, .sf-order-item img, .sf-search__item img { object-fit: contain; }
+.sf-cart-item__img, .sf-line__img img, .sf-order-item img { flex: none; }
