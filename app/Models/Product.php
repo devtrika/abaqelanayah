@@ -119,11 +119,13 @@ class Product extends Model {
      */
     protected static function booted() {
         static::saved(function ($product) {
-            if (!empty(request()->all())) {
+            // The Excel import saves products without the product form fields;
+            // syncing relations there would detach every category/tag/related product.
+            if (!empty(request()->all()) && !request()->routeIs('admin.products.import')) {
                 $product->saveRelations(request()->all());
             }
             if (empty($product->slug) && !empty($product->name)) {
-                $product->slug = $this->returnslug();
+                $product->slug = $product->returnslug();
             }
             $product->withoutEvents(function () use ($product) {
                 $product->update(['selling_price' => $product->getSellingPrice()]);

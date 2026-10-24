@@ -11,7 +11,7 @@
         <div class="card shadow-sm border">
             <div class="card-body">
                 <h5 class="card-title">{{ __('رفع وتعديل المنتجات  (Bulk Create)') }}</h5>
-                <form id="create-form" action="/{{ locale() }}/importbulkproducts" method="POST" enctype="multipart/form-data">
+                <form id="create-form" action="{{ route('admin.products.import') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-2">
                         <input type="file" name="importproducts" class="form-control" required>
