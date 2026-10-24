@@ -1,7 +1,7 @@
 <footer class="sf-footer">
     <div class="sf-container">
         <div class="sf-footer__top">
-            <div>
+            <div class="sf-footer__brand">
                 <a href="{{ route('home') }}" class="sf-footer__logo">
                     @if ($logo)
                         <img src="{{ $logo }}" alt="{{ $storeName }}" loading="lazy">
@@ -21,16 +21,16 @@
                 @endif
             </div>
 
-            <div>
+            <nav class="sf-footer__col" aria-label="{{ trans('website.categories') }}">
                 <h3 class="sf-footer__title">{{ trans('website.categories') }}</h3>
                 <ul class="sf-footer__links">
                     @foreach ($categoryTree->take(6) as $category)
                         <li><a href="{{ $category->url() }}">{{ $category->name }}</a></li>
                     @endforeach
                 </ul>
-            </div>
+            </nav>
 
-            <div>
+            <nav class="sf-footer__col" aria-label="{{ trans('website.customer_service') }}">
                 <h3 class="sf-footer__title">{{ trans('website.customer_service') }}</h3>
                 <ul class="sf-footer__links">
                     <li><a href="{{ route('account.dashboard.index') }}">{{ trans('website.my_account') }}</a></li>
@@ -41,19 +41,34 @@
                     @endforeach
                     <li><a href="{{ route('contact.create') }}">{{ trans('website.contact') }}</a></li>
                 </ul>
-            </div>
+            </nav>
 
-            <div>
+            <div class="sf-footer__col sf-footer__reach">
                 <h3 class="sf-footer__title">{{ trans('website.contact_info') }}</h3>
-                <ul class="sf-footer__links sf-footer__contact">
+                <ul class="sf-footer__contact">
                     @if (setting('store_phone'))
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:{{ setting('store_phone') }}" dir="ltr">{{ setting('store_phone') }}</a></li>
+                        <li>
+                            <a href="tel:{{ setting('store_phone') }}">
+                                <i class="fa-solid fa-phone"></i>
+                                <span dir="ltr">{{ setting('store_phone') }}</span>
+                            </a>
+                        </li>
                     @endif
                     @if (setting('store_email'))
-                        <li><i class="fa-regular fa-envelope"></i> <a href="mailto:{{ setting('store_email') }}">{{ setting('store_email') }}</a></li>
+                        <li>
+                            <a href="mailto:{{ setting('store_email') }}">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>{{ setting('store_email') }}</span>
+                            </a>
+                        </li>
                     @endif
                     @if (setting('storefront_address'))
-                        <li><i class="fa-solid fa-location-dot"></i> <span>{{ setting('storefront_address') }}</span></li>
+                        <li>
+                            <span class="sf-footer__contact-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>{{ setting('storefront_address') }}</span>
+                            </span>
+                        </li>
                     @endif
                 </ul>
 
@@ -70,10 +85,10 @@
         </div>
 
         <div class="sf-footer__bottom">
-            <span>© {{ date('Y') }} <a href="{{ route('home') }}">{{ $storeName }}</a>. {{ trans('website.rights') }}.</span>
             <span class="sf-footer__pay">
-                <img src="/payments.webp" alt="mada, visa, mastercard, apple pay" loading="lazy" height="28">
+                <img src="/payments.webp" alt="mada, visa, mastercard, apple pay" loading="lazy">
             </span>
+            <span class="sf-footer__copy">© {{ date('Y') }} <a href="{{ route('home') }}">{{ $storeName }}</a>. {{ trans('website.rights') }}.</span>
         </div>
     </div>
 </footer>
