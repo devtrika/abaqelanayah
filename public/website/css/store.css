@@ -40,7 +40,7 @@ body.sf {
 }
 
 body.sf a { text-decoration: none; }
-body.sf a:not(.sf-btn):not(.dropdown-item) { color: inherit; }
+:where(body.sf) a { color: inherit; }
 body.sf img { max-width: 100%; display: block; }
 body.sf button { font-family: inherit; cursor: pointer; }
 body.sf input, body.sf select, body.sf textarea { font-family: inherit; font-size: 15px; }
@@ -512,8 +512,7 @@ body.sf { font-family: var(--sf-font); }
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
     padding-bottom: 8px; color: var(--sf-muted); font-size: 11px; font-weight: 500;
 }
-body.sf a.sf-bottombar__home { color: var(--sf-muted); }
-body.sf a.sf-bottombar__home.is-active { color: var(--sf-ink); font-weight: 700; }
+.sf-bottombar__home.is-active { color: var(--sf-ink); font-weight: 700; }
 .sf-bottombar__home-btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 56px; height: 56px; margin-top: -26px; border-radius: 50%;
@@ -524,8 +523,6 @@ body.sf a.sf-bottombar__home.is-active { color: var(--sf-ink); font-weight: 700;
 .sf-bottombar__home:active .sf-bottombar__home-btn { transform: scale(.94); }
 .sf-bottombar__home.is-active .sf-bottombar__home-btn { background: var(--sf-ink); color: var(--sf-brand); box-shadow: 0 0 0 5px #fff, 0 8px 20px rgba(0, 0, 0, .25); }
 .sf-bottombar { overflow: visible; }
-body.sf a.sf-bottombar__link { color: var(--sf-muted); }
-body.sf a.sf-bottombar__link.is-active { color: var(--sf-ink); }
 
 /* ---------- Type scale (tuned for Tajawal, which renders large) ---------- */
 body.sf { font-size: 14px; line-height: 1.65; }
@@ -564,3 +561,12 @@ body.sf { font-size: 14px; line-height: 1.65; }
     .sf-cat__name { font-size: 11.5px; }
     .sf-wordmark { font-size: 18px; }
 }
+
+/* ---------- Logo size ---------- */
+:root { --sf-header-h: 84px; }
+.sf-header__logo img { height: 66px; width: auto; max-width: 220px; object-fit: contain; }
+@media (max-width: 991.98px) {
+    :root { --sf-header-h: 64px; }
+    .sf-header__logo img { height: 50px; max-width: 170px; }
+}
+.sf-footer__logo img { height: 70px; }
