@@ -195,11 +195,10 @@ if (! function_exists('v')) {
      */
     function v($path)
     {
-        if (config('app.env') === 'local') {
-            $version = uniqid();
-        } else {
-            $version = FleetCart::VERSION;
-        }
+        // Version local files by modification time so browsers pick up changes
+        // (nginx caches css/js for a year).
+        $file = public_path(ltrim(parse_url($path, PHP_URL_PATH) ?? '', '/'));
+        $version = is_file($file) ? filemtime($file) : FleetCart::VERSION;
 
         return "{$path}?v=" . $version;
     }
