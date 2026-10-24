@@ -35,7 +35,6 @@ class StorefrontServiceProvider extends ServiceProvider
         View::composer('website.layout', LayoutComposer::class);
         View::composer('website.home.index', HomePageComposer::class);
         View::composer('website.products.index', ProductIndexPageComposer::class);
-        View::composer('website.products.bundles', ProductIndexPageComposer::class);
         View::composer('website.products.show', ProductShowPageComposer::class);
         View::composer('admin.storefront.tabs.*', StorefrontTabsComposer::class);
 

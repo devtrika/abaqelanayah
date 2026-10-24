@@ -448,7 +448,6 @@ return [
     'Modules\\User\\Http\\Requests\\SaveRoleRequest' => App\Http\Requests\SaveRoleRequest::class,
     'Modules\\User\\Http\\Requests\\SaveUserRequest' => App\Http\Requests\SaveUserRequest::class,
     'Modules\\User\\Http\\Requests\\SignVisitor' => App\Http\Requests\SignVisitor::class,
-    'Modules\\User\\Http\\Requests\\UpdatePartner' => App\Http\Requests\UpdatePartner::class,
     'Modules\\User\\Http\\Requests\\UpdateProfileRequest' => App\Http\Requests\UpdateProfileRequest::class,
     'Modules\\User\\Http\\ViewComposers\\CurrentUserComposer' => App\Http\ViewComposers\CurrentUserComposer::class,
     'Modules\\User\\LoginProvider' => App\Auth\LoginProvider::class,

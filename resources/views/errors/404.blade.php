@@ -1,25 +1,18 @@
 @extends('website.layout')
 
-@section('title', trans('storefront::404.404'))
+@section('modern', true)
+@section('title', trans('website.not_found'))
 
 @section('content')
-    <section class="error-page-wrap">
-        <div class="container">
-            <div class="row error-page">
-                <div class="col-xl-7 col-lg-8 col-md-18 error-page-left">
-                    <h1 class="section-title">{{ trans('storefront::404.page_not_found') }}</h1>
-
-                    <p>{{ trans('storefront::404.unable_to_find_the_page') }}</p>
-
-                    <a href="{{ route('home') }}" class="btn btn-default btn-back-to-home">
-                        {{ trans('storefront::404.back_to_home') }}
-                    </a>
-                </div>
-
-                <div class="col-xl-6 col-lg-7 col-md-18 error-page-right">
-                    <img src="{{ theme_asset('public/images/404.svg') }}" class="error-image" alt="error image">
-                </div>
+    <div class="sf-container">
+        <section class="sf-done">
+            <div class="sf-done__icon" style="background: var(--sf-surface)"><span class="fw-bold fs-4">404</span></div>
+            <h1>{{ trans('website.not_found') }}</h1>
+            <p>{{ trans('website.not_found_hint') }}</p>
+            <div class="sf-done__actions mt-3">
+                <a href="{{ route('home') }}" class="sf-btn sf-btn--primary">{{ trans('website.back_home') }}</a>
+                <a href="{{ route('products.index') }}" class="sf-btn sf-btn--ghost">{{ trans('website.all_products') }}</a>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 @endsection

@@ -20,18 +20,4 @@ class BrandController
         ]);
     }
 
-    public function partners()
-    {
-        //dd(Brand::with('files')->get());
-        return view('website.partners.index', [
-            'brands' => Brand::with('files')->get(),
-        ]);
-    }
-
-    public function partnerShow($id)
-    {
-//        $minutes = 60 * 24;
-//        Cookie::queue('brand_id', $id, $minutes);
-        return redirect('/');
-    }
 }

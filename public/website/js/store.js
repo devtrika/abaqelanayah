@@ -870,6 +870,11 @@
 
     $(Checkout.init);
 
+    $(document).on('submit', '[data-compare-remove]', function (e) {
+        e.preventDefault();
+        api('DELETE', this.action).always(function () { window.location.reload(); });
+    });
+
     $(document).on('click', '[data-confirm]', function (e) {
         if (!window.confirm($(this).data('confirm'))) {
             e.preventDefault();

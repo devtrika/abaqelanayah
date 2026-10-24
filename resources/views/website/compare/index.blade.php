@@ -1,162 +1,66 @@
 @extends('website.layout')
 
-@section('title', trans('storefront::compare.compare'))
+@section('modern', true)
+@section('title', trans('website.compare'))
+
+@php($products = $compare->products())
 
 @section('content')
-    <compare-index :compare="{{ $compare }}" inline-template>
-        <div>
-            <section class="compare-wrap m-b-30">
-                <div class="container" v-cloak>
-                    <div class="search-result">
-                        <div class="search-box mb-3">
-                            <header-search
-                                :categories="[]"
-                                initial-query="{{ request('query') }}"
-                                initial-category="{{ request('category') }}"
-                                :hideSmallSearchIcon="false"
-                                :is-compare-page="true"
-                            >
-                            </header-search>
-                        </div>
-                    </div>
+    <div class="sf-container pb-4">
+        @include('website.partials.page-head', ['title' => trans('website.compare')])
 
-                    <h4 class="compare-heading p-3 m-0">{{ trans('storefront::compare.compare') }}</h4>
-                    <div class="table-responsive shadow-sm custom-scrollbar" v-if="hasAnyProduct">
-                        <table class="table table-bordered compare-table">
-                            <tbody>
-                                <tr>
-                                    <td>{{ trans('storefront::compare.product_overview') }}</td>
-
-                                    <td v-for="product in products">
-                                        <a :href="productUrl(product)" class="product-image">
-                                            <img :src="baseImage(product)" :class="{ 'image-placeholder': ! hasBaseImage(product) }" alt="product image">
-                                        </a>
-
-                                        <a :href="productUrl(product)" v-text="product.name" class="product-name"></a>
-
-                                        <button class="btn btn-remove" @click="remove(product)">
-                                            <i class="las la-times"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-
-<!--                                <tr>
-                                    <td>{{ trans('storefront::compare.description') }}</td>
-
-                                    <td v-for="product in products" v-text="product.short_description || '-'"></td>
-                                </tr>
-
-                                 <tr>
-                                    <td>{{ trans('storefront::compare.rating') }}</td>
-
-                                    <td v-for="product in products">
-                                        <product-rating :rating-percent="product.rating_percent" :review-count="product.reviews.length"></product-rating>
-                                    </td>
-                                </tr> -->
-                                                                    <?php $partnershipcode = Cookie::get('partnershipcode'); ?>
-
-
-
-                                <tr>
-                                    <td>{{ trans('storefront::compare.price') }}</td>
-                                    <td v-for="product in products">
-                                        @if (auth()->check() || $partnershipcode)
-                                            <span class="product-price" v-html="product.formatted_price"></span>
-                                            @else
-                                            <a :href="productUrl(product)" class="badge badge-success know-more-link">{{ trans('storefront::compare.price') }}</a>
-                                        @endif
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>{{ trans('storefront::compare.availability') }}</td>
-
-                                    <td v-for="product in products">
-                                        <a :href="productUrl(product)" class="badge badge-success know-more-link" v-if="product.is_in_stock">
-                                            {{ trans('storefront::compare.in_stock') }}
-                                        </a>
-
-                                        <span class="badge badge-danger" v-else>
-                                            {{ trans('storefront::compare.out_of_stock') }}
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <tr v-for="attribute in attributes">
-                                    <td v-text="attribute.name"></td>
-
-                                    <td v-for="product in products">
-                                        <template v-if="hasAttribute(product, attribute)">
-                                            @{{ attributeValues(product, attribute) }}
-                                        </template>
-
-                                        <template v-else>
-                                            &ndash;
-                                        </template>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>{{ trans('storefront::compare.actions') }}</td>
-
-                                    <td v-for="product in products">
-                                        <button
-                                            title="{{ trans('storefront::product_card.wishlist') }}"
-                                            class="btn btn-wishlist"
-                                            :class="{ 'added': inWishlist(product) }"
-                                            @click="syncWishlist(product)"
-                                        >
-                                            <i class="la-heart" :class="inWishlist(product) ? 'las' : 'lar'"></i>
-                                        </button>
-
-                                        <button
-                                            title="{{ trans('storefront::compare.add_to_cart') }}"
-                                            class="btn btn-primary rounded-pill"
-                                            :disabled="product.is_out_of_stock"
-                                            @click="addToCart(product)"
-                                        >
-                                             <i class="las la-shopping-cart"></i>
-                                            <!--Buy-->
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="empty-message" v-else>
-                        <svg version="1.1"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 500 500"
-                            preserveAspectRatio="xMidYMid meet">
-                            <g>
-                                <path d="M250,26.72c-74.8,0-135.42,60.62-135.42,135.42c0,33.9,12.44,64.84,33.01,88.56c16.47,19.06,38.19,33.49,62.92,40.97
-                                    c12.47,3.85,25.76,5.88,39.49,5.88c13.73,0,27.02-2.04,39.49-5.88c24.72-7.48,46.45-21.91,62.92-40.97
-                                    c20.58-23.72,33.01-54.66,33.01-88.56C385.41,87.34,324.79,26.72,250,26.72z M308.73,202.41c1.52,1.52,1.52,4,0,5.51l-12.92,12.92
-                                    c-1.55,1.55-4.03,1.55-5.55,0L250,180.57l-40.27,40.27c-1.52,1.55-4,1.55-5.51,0l-12.95-12.92c-1.52-1.52-1.52-4,0-5.51
-                                    l40.27-40.27l-40.27-40.27c-1.52-1.52-1.52-4,0-5.55l12.95-12.92c1.52-1.52,4-1.52,5.51,0L250,143.67l40.27-40.27
-                                    c1.52-1.52,4-1.52,5.55,0l12.92,12.92c1.52,1.55,1.52,4.03,0,5.55l-40.27,40.27L308.73,202.41z"/>
-                                <path d="M68.59,491.26H5.68V209.21c0-1.1,0.89-1.99,1.99-1.99H66.6c1.1,0,1.99,0.89,1.99,1.99V491.26z"/>
-                                <path d="M147.6,291.47c18.25,14.47,39.64,25.17,62.92,30.9v168.88H147.6V291.47z"/>
-                                <path d="M289.49,322.38c23.28-5.74,44.67-16.43,62.92-30.9v199.78h-62.92V322.38z"/>
-                                <path d="M494.32,491.26h-62.92V10.75c0-1.11,0.9-2.01,2.01-2.01h58.89c1.11,0,2.01,0.9,2.01,2.01V491.26z"/>
-                            </g>
-                        </svg>
-
-                        <h3>{{ trans('storefront::compare.no_product') }}</h3>
-                    </div>
-                </div>
-            </section>
-
-<!--            <div class="m-b-30">
-                <landscape-products
-                    title="{{ trans('storefront::product.related_products') }}"
-                    v-if="hasAnyRelatedProduct"
-                    :products="relatedProducts"
-                    :class="{ loading: fetchingRelatedProducts }"
-                >
-                </landscape-products>
-            </div>-->
-        </div>
-    </compare-index>
+        @if ($products->isEmpty())
+            <div class="sf-empty"><i class="fa-solid fa-code-compare"></i><h2>{{ trans('website.compare_empty') }}</h2><a href="{{ route('products.index') }}" class="sf-btn sf-btn--primary">{{ trans('website.start_shopping') }}</a></div>
+        @else
+            <div class="sf-compare">
+                <table>
+                    <tr>
+                        <th></th>
+                        @foreach ($products as $product)
+                            <td class="sf-compare__product">
+                                <form method="POST" action="{{ route('compare.destroy', $product->id) }}" class="sf-compare__remove" data-compare-remove>
+                                    @csrf @method('DELETE')
+                                    <button type="submit" aria-label="{{ trans('website.remove') }}"><i class="fa-solid fa-xmark"></i></button>
+                                </form>
+                                <a href="{{ $product->url() }}"><img src="{{ $product->base_image->path ?: theme_asset('public/images/image-placeholder.png') }}" alt="" loading="lazy"></a>
+                                <a href="{{ $product->url() }}" class="sf-compare__name">{{ $product->name }}</a>
+                            </td>
+                        @endforeach
+                    </tr>
+                    <tr>
+                        <th>{{ trans('website.price') }}</th>
+                        @foreach ($products as $product)<td><strong>{{ $product->selling_price->convertToCurrentCurrency()->format() }}</strong></td>@endforeach
+                    </tr>
+                    <tr>
+                        <th>{{ trans('website.availability') }}</th>
+                        @foreach ($products as $product)
+                            <td>{!! $product->isOutOfStock() ? '<span class="text-danger">' . e(trans('website.out_of_stock')) . '</span>' : '<span class="text-success">' . e(trans('website.in_stock')) . '</span>' !!}</td>
+                        @endforeach
+                    </tr>
+                    @foreach ($compare->attributes() as $attribute)
+                        <tr>
+                            <th>{{ $attribute->name }}</th>
+                            @foreach ($products as $product)
+                                <td>{{ optional($product->attributes->firstWhere('name', $attribute->name))->values->implode('value', '، ') ?? '—' }}</td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+                    <tr>
+                        <th></th>
+                        @foreach ($products as $product)
+                            <td>
+                                @if ($product->isOutOfStock())
+                                    <button class="sf-btn sf-btn--ghost sf-btn--sm" disabled>{{ trans('website.out_of_stock') }}</button>
+                                @elseif ($product->options->isNotEmpty())
+                                    <a href="{{ $product->url() }}" class="sf-btn sf-btn--ghost sf-btn--sm">{{ trans('website.choose_options') }}</a>
+                                @else
+                                    <button type="button" class="sf-btn sf-btn--primary sf-btn--sm" data-add-to-cart="{{ $product->id }}">{{ trans('website.add_to_cart') }}</button>
+                                @endif
+                            </td>
+                        @endforeach
+                    </tr>
+                </table>
+            </div>
+        @endif
+    </div>
 @endsection

@@ -24,8 +24,6 @@ Route::middleware('auth')->group(function () {
 
 // Brand
 Route::get('brands', 'BrandController@index')->name('brands.index');
-Route::get('partners', 'BrandController@partners')->name('brands.partners');
-Route::get('partners/{id}', 'BrandController@partnerShow')->name('brands.partner.show');
 
 Route::get('brands/{brand}/products', 'BrandProductController@index')->name('brands.products.index');
 
@@ -78,8 +76,6 @@ Route::post('subscribers', 'SubscriberController@store')->name('subscribers.stor
 
 // Product
 Route::get('products', 'ProductController@index')->name('products.index');
-Route::get('bundles', 'ProductController@bundles')->name('products.bundles');
-Route::get('bundles/{id}', 'ProductController@bundless');
 Route::get('products/{slug}', 'ProductController@show')->name('products.show');
 
 Route::get('suggestions', 'SuggestionController@index')->name('suggestions.index');
@@ -139,15 +135,11 @@ Route::delete('storefront/newsletter-popup', 'NewsletterPopup@destroy')->name('s
 Route::delete('storefront/cookie-bar', 'CookieBarController@destroy')->name('storefront.cookie_bar.destroy');
 
 
-Route::post('updatepartners', 'FlashSaleProductController@updatepartners')->middleware('auth')->name('updatepartners');
 
 Route::get('refundorderrequest/{id}', 'FlashSaleProductController@refundorderrequest')->middleware('auth')->name('refundorderrequest');
 
 
-Route::get('partner-registration', 'FlashSaleProductController@partnerregistration');
-Route::post('addnewpartner', 'FlashSaleProductController@addnewpartner')->middleware('throttle:5,10')->name('addnewpartner');
 
-Route::get('submitcreditcode/{id}/{name}', 'FlashSaleProductController@submitcreditcode')->name('submitcreditcode');
 Route::get('mybill/{id}', '\App\Http\Controllers\Website\AccountOrderController@mybill')->name('mybill');
 
 

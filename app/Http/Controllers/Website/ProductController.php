@@ -65,22 +65,4 @@ class ProductController extends Controller {
         return Review::countAndAvgRating($product);
     }
 
-    public function bundles(Product $model, ProductFilter $productFilter) {
-        if (request()->expectsJson()) {
-            return $this->searchBundles($model, $productFilter);
-        }
-        return view('website.products.bundles');
-    }
-
-    public function bundless($id) {
-        $partnershipcode = Cookie::get('partnershipcode');
-        $brand = \App\Models\Brand::where('slug', $id)->first();
-        if (!$partnershipcode) {
-            Cookie::queue('brand_id', null, -1);
-            $value = Cookie::get('brand_id');
-            $minutes = 60 * 240;
-            Cookie::queue('brand_id', $brand['id'], $minutes);
-        }
-        return view('website.products.bundles')->with(['brands_id' => $brand['id']]);
-    }
 }
