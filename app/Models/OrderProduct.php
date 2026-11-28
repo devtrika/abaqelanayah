@@ -31,7 +31,8 @@ class OrderProduct extends Model
 
     public function url()
     {
-        return route('products.show', ['slug' => $this->product->slug]);
+        // The product may be deleted or saved without a slug.
+        return $this->product ? $this->product->url() : route('products.index');
     }
 
     public function hasAnyOption()

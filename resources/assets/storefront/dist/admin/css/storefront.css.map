@@ -1,1 +1,0 @@
-{"version":3,"sources":["webpack:///./Themes/Storefront/resources/assets/admin/sass/main.scss"],"names":[],"mappings":"AAAA;EACI;EACA","file":"Themes/Storefront/assets/admin/css/storefront.css","sourcesContent":["h4.section-title {\n    font-weight: 500;\n    margin-bottom: 10px;\n}\n"],"sourceRoot":""}

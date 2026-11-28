@@ -345,6 +345,10 @@ class Product extends Model {
     }
 
     public function url() {
+        if (blank($this->slug)) {
+            return route('products.index');
+        }
+
         return route('products.show', ['slug' => $this->slug]);
     }
 

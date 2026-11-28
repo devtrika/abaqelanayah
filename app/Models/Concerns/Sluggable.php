@@ -20,6 +20,13 @@ trait Sluggable
                 $entity->setSlug();
             }
         });
+
+        // An update must never leave the slug empty: links to the record would break.
+        static::updating(function ($entity) {
+            if (blank($entity->getAttributes()['slug'] ?? null)) {
+                $entity->setSlug();
+            }
+        });
     }
 
     /**

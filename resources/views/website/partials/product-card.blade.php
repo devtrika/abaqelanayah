@@ -16,7 +16,8 @@
     $discount = $onSale && $price > 0 ? round(100 - ($special / $price * 100)) : 0;
     $outOfStock = ! empty($p['is_out_of_stock']);
     $hasOptions = ($p['options_count'] ?? 0) > 0;
-    $url = route('products.show', $p['slug']);
+    // A product saved without a slug must not take the whole listing page down.
+    $url = filled($p['slug'] ?? null) ? route('products.show', $p['slug']) : route('products.index');
     $image = $p['base_image']['path'] ?? null;
 
     // The first cards on a page are above the fold on phones: load them right away.
